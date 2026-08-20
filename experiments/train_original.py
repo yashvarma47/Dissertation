@@ -4,14 +4,29 @@ This produces the fixed starting point ``M_original`` for every SEC evaluation:
 ResNet-18 trained on the **full** CIFAR-10 training set, following the AMUN
 protocol (200 epochs, SGD, lr 0.1, x0.1 every 40 epochs).
 
-Note this is *not* a retrained reference model -- it is trained on all 50 000
-samples, including ``D_f``. The retrained-on-``D_r``-only reference is a
-separate, later, Chapter 5 artefact and is deliberately not produced here.
+By default this trains on all 50 000 samples, including ``D_f``. Passing
+``--split`` instead trains on the **retain partition only**, producing the
+retrained reference model ``M_retrain`` -- the model that behaves as if ``D_f``
+had never existed. Only training-sample membership differs between the two runs;
+architecture, transforms, optimiser, schedule, seed and test set are identical,
+which is what makes the pair directly comparable.
+
+A retain-only run gets its own run name (``..._retain_dr``) so it can never
+overwrite the original model's checkpoints.
 
 Usage::
 
     .venv\\Scripts\\python.exe experiments/train_original.py
     .venv\\Scripts\\python.exe experiments/train_original.py --resume
+
+    # retrained reference, trained on D_r only
+    .venv\\Scripts\\python.exe experiments/train_original.py ^
+        --split results/splits/cifar10_forget_idx_seed1_10pct.csv
+
+    # disposable one-epoch dry run
+    .venv\\Scripts\\python.exe experiments/train_original.py ^
+        --split results/splits/cifar10_forget_idx_seed1_10pct.csv ^
+        --epochs 1 --tag dryrun
 
 Checkpoints (``results/checkpoints/``):
 
@@ -35,12 +50,15 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.nn as nn
+from torch.utils.data import Subset
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from medus.data import load_cifar10, make_loader  # noqa: E402
+from medus.data.splits import load_split  # noqa: E402
 from medus.models import (  # noqa: E402
     CheckpointMetadata,
     build_model,
@@ -78,7 +96,76 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--resume", action="store_true", help="resume from the latest checkpoint"
     )
+    parser.add_argument(
+        "--split",
+        default=None,
+        help=(
+            "path to an AMUN-format forget-index CSV. When given, training uses "
+            "the RETAIN partition only (D_r), producing the retrained reference "
+            "model. Omit for the original full-training-set model."
+        ),
+    )
+    parser.add_argument(
+        "--tag",
+        default=None,
+        help=(
+            "extra suffix appended to the run name, for disposable runs such as "
+            "a one-epoch dry run (e.g. --tag dryrun)."
+        ),
+    )
     return parser.parse_args()
+
+
+def canonical_split_path(path: str | Path) -> str:
+    """Project-relative POSIX form of a split path, for stable comparison.
+
+    Resume has to be able to tell whether the split it is given is the same one
+    the checkpoint was trained with. Comparing raw strings would treat
+    ``results/splits/x.csv`` and an absolute Windows path to the same file as
+    different, so both are reduced to one canonical form.
+    """
+    resolved = resolve_path(path).resolve()
+    try:
+        return resolved.relative_to(PROJECT_ROOT.resolve()).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
+def load_retain_indices(split_path: str, dataset_size: int) -> "np.ndarray":
+    """Load the forget split and return the RETAIN indices, strictly validated.
+
+    Validation is delegated to :func:`medus.data.splits.load_split`, whose
+    ``UnlearningSplit.validate()`` already rejects duplicate indices, overlap
+    between D_f and D_r, incomplete coverage of the training set, and indices
+    outside ``[0, dataset_size)``. Re-implementing those checks here would give
+    two sources of truth that could disagree.
+
+    What this adds on top is the check that matters for *this* script: that the
+    partition actually removes samples and leaves a non-empty training set.
+    """
+    resolved = resolve_path(split_path)
+    if not resolved.is_file():
+        raise FileNotFoundError(
+            f"--split file not found: {resolved}\n"
+            f"Expected an AMUN-format CSV with an 'unlearn_idx' column."
+        )
+
+    split = load_split(resolved, dataset_size=dataset_size)
+
+    if split.n_forget == 0:
+        raise ValueError(f"{resolved} contains no forget indices; nothing to remove")
+    if split.n_retain == 0:
+        raise ValueError(
+            f"{resolved} would remove every training sample "
+            f"({split.n_forget} of {dataset_size})"
+        )
+    if split.n_forget + split.n_retain != dataset_size:
+        raise ValueError(
+            f"split does not partition the training set: "
+            f"{split.n_forget} + {split.n_retain} != {dataset_size}"
+        )
+
+    return split.retain_indices
 
 
 def format_duration(seconds: float) -> str:
@@ -206,7 +293,24 @@ def main() -> int:
               "(NaN in layer4) and slower than fp32. Set device.amp: false.")
         return 1
 
+    # --- run identity ------------------------------------------------------
+    # A retain-only run MUST NOT be able to overwrite the original model's
+    # checkpoints, so the split gives the run its own name rather than being a
+    # silent modifier of the existing one.
     run_name = f"{data_cfg['name']}_{model_cfg['name']}_seed{cfg['seed']}"
+    original_run_name = run_name
+    split_canonical: str | None = None
+    if args.split is not None:
+        split_canonical = canonical_split_path(args.split)
+        run_name += "_retain_dr"
+    if args.tag:
+        run_name += f"_{args.tag}"
+
+    if args.split is not None and run_name == original_run_name:
+        raise RuntimeError(
+            "retain-only run resolved to the original run name; refusing to run"
+        )
+
     checkpoint_dir = resolve_path(cfg["paths"]["checkpoints"])
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     latest_path = checkpoint_dir / f"{run_name}_latest.pt"
@@ -218,7 +322,14 @@ def main() -> int:
     print("MED-US original-model training")
     print("=" * 68)
     print(f"  run name               {run_name}")
-    print(f"  dataset                {data_cfg['name']} (full training set, incl. D_f)")
+    print(
+        f"  dataset                {data_cfg['name']} "
+        + (
+            "(RETAIN partition only -- D_f EXCLUDED)"
+            if split_canonical
+            else "(full training set, incl. D_f)"
+        )
+    )
     print(f"  model                  {model_cfg['name']}")
     print(f"  epochs                 {total_epochs}")
     print(f"  device                 {device}"
@@ -233,8 +344,28 @@ def main() -> int:
 
     # --- data --------------------------------------------------------------
     bundle = load_cifar10(data_cfg)
+
+    # Retain-only training: remove D_f from the TRAINING set only. The test set
+    # and every transform are untouched, so the only experimental difference
+    # between this run and the original is training-sample membership.
+    train_dataset = bundle.train_augmented
+    if args.split is not None:
+        retain_indices = load_retain_indices(args.split, bundle.train_size)
+        n_forget = bundle.train_size - retain_indices.size
+        train_dataset = Subset(bundle.train_augmented, retain_indices.tolist())
+        print(f"  split file             {split_canonical}")
+        print(f"  Forget samples: {n_forget}")
+        print(f"  Retain samples: {retain_indices.size}")
+
+    train_size = len(train_dataset)
+    if args.split is not None and train_size != bundle.train_size - n_forget:
+        raise RuntimeError(
+            f"retain dataset size {train_size} does not match "
+            f"{bundle.train_size} - {n_forget}"
+        )
+
     train_loader = make_loader(
-        bundle.train_augmented,
+        train_dataset,
         data_cfg["batch_size"]["train"],
         True,
         data_cfg,
@@ -243,7 +374,7 @@ def main() -> int:
     test_loader = make_loader(
         bundle.test, data_cfg["batch_size"]["eval"], False, data_cfg, seed=cfg["seed"]
     )
-    print(f"  train samples          {bundle.train_size} ({len(train_loader)} batches)")
+    print(f"  train samples          {train_size} ({len(train_loader)} batches)")
     print(f"  test samples           {bundle.test_size} ({len(test_loader)} batches)")
 
     # --- model, optimiser, schedule ---------------------------------------
@@ -274,6 +405,22 @@ def main() -> int:
         if "scheduler_state_dict" in payload:
             scheduler.load_state_dict(payload["scheduler_state_dict"])
         metadata = payload.get("metadata", {})
+
+        # Refuse to continue a run on different data than it started with.
+        # Silently swapping the training population mid-run would produce a
+        # model whose provenance cannot be stated, which is exactly what the
+        # retrained reference exists to guarantee.
+        checkpoint_split = metadata.get("split_file")
+        if checkpoint_split != split_canonical:
+            raise RuntimeError(
+                f"refusing to resume: split mismatch.\n"
+                f"  checkpoint {latest_path.name} was trained with "
+                f"split_file = {checkpoint_split!r}\n"
+                f"  this run requests split_file = {split_canonical!r}\n"
+                f"Resuming would change the training population mid-run. Use the "
+                f"matching --split (or omit it), or start a fresh run."
+            )
+
         start_epoch = int(metadata.get("epoch", 0)) + 1
         best_acc = float(metadata.get("metrics", {}).get("best_test_acc", 0.0))
         print(f"\n  RESUMED from {latest_path.name} at epoch {start_epoch} "
@@ -290,6 +437,28 @@ def main() -> int:
         print(f"\n  Nothing to do: checkpoint is already at epoch {start_epoch - 1} "
               f"of {total_epochs}.")
         return 0
+
+    # Recipe recorded inside every checkpoint so the run can be reproduced from
+    # the artefact alone, without needing this script's CLI history.
+    training_config = {
+        "train_size": train_size,
+        "epochs": total_epochs,
+        "batch_size": data_cfg["batch_size"]["train"],
+        "optimizer": {
+            "name": "sgd",
+            "lr": train_cfg["lr"],
+            "momentum": train_cfg["momentum"],
+            "weight_decay": train_cfg["weight_decay"],
+        },
+        "scheduler": {
+            "name": "step",
+            "step_size": train_cfg["lr_step_size"],
+            "gamma": train_cfg["lr_gamma"],
+        },
+        "precision": "fp32",
+        "architecture": model_cfg["name"],
+        "run_name": run_name,
+    }
 
     (PROJECT_ROOT / "results" / f"{run_name}_environment.json").write_text(
         json.dumps(describe_environment(), indent=2), encoding="utf-8"
@@ -354,9 +523,15 @@ def main() -> int:
                     "test_acc": test_acc,
                     "best_test_acc": best_acc,
                 },
+                split_file=split_canonical,
+                training_config=training_config,
                 notes=(
-                    "original model, trained on the FULL CIFAR-10 training set "
-                    "(includes D_f); fp32, amp disabled"
+                    f"RETAIN-ONLY reference model, trained on D_r "
+                    f"({train_size} of {bundle.train_size} CIFAR-10 training "
+                    f"samples); D_f EXCLUDED; fp32, amp disabled"
+                    if split_canonical
+                    else "original model, trained on the FULL CIFAR-10 training "
+                         "set (includes D_f); fp32, amp disabled"
                 ),
             )
 
@@ -404,9 +579,15 @@ def main() -> int:
             "final_train_acc": history[-1]["train_acc"],
             "best_test_acc": best_acc,
         },
+        split_file=split_canonical,
+        training_config=training_config,
         notes=(
-            f"FINAL original model after {total_epochs} epochs on the full "
-            f"CIFAR-10 training set; fp32, amp disabled"
+            f"FINAL RETAIN-ONLY reference model after {total_epochs} epochs on "
+            f"D_r ({train_size} of {bundle.train_size} CIFAR-10 training "
+            f"samples); D_f EXCLUDED; fp32, amp disabled"
+            if split_canonical
+            else f"FINAL original model after {total_epochs} epochs on the full "
+                 f"CIFAR-10 training set; fp32, amp disabled"
         ),
     )
     save_checkpoint(final_path, model, final_metadata)

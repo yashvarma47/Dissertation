@@ -34,6 +34,10 @@ class CheckpointMetadata:
     epoch: int = 0
     metrics: dict[str, float] = field(default_factory=dict)
     split_file: str | None = None
+    #: Recipe needed to reproduce the run: train_size, epochs, optimiser and
+    #: scheduler settings, batch size. Optional and defaults to ``None`` so
+    #: checkpoints written before this field existed still load unchanged.
+    training_config: dict[str, Any] | None = None
     notes: str | None = None
     created_at: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -51,6 +55,7 @@ class CheckpointMetadata:
             "epoch": self.epoch,
             "metrics": self.metrics,
             "split_file": self.split_file,
+            "training_config": self.training_config,
             "notes": self.notes,
             "created_at": self.created_at,
             "torch_version": self.torch_version,
