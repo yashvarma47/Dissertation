@@ -1,0 +1,66 @@
+# MED-US calibrated intensity ladders -- Phase 6b.
+#
+# Source: results/calibration/intensity_sweep_raw.csv (96 SEC calls).
+# Setup:  CIFAR-10 / ResNet-18, checkpoint cifar10_resnet18_seed42_best.pt,
+#         forget split seed 1 / 10%, SEC debug subsets
+#         (|D_f| 512, |D_r| 1024, |D_T| 1024, 512 MIA non-members),
+#         batch_cap 8, layer group `layer4`, seed 42, deterministic.
+#
+# Provenance label for the dissertation:
+#   "MED-US calibrated values, source-informed but empirically adjusted on the
+#    SEC debug subset."
+# The RANGE these were searched within is the [1e-6, 1e-1] band the AMUN paper
+# reports; the selected values are ours and were measured, not copied.
+#
+# !! VALIDITY CONDITIONS !!
+#   * batch_cap = 8. batch_cap truncates every operator epoch, so it partly
+#     substitutes for the `epochs` field. Changing it invalidates this ladder.
+#   * Calibrated on `layer4`. WNOISE in particular does NOT transfer across
+#     layer groups -- see docs/intensity_calibration.md.
+#
+# Measured values below are (forget_acc, test_acc) on the debug subsets;
+# baseline is forget_acc 1.0000, test_acc 0.9502.
+
+gradient_operators:
+  0:
+    name: GA
+    levels:
+      - {lr: 0.3, epochs: 1}    # 1.0000 / 0.9521  weights move, metrics do not
+      - {lr: 0.4, epochs: 1}    # 0.9941 / 0.9502  first measurable forgetting
+      - {lr: 0.1, epochs: 3}    # 0.9980 / 0.9463  mild, via steps not lr
+      - {lr: 0.5, epochs: 1}    # 0.2578 / 0.2373  strong, heavy utility cost
+      - {lr: 1.0, epochs: 1}    # 0.0859 / 0.0781  extreme (Pareto endpoint)
+
+  1:
+    name: FT
+    levels:
+      - {lr: 0.1, epochs: 1}    # 1.0000 / 0.9512
+      - {lr: 0.3, epochs: 1}    # 1.0000 / 0.9512
+      - {lr: 0.3, epochs: 5}    # 1.0000 / 0.9453
+      - {lr: 1.0, epochs: 5}    # 0.9727 / 0.9072
+      - {lr: 1.5, epochs: 1}    # 0.7168 / 0.6641
+
+  2:
+    name: RL
+    levels:
+      - {lr: 0.01, epochs: 1}   # 1.0000 / 0.9434
+      - {lr: 0.03, epochs: 1}   # 0.9980 / 0.9365
+      - {lr: 0.1, epochs: 1}    # 0.9902 / 0.9248
+      - {lr: 0.3, epochs: 1}    # 0.9688 / 0.9121
+      - {lr: 0.7, epochs: 1}    # 0.9062 / 0.8770
+
+smoothing_operators:
+  4:
+    name: WNOISE
+    levels:
+      - {sigma: 0.005}          # 1.0000 / 0.9521
+      - {sigma: 0.01}           # 0.9961 / 0.9326
+      - {sigma: 0.0125}         # 0.9277 / 0.8672
+      - {sigma: 0.015}          # 0.6992 / 0.6777
+      - {sigma: 0.0175}         # 0.4727 / 0.4980
+
+# UNSAFE -- measured, do not use:
+#   WNOISE sigma >= 0.02   -> collapse to chance (forget_acc 0.35, then 0.10)
+#   GA     lr 0.1 epochs>=5 -> forget_acc 0.0000, test_acc 0.0088
+#   GA     lr >= 0.6       -> test_acc < 0.05
+#   FT     lr >= 2.0       -> test_acc < 0.20

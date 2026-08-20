@@ -1,0 +1,116 @@
+﻿operator_code,operator_name,family,lookup_id,level,level_name,parameter,parameter_type,before_value,after_value,changed,before_source
+GA,Gradient Ascent Forget Update,gradient,0,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,1,VERY_LOW,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,1,VERY_LOW,lr,learning rate,0.3,0.3,no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,2,LOW,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,2,LOW,lr,learning rate,0.4,0.4,no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,3,MEDIUM,epochs,epoch count,3,3,no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,3,MEDIUM,lr,learning rate,0.1,0.1,no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,4,HIGH,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,4,HIGH,lr,learning rate,0.5,0.5,no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,5,VERY_HIGH,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+GA,Gradient Ascent Forget Update,gradient,0,5,VERY_HIGH,lr,learning rate,1,1,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,1,VERY_LOW,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,1,VERY_LOW,lr,learning rate,0.1,0.1,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,2,LOW,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,2,LOW,lr,learning rate,0.3,0.3,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,3,MEDIUM,epochs,epoch count,5,5,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,3,MEDIUM,lr,learning rate,0.3,0.3,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,4,HIGH,epochs,epoch count,5,5,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,4,HIGH,lr,learning rate,1,1,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,5,VERY_HIGH,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+FT,Gradient Descent Retain Update,gradient,1,5,VERY_HIGH,lr,learning rate,1.5,1.5,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,1,VERY_LOW,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,1,VERY_LOW,fgsm_eps,"FGSM epsilon (pixel units, [0,1])",0.1,0.1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,1,VERY_LOW,lr,learning rate,0.005,0.005,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,2,LOW,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,2,LOW,fgsm_eps,"FGSM epsilon (pixel units, [0,1])",0.1,0.1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,2,LOW,lr,learning rate,0.007,0.007,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,3,MEDIUM,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,3,MEDIUM,fgsm_eps,"FGSM epsilon (pixel units, [0,1])",0.1,0.1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,3,MEDIUM,lr,learning rate,0.01,0.01,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,4,HIGH,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,4,HIGH,fgsm_eps,"FGSM epsilon (pixel units, [0,1])",0.1,0.1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,4,HIGH,lr,learning rate,0.02,0.02,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,5,VERY_HIGH,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,5,VERY_HIGH,fgsm_eps,"FGSM epsilon (pixel units, [0,1])",0.1,0.1,no,"same operator, ladder carried over unchanged"
+BS,Boundary-Label Forget Update,gradient,3,5,VERY_HIGH,lr,learning rate,0.03,0.03,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,1,VERY_LOW,alpha,retain/forget balance weight,0.5,0.5,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,1,VERY_LOW,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,1,VERY_LOW,lr,learning rate,0.3,0.3,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,2,LOW,alpha,retain/forget balance weight,0.5,0.5,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,2,LOW,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,2,LOW,lr,learning rate,0.5,0.5,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,3,MEDIUM,alpha,retain/forget balance weight,0.9,0.9,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,3,MEDIUM,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,3,MEDIUM,lr,learning rate,1,1,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,4,HIGH,alpha,retain/forget balance weight,0.7,0.7,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,4,HIGH,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,4,HIGH,lr,learning rate,1,1,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,5,VERY_HIGH,alpha,retain/forget balance weight,0.5,0.5,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,5,VERY_HIGH,epochs,epoch count,1,1,no,"same operator, ladder carried over unchanged"
+NEGGRAD_PLUS,Joint Ascent-Descent Update (NegGrad+),gradient,6,5,VERY_HIGH,lr,learning rate,1,1,no,"same operator, ladder carried over unchanged"
+RL_FORGET,Random-Label Forget Update,gradient,7,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,1,VERY_LOW,epochs,epoch count,1,1,no,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,1,VERY_LOW,lr,learning rate,0.01,0.006,yes,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,2,LOW,epochs,epoch count,1,1,no,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,2,LOW,lr,learning rate,0.03,0.008,yes,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,3,MEDIUM,epochs,epoch count,1,1,no,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,3,MEDIUM,lr,learning rate,0.1,0.01,yes,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,4,HIGH,epochs,epoch count,1,1,no,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,4,HIGH,lr,learning rate,0.3,0.012,yes,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,5,VERY_HIGH,epochs,epoch count,1,1,no,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+RL_FORGET,Random-Label Forget Update,gradient,7,5,VERY_HIGH,lr,learning rate,0.7,0.015,yes,predecessor RL (composite RL: random-label pass over D_f + true-label pass over D_r)
+SALUN,Saliency-Masked Restore Update,smoothing,1,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,"same operator, ladder carried over unchanged"
+SALUN,Saliency-Masked Restore Update,smoothing,1,1,VERY_LOW,mask_ratio,fraction of weights kept,0.9,0.9,no,"same operator, ladder carried over unchanged"
+SALUN,Saliency-Masked Restore Update,smoothing,1,2,LOW,mask_ratio,fraction of weights kept,0.7,0.7,no,"same operator, ladder carried over unchanged"
+SALUN,Saliency-Masked Restore Update,smoothing,1,3,MEDIUM,mask_ratio,fraction of weights kept,0.5,0.5,no,"same operator, ladder carried over unchanged"
+SALUN,Saliency-Masked Restore Update,smoothing,1,4,HIGH,mask_ratio,fraction of weights kept,0.3,0.3,no,"same operator, ladder carried over unchanged"
+SALUN,Saliency-Masked Restore Update,smoothing,1,5,VERY_HIGH,mask_ratio,fraction of weights kept,0.1,0.1,no,"same operator, ladder carried over unchanged"
+WFISHER,WoodFisher-Weighted Direct Update,smoothing,2,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,"same operator, ladder carried over unchanged"
+WFISHER,WoodFisher-Weighted Direct Update,smoothing,2,1,VERY_LOW,alpha,perturbation scale,10,10,no,"same operator, ladder carried over unchanged"
+WFISHER,WoodFisher-Weighted Direct Update,smoothing,2,2,LOW,alpha,perturbation scale,30,30,no,"same operator, ladder carried over unchanged"
+WFISHER,WoodFisher-Weighted Direct Update,smoothing,2,3,MEDIUM,alpha,perturbation scale,50,50,no,"same operator, ladder carried over unchanged"
+WFISHER,WoodFisher-Weighted Direct Update,smoothing,2,4,HIGH,alpha,perturbation scale,70,70,no,"same operator, ladder carried over unchanged"
+WFISHER,WoodFisher-Weighted Direct Update,smoothing,2,5,VERY_HIGH,alpha,perturbation scale,85,85,no,"same operator, ladder carried over unchanged"
+WNOISE,Relative Weight Noise,smoothing,4,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,"same operator, ladder carried over unchanged"
+WNOISE,Relative Weight Noise,smoothing,4,1,VERY_LOW,sigma,noise scale (multiples of tensor std),0.5,0.5,no,"same operator, ladder carried over unchanged"
+WNOISE,Relative Weight Noise,smoothing,4,2,LOW,sigma,noise scale (multiples of tensor std),0.75,0.75,no,"same operator, ladder carried over unchanged"
+WNOISE,Relative Weight Noise,smoothing,4,3,MEDIUM,sigma,noise scale (multiples of tensor std),1,1,no,"same operator, ladder carried over unchanged"
+WNOISE,Relative Weight Noise,smoothing,4,4,HIGH,sigma,noise scale (multiples of tensor std),1.5,1.5,no,"same operator, ladder carried over unchanged"
+WNOISE,Relative Weight Noise,smoothing,4,5,VERY_HIGH,sigma,noise scale (multiples of tensor std),2,2,no,"same operator, ladder carried over unchanged"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,1,VERY_LOW,alpha,L1 penalty weight,0.001,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,1,VERY_LOW,epochs,epoch count,1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,1,VERY_LOW,lr,learning rate,0.1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,1,VERY_LOW,strength,shrink threshold (multiples of tensor std),,0.3,new parameter,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,2,LOW,alpha,L1 penalty weight,0.002,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,2,LOW,epochs,epoch count,1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,2,LOW,lr,learning rate,0.1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,2,LOW,strength,shrink threshold (multiples of tensor std),,0.5,new parameter,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,3,MEDIUM,alpha,L1 penalty weight,0.003,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,3,MEDIUM,epochs,epoch count,1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,3,MEDIUM,lr,learning rate,0.1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,3,MEDIUM,strength,shrink threshold (multiples of tensor std),,0.7,new parameter,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,4,HIGH,alpha,L1 penalty weight,0.005,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,4,HIGH,epochs,epoch count,1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,4,HIGH,lr,learning rate,0.1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,4,HIGH,strength,shrink threshold (multiples of tensor std),,0.9,new parameter,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,5,VERY_HIGH,alpha,L1 penalty weight,0.007,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,5,VERY_HIGH,epochs,epoch count,1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,5,VERY_HIGH,lr,learning rate,0.1,,parameter removed,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+L1_SHRINK,L1 Shrinkage Update,smoothing,5,5,VERY_HIGH,strength,shrink threshold (multiples of tensor std),,1.1,new parameter,"predecessor L1_SPARSE (composite l1-sparse: retain cross-entropy + L1 penalty, descended by SGD)"
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,0,OFF,n/a,n/a,OFF (no operation),OFF (no operation),no,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,1,VERY_LOW,fisher_quantile,Fisher normalisation scale (quantile),n/a,0.99,n/a - new operator,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,1,VERY_LOW,lambda,pull-back strength,n/a,0.1,n/a - new operator,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,2,LOW,fisher_quantile,Fisher normalisation scale (quantile),n/a,0.99,n/a - new operator,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,2,LOW,lambda,pull-back strength,n/a,0.2,n/a - new operator,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,3,MEDIUM,fisher_quantile,Fisher normalisation scale (quantile),n/a,0.99,n/a - new operator,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,3,MEDIUM,lambda,pull-back strength,n/a,0.3,n/a - new operator,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,4,HIGH,fisher_quantile,Fisher normalisation scale (quantile),n/a,0.99,n/a - new operator,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,4,HIGH,lambda,pull-back strength,n/a,0.4,n/a - new operator,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,5,VERY_HIGH,fisher_quantile,Fisher normalisation scale (quantile),n/a,0.99,n/a - new operator,none - newly added operator
+EWC_PB,Fisher-Weighted Pull-Back Update (EWC-style),smoothing,6,5,VERY_HIGH,lambda,pull-back strength,n/a,0.6,n/a - new operator,none - newly added operator

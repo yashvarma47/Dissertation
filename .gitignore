@@ -1,0 +1,36 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Datasets are downloaded, never committed
+data/
+
+# Third-party reference source code, downloaded for verification only.
+# Read to check our operators against the published implementations; never
+# vendored, modified, or submitted as part of this dissertation.
+# See docs/operator_source_inventory.md.
+reference_external/
+
+# Local tool settings -- machine-specific paths, not project content
+.claude/
+
+# Large artefacts.
+#
+# Checkpoints are excluded by default: they are ~90 MB each and Git stores every
+# version forever, so committing them normally would bloat the history
+# permanently. The one exception below is tracked through Git LFS instead.
+results/checkpoints/*.pt
+results/checkpoints/*.pth
+results/checkpoints/*.tar
+
+# EXCEPTION: the final original model, tracked via Git LFS (see .gitattributes).
+# This is the epoch-200 checkpoint whose selection was NOT influenced by test
+# accuracy, so it is the one a reader should reproduce against. Its provenance
+# audit is in docs/, and results/cifar10_resnet18_seed42_log.csv holds the full
+# 200-epoch training history.
+!results/checkpoints/cifar10_resnet18_seed42_final.pt
+
+# Keep the directory structure of results/
+!results/**/.gitkeep

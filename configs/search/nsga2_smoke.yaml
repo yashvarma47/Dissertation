@@ -1,0 +1,59 @@
+# NSGA-II SMOKE TEST -- Phase 7.
+#
+# Purpose: prove the search plumbing works end to end. Generate chromosomes,
+# decode them through the FINAL Phase 6e atomic lookup table, evaluate each one
+# through the real SEC, sort them into Pareto fronts, and save the outputs.
+#
+# This is NOT the experiment. The population and generation counts are far too
+# small to say anything about the Pareto front -- with 8 individuals over 2
+# generations the front is whatever the initial random draw happened to contain.
+# Any conclusion drawn from these numbers about which operators are good would
+# be an artefact of the sample size.
+#
+# Budget: 8 + 2 x 8 = 24 evaluations before caching, ~4 s each => ~2 minutes.
+# The full search (configs/evolution/nsga2.yaml) is 20 x 30 = 600.
+
+_base_:
+  - base.yaml
+  - data/cifar10.yaml
+  - model/resnet18.yaml
+  - evaluation/sec_debug.yaml
+
+search:
+  name: nsga2_smoke
+  algorithm: nsga2
+
+  # --- population ----------------------------------------------------------
+  population_size: 8        # brief allows 6-10
+  generations: 2            # brief allows 1-2
+  seed: 42                  # fixed: the whole smoke test must be reproducible
+
+  # --- variation -----------------------------------------------------------
+  # Integer-coded genome, so SBX / polynomial mutation do not apply. See
+  # medus.evolutionary.nsga2 for why uniform crossover rather than one-point.
+  crossover_probability: 0.9
+  mutation_probability: null   # null -> 1 / n_genes (= 1/30), the usual default
+
+  # Probability a layer group starts active in the initial population. Below
+  # 0.5 biases the first generation towards sparse strategies, which are both
+  # cheaper to evaluate and easier to read in a smoke test.
+  p_active: 0.5
+
+  # --- evaluation ----------------------------------------------------------
+  # Cache by canonical decoded strategy, not by genome: latent genes make many
+  # genomes decode to the same executable strategy, and the identity chromosome
+  # in particular is regenerated constantly by mutation.
+  cache_objectives: true
+
+  # --- output --------------------------------------------------------------
+  results_dir: results/nsga2/smoke
+
+# The SEC settings are inherited wholesale from evaluation/sec_debug.yaml:
+# forget_subset_size 512, eval_subset_size 1024, mia_nonmember_size 512,
+# batch_cap 8, num_workers 0, privacy_metric mia_auc.
+#
+# The intensity ladders come from configs/operators/lookup.yaml and are NOT
+# overridden here. The search selects only operators marked `selectable: true`
+# (gradient IDs 0,1,3,6,7 and smoothing IDs 1,2,4,5,6); ChromosomeBounds is
+# built from registry.selectable_operator_ids, so the demoted composite methods
+# RL and L1_SPARSE are unreachable by construction rather than by a filter.

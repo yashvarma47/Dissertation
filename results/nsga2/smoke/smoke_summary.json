@@ -1,0 +1,164 @@
+{
+  "phase": "7 - NSGA-II smoke test",
+  "warning": "Plumbing test only. Population and generation counts are far too small for the Pareto front to be meaningful.",
+  "config": {
+    "config_file": "search/nsga2_smoke.yaml",
+    "population_size": 8,
+    "generations": 2,
+    "seed": 42,
+    "crossover_probability": 0.9,
+    "mutation_probability": 0.03333333333333333,
+    "p_active": 0.5,
+    "cache_objectives": true,
+    "dataset": "cifar10",
+    "model": "resnet18",
+    "checkpoint": "cifar10_resnet18_seed42_best.pt",
+    "batch_cap": 8,
+    "eval_sizes": {
+      "forget": 512,
+      "retain": 1024,
+      "test": 1024,
+      "mia_nonmember": 512
+    }
+  },
+  "search_space": {
+    "n_groups": 6,
+    "gradient_operator_ids": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "smoothing_operator_ids": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "blocked_operators": {
+      "gradient": [
+        "RL",
+        "BE",
+        "AMUN"
+      ],
+      "smoothing": [
+        "L1_SPARSE",
+        "FF"
+      ]
+    },
+    "n_genes": 30
+  },
+  "counts": {
+    "individuals_evaluated": 23,
+    "cache_hits": 1,
+    "total_individual_slots": 24,
+    "unique_strategies": 23,
+    "successes": 23,
+    "failures": 0,
+    "generations_run": 2
+  },
+  "objectives": {
+    "obj1_forget_acc": {
+      "best": 0.015625,
+      "worst": 1.0
+    },
+    "obj2_utility_loss": {
+      "best": 0.0,
+      "worst": 0.978417
+    },
+    "obj3_privacy_leakage": {
+      "best": 0.002678,
+      "worst": 0.162811
+    }
+  },
+  "runtime": {
+    "n": 23,
+    "total": 158.26,
+    "mean": 6.881,
+    "min": 2.99,
+    "max": 15.852,
+    "wall_clock_total": 158.27
+  },
+  "pareto_front": {
+    "size": 8,
+    "saved": "results\\nsga2\\smoke\\pareto_front.csv"
+  },
+  "outputs": {
+    "pareto_front": "results\\nsga2\\smoke\\pareto_front.csv",
+    "evaluation_history": "results\\nsga2\\smoke\\evaluation_history.csv",
+    "generations": "results\\nsga2\\smoke\\generations.csv",
+    "final_population": "results\\nsga2\\smoke\\final_population.csv"
+  },
+  "checkpoint_sha256_before": "67dde6058de6ab831e367ff9173e4da15f8ccf3a03d6a224c7d634e296f53968",
+  "checkpoint_sha256_after": "67dde6058de6ab831e367ff9173e4da15f8ccf3a03d6a224c7d634e296f53968",
+  "checkpoint_unchanged": true,
+  "checks": [
+    {
+      "name": "2. gene indices map to correct lookup IDs",
+      "passed": true,
+      "detail": "g=[0, 1, 3, 6, 7] s=[1, 2, 4, 5, 6]"
+    },
+    {
+      "name": "3a. no non-selectable operator in the search space",
+      "passed": true,
+      "detail": "blocked: ['RL', 'BE', 'AMUN', 'L1_SPARSE', 'FF']"
+    },
+    {
+      "name": "1. chromosomes generated correctly",
+      "passed": true,
+      "detail": "8 individuals, 30 genes each"
+    },
+    {
+      "name": "10a. identity chromosome decodes to zero actions",
+      "passed": true,
+      "detail": "seeded as individual 0"
+    },
+    {
+      "name": "3b. no non-selectable method was executed",
+      "passed": true,
+      "detail": "used: ['BS', 'EWC_PB', 'FT', 'GA', 'L1_SHRINK', 'NEGGRAD_PLUS', 'RL_FORGET', 'SALUN', 'WFISHER', 'WNOISE']"
+    },
+    {
+      "name": "4. SEC ran successfully for every individual",
+      "passed": true,
+      "detail": "23/23 ok"
+    },
+    {
+      "name": "5. all three objectives finite for every individual",
+      "passed": true,
+      "detail": "24 evaluations incl. cache hits"
+    },
+    {
+      "name": "6. no NaN and no failed evaluations",
+      "passed": true,
+      "detail": "failures=0"
+    },
+    {
+      "name": "9. runtime logged per individual",
+      "passed": true,
+      "detail": "mean 6.881s  range 2.99-15.852s"
+    },
+    {
+      "name": "10b. level-0 / no-op individual matches the baseline",
+      "passed": true,
+      "detail": "obj1=1.0 obj2=0.0 seen 2x"
+    },
+    {
+      "name": "7. Pareto front saved",
+      "passed": true,
+      "detail": "8 individuals -> pareto_front.csv"
+    },
+    {
+      "name": "8. population history saved",
+      "passed": true,
+      "detail": "24 rows -> evaluation_history.csv"
+    },
+    {
+      "name": "11. original checkpoint unchanged",
+      "passed": true,
+      "detail": "67dde6058de6ab83"
+    }
+  ]
+}

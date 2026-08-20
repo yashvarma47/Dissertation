@@ -1,0 +1,119 @@
+{
+  "status": "ok",
+  "canonical_action_key": "4f53cda18c2baa0c",
+  "chromosome_flat": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "chromosome_json": {
+    "b": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "d_g": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "d_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "decoded_actions": [],
+  "operator_names_used": [],
+  "checkpoint_path": "results/checkpoints/cifar10_resnet18_seed42_best.pt",
+  "split_path": "results/splits/cifar10_forget_idx_seed1_10pct.csv",
+  "seed": 42,
+  "device": "cuda:0",
+  "obj1": 1.0,
+  "obj2": 0.0,
+  "obj3": 0.1699451999999999,
+  "forget_acc": 1.0,
+  "forget_loss": 0.0010077310835942626,
+  "forgetting_score": 0.0,
+  "test_acc": 0.9478,
+  "test_loss": 0.19146817417144776,
+  "original_test_acc": 0.9478,
+  "utility_loss_norm": 0.0,
+  "retain_acc": 1.0,
+  "retain_loss": 0.0010958309412002563,
+  "mia_auc": 0.5849726,
+  "privacy_leakage": 0.1699451999999999,
+  "mia_detail": {
+    "metric": "mia_auc",
+    "score_type": "neg_loss",
+    "auc": 0.5849726,
+    "leakage": 0.1699451999999999,
+    "n_members": 5000,
+    "n_nonmembers": 5000,
+    "auc_by_score_type": {
+      "neg_loss": 0.5849726,
+      "confidence": 0.5831230199999999
+    }
+  },
+  "runtime_seconds": 23.315019199973904,
+  "operator_results": [],
+  "eval_sizes": {
+    "forget": 5000,
+    "retain": 5000,
+    "test": 5000,
+    "mia_nonmember": 5000
+  },
+  "error": null
+}

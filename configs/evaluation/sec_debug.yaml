@@ -1,0 +1,53 @@
+# SEC debug configuration -- small subsets so one evaluation takes seconds.
+#
+# Subset sizes here are for DEVELOPMENT ONLY. A real search should measure f1
+# over the whole forget set; see sec_full.yaml notes at the bottom.
+
+_base_:
+  - base.yaml
+  - data/cifar10.yaml
+  - model/resnet18.yaml
+
+sec:
+  # theta_original -- the fixed starting point of every evaluation.
+  # Read-only: the SEC caches its weights in memory and never writes the file.
+  checkpoint: results/checkpoints/cifar10_resnet18_seed42_best.pt
+
+  # Reference test accuracy for obj2. Left null so the SEC measures it itself on
+  # the pristine model over the SAME test subset the objective uses. Do not
+  # substitute the checkpoint's full-test-set number: a small subset can score
+  # above it, which clamps obj2 to 0 and hides real utility loss.
+  original_test_acc: null
+
+  # DataLoader workers for SEC evaluation. 0 on Windows: worker processes are
+  # spawned per loader iteration, which for a few hundred samples costs far more
+  # than the loading itself.
+  num_workers: 0
+
+  # --- evaluation subsets (debug) ------------------------------------------
+  forget_subset_size: 512     # D_f  members for the MIA, and f1
+  eval_subset_size: 1024      # D_r (diagnostic) and D_T (utility)
+  mia_nonmember_size: 512     # held-out non-members, DISJOINT from the D_T subset
+  batch_size_key: train       # batch size used by the operators' gradient steps
+
+  # --- operator cost cap ---------------------------------------------------
+  # Maximum batches per epoch per operator. The dominant SEC cost is FT and RL's
+  # passes over D_r (45 000 samples); without a cap a single chromosome could
+  # take minutes. null = uncapped.
+  batch_cap: 8
+
+  # --- privacy -------------------------------------------------------------
+  privacy_metric: mia_auc     # rmia_auc is post-hoc only; see evaluation/privacy.py
+  mia_score_type: neg_loss    # or "confidence"; both AUCs are reported either way
+
+  # --- output --------------------------------------------------------------
+  results_dir: results/sec
+  summary_csv: results/sec/sec_debug_summary.csv
+
+# For a full-fidelity evaluation: forget_subset_size: null (all 5000 of D_f),
+# batch_cap: null, and PARTITION the 10 000 test images 5000/5000 between
+# utility and the MIA (eval_subset_size: 5000, mia_nonmember_size: 5000).
+# eval_subset_size: null would hand the whole test set to the utility objective
+# and leave no non-members for f3 -- build_unlearning_loaders raises rather than
+# letting the two objectives silently share samples.
+# Expect a far longer runtime per chromosome; measure before running a population.

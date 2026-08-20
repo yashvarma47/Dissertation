@@ -1,0 +1,4 @@
+﻿generation,evaluated,cache_hits,failures,wall_time,n_fronts,front_sizes,best_obj1_forget_acc,best_obj2_utility_loss,best_obj3_privacy_leakage,worst_obj1_forget_acc,worst_obj2_utility_loss,worst_obj3_privacy_leakage
+0,8,0,0,0.0,3,5|2|1,0.078125,0.0,0.014885,1.0,0.907503,0.1908
+1,8,0,0,61.323,1,8,0.078125,0.0,0.010384,1.0,0.886948,0.1744
+2,8,0,0,36.373,1,8,0.015625,0.0,0.002678,1.0,0.978417,0.162811

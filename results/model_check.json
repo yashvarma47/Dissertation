@@ -1,0 +1,178 @@
+{
+  "device": "cuda:0",
+  "models": {
+    "resnet18": {
+      "architecture": "resnet18",
+      "parameters": 11173962,
+      "layer_groups": [
+        {
+          "index": 0,
+          "name": "stem",
+          "modules": [
+            "conv1",
+            "bn1"
+          ],
+          "n_parameter_tensors": 3
+        },
+        {
+          "index": 1,
+          "name": "layer1",
+          "modules": [
+            "layer1"
+          ],
+          "n_parameter_tensors": 12
+        },
+        {
+          "index": 2,
+          "name": "layer2",
+          "modules": [
+            "layer2"
+          ],
+          "n_parameter_tensors": 15
+        },
+        {
+          "index": 3,
+          "name": "layer3",
+          "modules": [
+            "layer3"
+          ],
+          "n_parameter_tensors": 15
+        },
+        {
+          "index": 4,
+          "name": "layer4",
+          "modules": [
+            "layer4"
+          ],
+          "n_parameter_tensors": 15
+        },
+        {
+          "index": 5,
+          "name": "fc",
+          "modules": [
+            "fc"
+          ],
+          "n_parameter_tensors": 2
+        }
+      ],
+      "output_shape_cpu": [
+        4,
+        10
+      ],
+      "output_shape_cuda": [
+        128,
+        10
+      ]
+    },
+    "vgg19": {
+      "architecture": "vgg19_bn",
+      "parameters": 20040522,
+      "layer_groups": [
+        {
+          "index": 0,
+          "name": "features_block1",
+          "modules": [
+            "features.0",
+            "features.1",
+            "features.2",
+            "features.3",
+            "features.4",
+            "features.5",
+            "features.6"
+          ],
+          "n_parameter_tensors": 8
+        },
+        {
+          "index": 1,
+          "name": "features_block2",
+          "modules": [
+            "features.7",
+            "features.8",
+            "features.9",
+            "features.10",
+            "features.11",
+            "features.12",
+            "features.13"
+          ],
+          "n_parameter_tensors": 8
+        },
+        {
+          "index": 2,
+          "name": "features_block3",
+          "modules": [
+            "features.14",
+            "features.15",
+            "features.16",
+            "features.17",
+            "features.18",
+            "features.19",
+            "features.20",
+            "features.21",
+            "features.22",
+            "features.23",
+            "features.24",
+            "features.25",
+            "features.26"
+          ],
+          "n_parameter_tensors": 16
+        },
+        {
+          "index": 3,
+          "name": "features_block4",
+          "modules": [
+            "features.27",
+            "features.28",
+            "features.29",
+            "features.30",
+            "features.31",
+            "features.32",
+            "features.33",
+            "features.34",
+            "features.35",
+            "features.36",
+            "features.37",
+            "features.38",
+            "features.39"
+          ],
+          "n_parameter_tensors": 16
+        },
+        {
+          "index": 4,
+          "name": "features_block5",
+          "modules": [
+            "features.40",
+            "features.41",
+            "features.42",
+            "features.43",
+            "features.44",
+            "features.45",
+            "features.46",
+            "features.47",
+            "features.48",
+            "features.49",
+            "features.50",
+            "features.51",
+            "features.52"
+          ],
+          "n_parameter_tensors": 16
+        },
+        {
+          "index": 5,
+          "name": "classifier",
+          "modules": [
+            "classifier"
+          ],
+          "n_parameter_tensors": 2
+        }
+      ],
+      "output_shape_cpu": [
+        4,
+        10
+      ],
+      "output_shape_cuda": [
+        128,
+        10
+      ]
+    }
+  }
+}

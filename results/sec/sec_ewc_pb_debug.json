@@ -1,0 +1,183 @@
+{
+  "status": "ok",
+  "canonical_action_key": "ce6bd7b60fed0b34",
+  "chromosome_flat": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+  ],
+  "chromosome_json": {
+    "b": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "g": [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    "s": [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    "d_g": [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    "d_s": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0
+    ]
+  },
+  "decoded_actions": [
+    {
+      "group_index": 4,
+      "group_name": "layer4",
+      "family": "gradient",
+      "operator_id": 7,
+      "operator_name": "RL_FORGET",
+      "level": 4,
+      "level_name": "HIGH",
+      "hparams": {
+        "lr": 0.012,
+        "epochs": 1
+      }
+    },
+    {
+      "group_index": 4,
+      "group_name": "layer4",
+      "family": "smoothing",
+      "operator_id": 6,
+      "operator_name": "EWC_PB",
+      "level": 3,
+      "level_name": "MEDIUM",
+      "hparams": {
+        "lambda": 0.3,
+        "fisher_quantile": 0.99
+      }
+    }
+  ],
+  "operator_names_used": [
+    "EWC_PB",
+    "RL_FORGET"
+  ],
+  "checkpoint_path": "results/checkpoints/cifar10_resnet18_seed42_best.pt",
+  "split_path": "results/splits/cifar10_forget_idx_seed1_10pct.csv",
+  "seed": 42,
+  "device": "cuda:0",
+  "obj1": 0.759765625,
+  "obj2": 0.2723535457348407,
+  "obj3": 0.1321258544921875,
+  "forget_acc": 0.759765625,
+  "forget_loss": 0.7171527445316315,
+  "forgetting_score": 0.240234375,
+  "test_acc": 0.69140625,
+  "test_loss": 0.9457559585571289,
+  "original_test_acc": 0.9501953125,
+  "utility_loss_norm": 0.2723535457348407,
+  "retain_acc": 0.787109375,
+  "retain_loss": 0.7021655440330505,
+  "mia_auc": 0.5660629272460938,
+  "privacy_leakage": 0.1321258544921875,
+  "mia_detail": {
+    "metric": "mia_auc",
+    "score_type": "neg_loss",
+    "auc": 0.5660629272460938,
+    "leakage": 0.1321258544921875,
+    "n_members": 512,
+    "n_nonmembers": 512,
+    "auc_by_score_type": {
+      "neg_loss": 0.5660629272460938,
+      "confidence": 0.54241943359375
+    }
+  },
+  "runtime_seconds": 4.230253399990033,
+  "operator_results": [
+    {
+      "operator": "RL_FORGET",
+      "group": "layer4",
+      "hparams": {
+        "lr": 0.012,
+        "epochs": 1
+      },
+      "steps": 8,
+      "mean_loss": 7.419623792171478,
+      "wall_time": 0.733,
+      "parameter_delta_norm": 0.6502787791979627,
+      "diverged": false
+    },
+    {
+      "operator": "EWC_PB",
+      "group": "layer4",
+      "hparams": {
+        "lambda": 0.3,
+        "fisher_quantile": 0.99
+      },
+      "steps": 15,
+      "mean_loss": NaN,
+      "wall_time": 0.665,
+      "parameter_delta_norm": 0.12725709666691573,
+      "diverged": false,
+      "extra": {
+        "lambda": 0.3,
+        "fisher_quantile": 0.99,
+        "fisher_scale": 0.000458923838,
+        "retain_batches": 8
+      }
+    }
+  ],
+  "eval_sizes": {
+    "forget": 512,
+    "retain": 1024,
+    "test": 1024,
+    "mia_nonmember": 512
+  },
+  "error": null,
+  "hparam_override": null
+}

@@ -1,0 +1,186 @@
+"""Forward-pass evaluation metrics.
+
+Everything here runs under ``torch.no_grad()`` with the model in ``eval()``
+mode. That is a supervisor requirement -- objective values are computed by
+forward passes only -- and it also matters for correctness in two ways that are
+easy to get wrong:
+
+* ``eval()`` makes BatchNorm use its stored running statistics instead of the
+  batch statistics. In ``train()`` mode the measured accuracy would depend on
+  how samples happened to be grouped into batches, so the same model would score
+  differently on the same data.
+* ``no_grad()`` prevents the evaluation itself from building a graph, which on a
+  4 GB card is the difference between fitting and not fitting.
+
+A single pass produces everything the three objectives need: aggregate loss and
+accuracy for ``f1``/``f2``, and the per-sample loss and confidence that the MIA
+in :mod:`medus.evaluation.privacy` consumes for ``f3``. Evaluating twice would
+double the dominant cost of an SEC call.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.utils.data import DataLoader
+
+
+@dataclass
+class EvalOutput:
+    """Result of one forward-pass evaluation over a loader.
+
+    Attributes
+    ----------
+    loss:
+        Mean cross-entropy over the split.
+    accuracy:
+        Top-1 accuracy in ``[0, 1]``.
+    n_samples:
+        Number of samples evaluated.
+    per_sample_loss:
+        Cross-entropy per sample. Low loss on a training sample is the classic
+        membership signal.
+    per_sample_confidence:
+        Max softmax probability per sample -- the second membership signal.
+    per_sample_correct:
+        Boolean correctness per sample.
+    """
+
+    loss: float
+    accuracy: float
+    n_samples: int
+    per_sample_loss: np.ndarray
+    per_sample_confidence: np.ndarray
+    per_sample_correct: np.ndarray
+
+    def summary(self) -> dict[str, float]:
+        return {
+            "loss": self.loss,
+            "accuracy": self.accuracy,
+            "n_samples": self.n_samples,
+        }
+
+
+@torch.no_grad()
+def evaluate(
+    model: nn.Module,
+    loader: DataLoader,
+    device: str = "cpu",
+    collect_per_sample: bool = True,
+) -> EvalOutput:
+    """Evaluate ``model`` over ``loader`` with forward passes only.
+
+    Parameters
+    ----------
+    collect_per_sample:
+        If ``False``, the per-sample arrays come back empty. Set it to ``False``
+        for splits whose per-sample scores are not needed (``D_r``), to avoid
+        holding 45 000 floats for a diagnostic.
+
+    Raises
+    ------
+    ValueError
+        If the loader is empty -- silently returning ``nan`` here would surface
+        much later as an unexplained objective value.
+
+    Notes
+    -----
+    The model's training mode is restored on exit, so calling this between two
+    operators of one chromosome cannot change what the next operator sees.
+    """
+    was_training = model.training
+    model.eval()
+
+    total_loss = 0.0
+    total_correct = 0
+    total_samples = 0
+    losses: list[np.ndarray] = []
+    confidences: list[np.ndarray] = []
+    corrects: list[np.ndarray] = []
+
+    try:
+        for images, labels in loader:
+            images = images.to(device, non_blocking=True)
+            labels = labels.to(device, non_blocking=True)
+
+            logits = model(images)
+            sample_loss = F.cross_entropy(logits, labels, reduction="none")
+            predictions = logits.argmax(dim=1)
+            correct = predictions == labels
+
+            total_loss += float(sample_loss.sum().item())
+            total_correct += int(correct.sum().item())
+            total_samples += labels.size(0)
+
+            if collect_per_sample:
+                losses.append(sample_loss.detach().cpu().numpy())
+                confidences.append(
+                    F.softmax(logits, dim=1).max(dim=1).values.detach().cpu().numpy()
+                )
+                corrects.append(correct.detach().cpu().numpy())
+    finally:
+        model.train(was_training)
+
+    if total_samples == 0:
+        raise ValueError("cannot evaluate an empty loader")
+
+    empty = np.array([], dtype=np.float32)
+    return EvalOutput(
+        loss=total_loss / total_samples,
+        accuracy=total_correct / total_samples,
+        n_samples=total_samples,
+        per_sample_loss=np.concatenate(losses) if losses else empty,
+        per_sample_confidence=np.concatenate(confidences) if confidences else empty,
+        per_sample_correct=np.concatenate(corrects) if corrects else empty.astype(bool),
+    )
+
+
+def forgetting_objective(forget_accuracy: float) -> float:
+    """``obj1`` -- the forgetting objective, **minimised**.
+
+    ``obj1 = forget_acc``: the accuracy of the unlearned model on ``D_f``.
+    Lower is better, because the model should no longer classify the forgotten
+    samples correctly.
+
+    Beware the sign convention. The identity chromosome scores ``obj1 = 1.0``,
+    which is the **worst** possible value -- the model still remembers ``D_f``
+    perfectly. It is not "good forgetting". Report
+    :func:`forgetting_score` when a human needs to read the number.
+    """
+    return float(forget_accuracy)
+
+
+def forgetting_score(forget_accuracy: float) -> float:
+    """Human-readable forgetting, ``1 - forget_acc``. **Higher is better.**
+
+    Never use this as the NSGA-II objective -- NSGA-II minimises, so it would
+    invert the search.
+    """
+    return float(1.0 - forget_accuracy)
+
+
+def utility_objective(test_accuracy: float, original_test_accuracy: float) -> float:
+    """``obj2`` -- normalised utility loss, **minimised**.
+
+    ``obj2 = max(0, original_test_acc - test_acc) / original_test_acc``
+
+    Normalising by the original accuracy makes the objective comparable across
+    models and datasets whose baseline accuracies differ (ResNet-18 on CIFAR-10
+    versus VGG19 on Tiny ImageNet). Clamping at zero means a strategy that
+    *improves* test accuracy scores 0 rather than a negative value, which would
+    otherwise dominate the Pareto front for a reason unrelated to unlearning.
+
+    Raises
+    ------
+    ValueError
+        If ``original_test_accuracy`` is not positive.
+    """
+    if original_test_accuracy <= 0:
+        raise ValueError(
+            f"original_test_accuracy must be > 0, got {original_test_accuracy}"
+        )
+    return float(max(0.0, original_test_accuracy - test_accuracy) / original_test_accuracy)

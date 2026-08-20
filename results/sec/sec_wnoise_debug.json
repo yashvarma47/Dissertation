@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "canonical_action_key": "68b46cb2f64c33df",
+  "chromosome_flat": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
+  ],
+  "chromosome_json": {
+    "b": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "g": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "d_g": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "d_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  },
+  "decoded_actions": [
+    {
+      "group_index": 5,
+      "group_name": "fc",
+      "family": "smoothing",
+      "operator_id": 4,
+      "operator_name": "WNOISE",
+      "level": 3,
+      "level_name": "MEDIUM",
+      "hparams": {
+        "sigma": 1.0
+      }
+    }
+  ],
+  "operator_names_used": [
+    "WNOISE"
+  ],
+  "checkpoint_path": "results/checkpoints/cifar10_resnet18_seed42_best.pt",
+  "split_path": "results/splits/cifar10_forget_idx_seed1_10pct.csv",
+  "seed": 42,
+  "device": "cuda:0",
+  "obj1": 1.0,
+  "obj2": 0.003083247687564234,
+  "obj3": 0.20458221435546875,
+  "forget_acc": 1.0,
+  "forget_loss": 0.0011444567935541272,
+  "forgetting_score": 0.0,
+  "test_acc": 0.947265625,
+  "test_loss": 0.19729469902813435,
+  "original_test_acc": 0.9501953125,
+  "utility_loss_norm": 0.003083247687564234,
+  "retain_acc": 1.0,
+  "retain_loss": 0.0014373307494679466,
+  "mia_auc": 0.6022911071777344,
+  "privacy_leakage": 0.20458221435546875,
+  "mia_detail": {
+    "metric": "mia_auc",
+    "score_type": "neg_loss",
+    "auc": 0.6022911071777344,
+    "leakage": 0.20458221435546875,
+    "n_members": 512,
+    "n_nonmembers": 512,
+    "auc_by_score_type": {
+      "neg_loss": 0.6022911071777344,
+      "confidence": 0.6012191772460938
+    }
+  },
+  "runtime_seconds": 2.803275100013707,
+  "operator_results": [
+    {
+      "operator": "WNOISE",
+      "group": "fc",
+      "hparams": {
+        "sigma": 1.0
+      },
+      "steps": 2,
+      "mean_loss": NaN,
+      "wall_time": 0.008,
+      "parameter_delta_norm": 6.556258919845833,
+      "diverged": false,
+      "extra": {
+        "sigma": 1.0,
+        "scaling": "relative_to_tensor_std",
+        "tensors_perturbed": 2,
+        "tensors_skipped_zero_std": 0,
+        "mean_tensor_std": 0.06404
+      }
+    }
+  ],
+  "eval_sizes": {
+    "forget": 512,
+    "retain": 1024,
+    "test": 1024,
+    "mia_nonmember": 512
+  },
+  "error": null,
+  "hparam_override": null
+}

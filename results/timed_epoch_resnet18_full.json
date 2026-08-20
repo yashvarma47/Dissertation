@@ -1,0 +1,27 @@
+{
+  "mode": "full",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "model": "resnet18",
+  "batch_size": 64,
+  "amp": false,
+  "samples": 50000,
+  "batches": 782,
+  "epoch_seconds": 97.85,
+  "samples_per_second": 511.0,
+  "train_loss": 1.9821,
+  "train_accuracy": 0.2773,
+  "peak_cuda_memory_gb": 2.943,
+  "projected_seconds": {
+    "20": 1957.1,
+    "50": 4892.7,
+    "100": 9785.4,
+    "200": 19570.8
+  },
+  "projected_readable": {
+    "20": "32m 37s",
+    "50": "1h 21m 33s",
+    "100": "2h 43m 05s",
+    "200": "5h 26m 11s"
+  }
+}

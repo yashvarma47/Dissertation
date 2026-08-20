@@ -1,0 +1,154 @@
+{
+  "status": "ok",
+  "canonical_action_key": "45eaa4eea132d720",
+  "chromosome_flat": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+  ],
+  "chromosome_json": {
+    "b": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "g": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "s": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "d_g": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "d_s": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0
+    ]
+  },
+  "decoded_actions": [
+    {
+      "group_index": 4,
+      "group_name": "layer4",
+      "family": "smoothing",
+      "operator_id": 2,
+      "operator_name": "WFISHER",
+      "level": 3,
+      "level_name": "MEDIUM",
+      "hparams": {
+        "alpha": 50.0
+      }
+    }
+  ],
+  "operator_names_used": [
+    "WFISHER"
+  ],
+  "checkpoint_path": "results/checkpoints/cifar10_resnet18_seed42_best.pt",
+  "split_path": "results/splits/cifar10_forget_idx_seed1_10pct.csv",
+  "seed": 42,
+  "device": "cuda:0",
+  "obj1": 0.767578125,
+  "obj2": 0.23741007194244604,
+  "obj3": 0.0428924560546875,
+  "forget_acc": 0.767578125,
+  "forget_loss": 1.0311347842216492,
+  "forgetting_score": 0.232421875,
+  "test_acc": 0.724609375,
+  "test_loss": 1.4083140194416046,
+  "original_test_acc": 0.9501953125,
+  "utility_loss_norm": 0.23741007194244604,
+  "retain_acc": 0.8017578125,
+  "retain_loss": 0.8571256622672081,
+  "mia_auc": 0.5214462280273438,
+  "privacy_leakage": 0.0428924560546875,
+  "mia_detail": {
+    "metric": "mia_auc",
+    "score_type": "neg_loss",
+    "auc": 0.5214462280273438,
+    "leakage": 0.0428924560546875,
+    "n_members": 512,
+    "n_nonmembers": 512,
+    "auc_by_score_type": {
+      "neg_loss": 0.5214462280273438,
+      "confidence": 0.5042648315429688
+    }
+  },
+  "runtime_seconds": 4.763452799990773,
+  "operator_results": [
+    {
+      "operator": "WFISHER",
+      "group": "layer4",
+      "hparams": {
+        "alpha": 50.0
+      },
+      "steps": 15,
+      "mean_loss": NaN,
+      "wall_time": 1.847,
+      "parameter_delta_norm": 0.5173605869421788,
+      "diverged": false,
+      "extra": {
+        "alpha": 50.0,
+        "n_forget_samples": 512,
+        "n_retain_samples": 512,
+        "perturbation_norm": 0.010347
+      }
+    }
+  ],
+  "eval_sizes": {
+    "forget": 512,
+    "retain": 1024,
+    "test": 1024,
+    "mia_nonmember": 512
+  },
+  "error": null,
+  "hparam_override": null
+}

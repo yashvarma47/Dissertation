@@ -1,0 +1,615 @@
+<title>MED-US Operator Library</title>
+<style>
+  :root {
+    --paper:      #F6F7F9;
+    --surface:    #FFFFFF;
+    --ink:        #10151C;
+    --muted:      #5A6472;
+    --faint:      #7C8593;
+    --rule:       #D9DDE3;
+    --rule-soft:  #E8EBEF;
+    --accent:     #1B4D8F;
+    --accent-bg:  #EAF0F8;
+    --keep:       #2F6B4F;
+    --keep-bg:    #E7F0EA;
+    --demote:     #8A5A2B;
+    --demote-bg:  #F4EDE3;
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0E1116;
+      --surface:    #151A21;
+      --ink:        #E6E9EE;
+      --muted:      #98A2B0;
+      --faint:      #7E8895;
+      --rule:       #262E38;
+      --rule-soft:  #1D242C;
+      --accent:     #7FA8DC;
+      --accent-bg:  #172231;
+      --keep:       #6FB58C;
+      --keep-bg:    #15241C;
+      --demote:     #C79A63;
+      --demote-bg:  #241B10;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:      #0E1116;
+    --surface:    #151A21;
+    --ink:        #E6E9EE;
+    --muted:      #98A2B0;
+    --faint:      #7E8895;
+    --rule:       #262E38;
+    --rule-soft:  #1D242C;
+    --accent:     #7FA8DC;
+    --accent-bg:  #172231;
+    --keep:       #6FB58C;
+    --keep-bg:    #15241C;
+    --demote:     #C79A63;
+    --demote-bg:  #241B10;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 3.5rem 1.5rem 5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 60rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .measure { max-width: 40rem; }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .standfirst {
+    font-family: var(--serif);
+    font-size: 1.14rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+    max-width: 42rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--faint);
+    padding-top: 0.35rem;
+  }
+
+  /* ---------- the rule ---------- */
+
+  .rulebox {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .rulebox p { margin: 0; max-width: 46rem; }
+
+  .rulebox .label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ---------- sections ---------- */
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  h2 .num {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.94rem;
+    margin: 0;
+    max-width: 44rem;
+  }
+
+  /* ---------- tables ---------- */
+
+  .scroller {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 40rem;
+    font-size: 0.88rem;
+  }
+
+  thead th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--faint);
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 0.72rem 0.9rem;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  .num-cell {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  code, .op {
+    font-family: var(--mono);
+    font-size: 0.86em;
+  }
+
+  .op {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .action { color: var(--muted); }
+
+  .prov {
+    font-size: 0.8rem;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  /* ---------- chips ---------- */
+
+  .chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.16rem 0.5rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .chip-keep   { background: var(--keep-bg);   color: var(--keep); }
+  .chip-demote { background: var(--demote-bg); color: var(--demote); }
+
+  .chip-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- verification ---------- */
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 1.1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat .figure {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--keep);
+  }
+
+  .stat .caption {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  ul.checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 46rem;
+  }
+
+  ul.checks li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: 0.5rem;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  ul.checks li::before {
+    content: "✓";
+    color: var(--keep);
+    font-weight: 700;
+  }
+
+  ul.checks strong { color: var(--ink); font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  footer code { color: var(--muted); }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">Phase 6e · Atomicity cleanup</div>
+    <h1>MED-US Operator Library</h1>
+    <p class="standfirst">
+      The searchable operator library now contains five gradient and five
+      smoothing operators, every one of them a single atomic layer-wise action.
+      Full published methods have been moved out of the search space and kept as
+      baselines.
+    </p>
+    <div class="meta">
+      <span>ResNet-18 · CIFAR-10</span>
+      <span>19 August 2026</span>
+      <span>NSGA-II not yet started</span>
+    </div>
+  </header>
+
+  <div class="rulebox">
+    <div class="label">Rule applied</div>
+    <p>
+      Only <strong>atomic / basic layer-wise operators</strong> are selectable by a
+      chromosome. An entry is atomic if applying it to one layer group performs
+      exactly one of: one loss and one update loop over one data source; one loss
+      and one update loop over several sources combined into a
+      <em>single</em> backward pass; or one direct parameter write.
+    </p>
+    <p>
+      Auxiliary work that writes no parameters — generating target labels from a
+      frozen copy, estimating a Fisher matrix, ranking weights by saliency — does
+      not break atomicity. What breaks it is a <strong>second update the
+      chromosome cannot see, dose, or remove</strong>.
+    </p>
+  </div>
+
+  <section>
+    <h2><span class="num">01</span> Gradient operators</h2>
+    <p class="note">
+      Selected by the <code>g</code> gene, applied first within a layer group.
+      Gene values index into the selectable-ID tuple; lookup IDs are the stable
+      identifiers recorded in results.
+    </p>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Gene</th><th>ID</th><th>Operator</th>
+            <th>Single atomic action</th><th>Provenance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num-cell">0</td><td class="num-cell">0</td>
+            <td><span class="op">GA</span><br><span class="prov">Gradient Ascent Forget Update</span></td>
+            <td class="action">One update loop over <code>D_f</code> descending <code>−CE(f(x), y)</code></td>
+            <td class="prov">verified — <code>GA.py</code></td>
+          </tr>
+          <tr>
+            <td class="num-cell">1</td><td class="num-cell">1</td>
+            <td><span class="op">FT</span><br><span class="prov">Gradient Descent Retain Update</span></td>
+            <td class="action">One update loop over <code>D_r</code> descending <code>CE(f(x), y)</code></td>
+            <td class="prov">verified — <code>FT_iter</code></td>
+          </tr>
+          <tr>
+            <td class="num-cell">2</td><td class="num-cell">3</td>
+            <td><span class="op">BS</span><br><span class="prov">Boundary-Label Forget Update</span></td>
+            <td class="action">One update loop over <code>D_f</code> towards FGSM nearest-wrong labels; the frozen copy generates labels only</td>
+            <td class="prov">verified — <code>boundary_sh.py</code></td>
+          </tr>
+          <tr>
+            <td class="num-cell">3</td><td class="num-cell">6</td>
+            <td><span class="op">NEGGRAD_PLUS</span><br><span class="prov">Joint Ascent–Descent Update</span></td>
+            <td class="action">One combined loss <code>α·CE(retain) − (1−α)·CE(forget)</code>, <strong>one</strong> backward, one step</td>
+            <td class="prov">verified — <code>neggrad.py</code></td>
+          </tr>
+          <tr>
+            <td class="num-cell">4</td><td class="num-cell">7</td>
+            <td><span class="op">RL_FORGET</span><br><span class="prov">Random-Label Forget Update</span></td>
+            <td class="action">One update loop over <code>D_f</code> with uniformly resampled labels — no retain pass</td>
+            <td class="prov">atomic half of <code>RL</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> Smoothing operators</h2>
+    <p class="note">
+      Selected by the <code>s</code> gene, applied second within a layer group.
+      <span class="op">SALUN</span> and <span class="op">EWC_PB</span> are
+      <strong>damage limiters</strong>: they revert part of a preceding gradient
+      update, so rising intensity means <em>less</em> forgetting and more retained
+      utility. Both are explicit no-ops if no gradient operator ran on the same
+      group.
+    </p>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Gene</th><th>ID</th><th>Operator</th>
+            <th>Single atomic action</th><th>Provenance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num-cell">0</td><td class="num-cell">1</td>
+            <td><span class="op">SALUN</span><br><span class="prov">Saliency-Masked Restore Update</span></td>
+            <td class="action">One masked write, <code>θ ← θ⊙m + θ_anchor⊙(1−m)</code>, <code>m</code> = top-<em>k</em> forget saliency</td>
+            <td class="prov">atomic action of SalUn</td>
+          </tr>
+          <tr>
+            <td class="num-cell">1</td><td class="num-cell">2</td>
+            <td><span class="op">WFISHER</span><br><span class="prov">WoodFisher-Weighted Direct Update</span></td>
+            <td class="action">One write, <code>θ ← θ + α·WF(ḡ_f − ḡ_r)</code>; no fine-tuning loop</td>
+            <td class="prov">verified — <code>Wfisher.py</code></td>
+          </tr>
+          <tr>
+            <td class="num-cell">2</td><td class="num-cell">4</td>
+            <td><span class="op">WNOISE</span><br><span class="prov">Relative Weight Noise</span></td>
+            <td class="action">One write, <code>θ ← θ + ε·σ·std(θ)</code>, scaled per parameter tensor</td>
+            <td class="prov">MED-US original</td>
+          </tr>
+          <tr>
+            <td class="num-cell">3</td><td class="num-cell">5</td>
+            <td><span class="op">L1_SHRINK</span><br><span class="prov">L1 Shrinkage Update</span></td>
+            <td class="action">One soft-threshold write, <code>θ ← sign(θ)·max(|θ|−λ, 0)</code>; no data, no optimiser</td>
+            <td class="prov">proximal L1 step</td>
+          </tr>
+          <tr>
+            <td class="num-cell">4</td><td class="num-cell">6</td>
+            <td><span class="op">EWC_PB</span><br><span class="prov">Fisher-Weighted Pull-Back Update</span></td>
+            <td class="action">One write, <code>θ ← θ − λ·F̂⊙(θ − θ_anchor)</code>, <code>F̂</code> = retain-set diagonal Fisher</td>
+            <td class="prov">single step of the EWC penalty</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> Demoted to baseline / reference</h2>
+    <p class="note">
+      <span class="op">RL</span> and <span class="op">L1_SPARSE</span> remain
+      implemented and runnable, so published-baseline numbers can still be
+      reported — they are simply unreachable by any chromosome. The remaining
+      three are declared with their sources but unported.
+    </p>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Entry</th><th>Why it is not an operator</th>
+            <th>Replacement</th><th>State</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num-cell">g2</td>
+            <td><span class="op">RL</span></td>
+            <td class="action"><strong>Composite.</strong> A random-label pass over <code>D_f</code> <em>followed by</em> a true-label pass over <code>D_r</code> — two atomic actions behind one gene value.</td>
+            <td class="action"><span class="op">RL_FORGET</span> + <span class="op">FT</span></td>
+            <td><span class="chip chip-demote">runnable baseline</span></td>
+          </tr>
+          <tr>
+            <td class="num-cell">s0</td>
+            <td><span class="op">L1_SPARSE</span></td>
+            <td class="action"><strong>Composite.</strong> Retain cross-entropy <em>plus</em> an L1 penalty — a gradient-descent step hidden inside the smoothing channel.</td>
+            <td class="action"><span class="op">L1_SHRINK</span> + <span class="op">FT</span></td>
+            <td><span class="chip chip-demote">runnable baseline</span></td>
+          </tr>
+          <tr>
+            <td class="num-cell">g4</td>
+            <td><span class="op">BE</span></td>
+            <td class="action">Multi-stage method: widens the classifier by one logit, trains, then removes it.</td>
+            <td class="action">—</td>
+            <td><span class="chip chip-demote">reference only</span></td>
+          </tr>
+          <tr>
+            <td class="num-cell">g5</td>
+            <td><span class="op">AMUN</span></td>
+            <td class="action">Full pipeline: PGD-L2 adversarial generation for every forget sample, then fine-tuning.</td>
+            <td class="action">—</td>
+            <td><span class="chip chip-demote">reference only</span></td>
+          </tr>
+          <tr>
+            <td class="num-cell">s3</td>
+            <td><span class="op">FF</span></td>
+            <td class="action">Full-model Fisher estimation followed by curvature-scaled noise across the whole network.</td>
+            <td class="action"><span class="op">WFISHER</span>, <span class="op">EWC_PB</span></td>
+            <td><span class="chip chip-demote">reference only</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Also out of scope entirely: SCRUB and every other teacher–student method,
+      and any influence, distillation, Bayesian or certified method.
+      <span class="op">NEGGRAD_PLUS</span> is the extracted NegGrad+ <em>update</em>,
+      not SCRUB.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Atomicity and intensity</h2>
+    <div class="chip-row">
+      <span class="chip chip-keep">10 / 10 atomic</span>
+      <span class="chip chip-keep">levels 0–5 on every operator</span>
+      <span class="chip chip-keep">no lookup ID renumbered</span>
+    </div>
+    <p class="note">
+      All ten selectable operators are atomic, and each supports the full ordinal
+      intensity range — <code>0 = OFF</code>, then <code>VERY_LOW</code>,
+      <code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>,
+      <code>VERY_HIGH</code>. Level 0 never indexes the lookup table and was
+      verified end-to-end as an exact no-op, not merely a skipped decode step.
+      Levels 1–5 are distinct for every operator, calibrated on the real
+      checkpoint through the SEC.
+    </p>
+    <p class="note">
+      Demoted entries keep their original lookup IDs and the atomic replacements
+      were appended, so nothing was silently renumbered. What changed is which
+      IDs are selectable — gradient <code>(0,1,3,6,7)</code>, smoothing
+      <code>(1,2,4,5,6)</code> — and therefore what each gene value means. No
+      population search has been run, so no recorded genome is affected; the
+      full old-to-new mapping is in the audit document.
+    </p>
+    <p class="note">
+      Only operators whose behaviour actually changed were recalibrated:
+      <span class="op">RL_FORGET</span>, <span class="op">L1_SHRINK</span> and
+      <span class="op">EWC_PB</span>. Removing the hidden retain pass moved
+      <span class="op">RL_FORGET</span>'s usable learning-rate range down by
+      roughly ten times, which is the clearest evidence that the composite entry
+      was doing extra work.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> Verification</h2>
+    <div class="stats">
+      <div class="stat">
+        <span class="figure">419</span>
+        <span class="caption">tests passed</span>
+      </div>
+      <div class="stat">
+        <span class="figure">60</span>
+        <span class="caption">SEC checks</span>
+      </div>
+      <div class="stat">
+        <span class="figure">0</span>
+        <span class="caption">NaN / failures</span>
+      </div>
+      <div class="stat">
+        <span class="figure">0.0</span>
+        <span class="caption">level-0 deviation</span>
+      </div>
+    </div>
+    <ul class="checks">
+      <li><strong>419 unit tests passed</strong>, none failed — including new tests pinning the atomicity rule, the selectable-ID set, and each demoted method by name.</li>
+      <li><strong>60 SEC evaluations</strong> on the real checkpoint: all ten selectable operators at every level 0–5.</li>
+      <li><strong>Zero NaN and zero objective failures</strong> across every calibration and verification sweep.</li>
+      <li><strong>Level 0 is an exact no-op</strong> — identical objectives to the identity chromosome, bit for bit.</li>
+      <li><strong>No non-selectable method is reachable</strong> by chromosome decoding, checked at every gene value.</li>
+      <li><strong>All metrics finite and populated</strong>: forget accuracy and loss, retain and test accuracy and loss, utility loss, MIA AUC, runtime.</li>
+      <li><strong>Original checkpoint unchanged</strong>, SHA-256 verified before and after every run.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>Full audit and old-to-new gene mapping: <code>docs/operator_method_audit.md</code></div>
+    <div>Calibration evidence: <code>docs/intensity_calibration.md</code> · <code>results/calibration/</code></div>
+    <div>Provenance record: <code>docs/operator_source_inventory.md</code></div>
+  </footer>
+
+</div>

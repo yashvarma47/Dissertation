@@ -1,0 +1,36 @@
+# NSGA-II settings -- NOT USED until Phase 8. Recorded now so that the compute
+# budget stays visible while earlier phases are designed.
+
+evolution:
+  algorithm: nsga2
+  population_size: 20
+  generations: 30
+  # 20 x 30 = 600 SEC calls. At ~2 min per call that is ~20 GPU-hours on the
+  # GTX 1650, so objective caching and short unlearning schedules are mandatory,
+  # not optional.
+
+  selection: binary_tournament
+  crossover:
+    type: uniform_integer   # genome is integer-coded, so SBX does not apply
+    probability: 0.9
+  mutation:
+    type: random_reset      # per-gene reset within its own bounds
+    probability: null       # null -> 1/n_genes, the standard default
+  elitism: true
+
+objectives:
+  # All objectives are MINIMISED.
+  f1:
+    name: forgetting_efficacy
+    description: gap to the retrained reference model on D_f
+  f2:
+    name: utility_preservation
+    description: utility lost on D_r / D_T relative to the original model
+  f3:
+    name: privacy_leakage
+    description: "abs(MIA AUC - 0.5) -- 0 means the attack is at chance level"
+
+evaluation:
+  privacy_metric: mia_auc   # see medus.evaluation.privacy; rmia_auc is post-hoc only
+  cache_objectives: true    # keyed by the canonical decoded strategy
+  results_dir: results/sec

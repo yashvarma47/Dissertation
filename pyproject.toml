@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medus"
+version = "0.1.0"
+description = "MED-US: Multi-Objective Evolutionary Design of Unlearning Strategies"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+authors = [{ name = "MSc Dissertation, University of Nottingham" }]
+
+# Runtime dependencies are pinned in requirements.txt / requirements-torch.txt.
+# They are intentionally NOT duplicated here: torch must come from the cu121
+# wheel index, which pyproject cannot express portably.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
+markers = [
+    "slow: marks tests that train or evaluate models (deselect with '-m \"not slow\"')",
+    "gpu: marks tests that require CUDA",
+]

@@ -1,0 +1,41 @@
+# VGG19 (batch-norm), CIFAR variant -- SECONDARY architecture, deferred to Phase 9.
+
+model:
+  name: vgg19_bn
+  variant: cifar
+  pretrained: false
+
+  # Coarse blocks for the first implementation, so L = 6 as for ResNet-18.
+  # This keeps the chromosome length identical across architectures, which makes
+  # the two sets of results directly comparable.
+  layer_groups:
+    - name: features_block1
+      modules: [features.0, features.1, features.2, features.3, features.4, features.5, features.6]
+    - name: features_block2
+      modules: [features.7, features.8, features.9, features.10, features.11, features.12, features.13]
+    - name: features_block3
+      modules: [features.14, features.15, features.16, features.17, features.18, features.19,
+                features.20, features.21, features.22, features.23, features.24, features.25, features.26]
+    - name: features_block4
+      modules: [features.27, features.28, features.29, features.30, features.31, features.32,
+                features.33, features.34, features.35, features.36, features.37, features.38, features.39]
+    - name: features_block5
+      modules: [features.40, features.41, features.42, features.43, features.44, features.45,
+                features.46, features.47, features.48, features.49, features.50, features.51, features.52]
+    - name: classifier
+      modules: [classifier]
+
+  # NOTE: the explicit indices above assume torchvision's vgg19_bn feature
+  # numbering. Phase 9 must verify them against the actual instantiated model
+  # (models/layer_groups.py validates that every listed module exists).
+
+training:
+  epochs: 200
+  optimizer: sgd
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  scheduler: step
+  lr_step_size: 40
+  lr_gamma: 0.1
+  checkpoint: results/checkpoints/cifar10_vgg19_seed42.pt

@@ -1,0 +1,150 @@
+{
+  "status": "ok",
+  "canonical_action_key": "c6480fe2f7bcdda7",
+  "chromosome_flat": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "chromosome_json": {
+    "b": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "g": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "d_g": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "d_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "decoded_actions": [
+    {
+      "group_index": 4,
+      "group_name": "layer4",
+      "family": "gradient",
+      "operator_id": 0,
+      "operator_name": "GA",
+      "level": 2,
+      "level_name": "LOW",
+      "hparams": {
+        "lr": 0.4,
+        "epochs": 1
+      }
+    }
+  ],
+  "operator_names_used": [
+    "GA"
+  ],
+  "checkpoint_path": "results/checkpoints/cifar10_resnet18_seed42_best.pt",
+  "split_path": "results/splits/cifar10_forget_idx_seed1_10pct.csv",
+  "seed": 42,
+  "device": "cuda:0",
+  "obj1": 0.994140625,
+  "obj2": 0.0,
+  "obj3": 0.13156890869140625,
+  "forget_acc": 0.994140625,
+  "forget_loss": 0.011601602542214096,
+  "forgetting_score": 0.005859375,
+  "test_acc": 0.9501953125,
+  "test_loss": 0.21786022651940584,
+  "original_test_acc": 0.9501953125,
+  "utility_loss_norm": 0.0,
+  "retain_acc": 1.0,
+  "retain_loss": 0.003170156298438087,
+  "mia_auc": 0.5657844543457031,
+  "privacy_leakage": 0.13156890869140625,
+  "mia_detail": {
+    "metric": "mia_auc",
+    "score_type": "neg_loss",
+    "auc": 0.5657844543457031,
+    "leakage": 0.13156890869140625,
+    "n_members": 512,
+    "n_nonmembers": 512,
+    "auc_by_score_type": {
+      "neg_loss": 0.5657844543457031,
+      "confidence": 0.5622138977050781
+    }
+  },
+  "runtime_seconds": 3.8671630999888293,
+  "operator_results": [
+    {
+      "operator": "GA",
+      "group": "layer4",
+      "hparams": {
+        "lr": 0.4,
+        "epochs": 1
+      },
+      "steps": 8,
+      "mean_loss": -0.004534549196250737,
+      "wall_time": 0.815,
+      "parameter_delta_norm": 0.36829862785764905,
+      "diverged": false
+    }
+  ],
+  "eval_sizes": {
+    "forget": 512,
+    "retain": 1024,
+    "test": 1024,
+    "mia_nonmember": 512
+  },
+  "error": null,
+  "hparam_override": null
+}

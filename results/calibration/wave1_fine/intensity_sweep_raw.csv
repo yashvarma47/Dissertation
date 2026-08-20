@@ -1,0 +1,13 @@
+pass,operator,family,layer_group,level,hparams,status,forget_acc,forget_loss,forgetting_score,retain_acc,test_acc,utility_loss_norm,mia_auc,privacy_leakage,obj1,obj2,obj3,parameter_delta_norm,runtime_seconds,error
+wave1-fine,BS,gradient,layer4,wf0,lr=0.0005;epochs=1;fgsm_eps=0.1,ok,1.0,0.000928,0.0,1.0,0.952148,0.0,0.595787,0.191574,1.0,0.0,0.191574,0.016461,5.491,
+wave1-fine,BS,gradient,layer4,wf1,lr=0.001;epochs=1;fgsm_eps=0.1,ok,1.0,0.001023,0.0,1.0,0.950195,0.0,0.598982,0.197964,1.0,0.0,0.197964,0.033753,4.974,
+wave1-fine,BS,gradient,layer4,wf2,lr=0.002;epochs=1;fgsm_eps=0.1,ok,1.0,0.001327,0.0,1.0,0.950195,0.0,0.605169,0.210339,1.0,0.0,0.210339,0.071581,4.611,
+wave1-fine,BS,gradient,layer4,wf3,lr=0.003;epochs=1;fgsm_eps=0.1,ok,1.0,0.001958,0.0,1.0,0.951172,0.0,0.610928,0.221855,1.0,0.0,0.221855,0.114996,4.663,
+wave1-fine,BS,gradient,layer4,wf4,lr=0.005;epochs=1;fgsm_eps=0.1,ok,1.0,0.007936,0.0,1.0,0.950195,0.0,0.613064,0.226128,1.0,0.0,0.226128,0.223377,4.621,
+wave1-fine,BS,gradient,layer4,wf5,lr=0.007;epochs=1;fgsm_eps=0.1,ok,1.0,0.060566,0.0,0.999023,0.947266,0.003083,0.600052,0.200104,1.0,0.003083,0.200104,0.344301,4.69,
+wave1-fine,BS,gradient,layer4,wf6,lr=0.02;epochs=1;fgsm_eps=0.1,ok,0.46875,2.572004,0.53125,0.456055,0.420898,0.55704,0.538364,0.076729,0.46875,0.55704,0.076729,0.837653,4.944,
+wave1-fine,L1_SPARSE,smoothing,layer4,wf0,alpha=0.002;lr=0.1;epochs=1,ok,1.0,0.013307,0.0,1.0,0.944336,0.006166,0.5767,0.1534,1.0,0.006166,0.1534,3.672297,3.67,
+wave1-fine,L1_SPARSE,smoothing,layer4,wf1,alpha=0.003;lr=0.1;epochs=1,ok,0.998047,0.082161,0.001953,0.996094,0.941406,0.00925,0.572617,0.145233,0.998047,0.00925,0.145233,4.971044,3.651,
+wave1-fine,L1_SPARSE,smoothing,layer4,wf2,alpha=0.004;lr=0.1;epochs=1,ok,0.986328,0.316398,0.013672,0.972656,0.911133,0.04111,0.567638,0.135277,0.986328,0.04111,0.135277,6.033539,3.987,
+wave1-fine,L1_SPARSE,smoothing,layer4,wf3,alpha=0.005;lr=0.1;epochs=1,ok,0.908203,0.697291,0.091797,0.901367,0.852539,0.102775,0.563114,0.126228,0.908203,0.102775,0.126228,6.914774,4.07,
+wave1-fine,L1_SPARSE,smoothing,layer4,wf4,alpha=0.007;lr=0.1;epochs=1,ok,0.503906,1.388473,0.496094,0.47168,0.4375,0.539568,0.55003,0.10006,0.503906,0.539568,0.10006,8.271746,3.756,

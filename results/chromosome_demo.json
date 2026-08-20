@@ -1,0 +1,327 @@
+[
+  {
+    "title": "identity (no-op)",
+    "canonical_key": "4f53cda18c2baa0c",
+    "n_actions": 0,
+    "active_groups": [],
+    "estimated_epochs": 0.0,
+    "actions": [],
+    "chromosome": {
+      "b": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "g": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_g": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "title": "hand-written: GA[MEDIUM] on layer4",
+    "canonical_key": "4b9f67b1f6145cea",
+    "n_actions": 1,
+    "active_groups": [
+      "layer4"
+    ],
+    "estimated_epochs": 2.0,
+    "actions": [
+      {
+        "group_index": 4,
+        "group_name": "layer4",
+        "family": "gradient",
+        "operator_id": 0,
+        "operator_name": "GA",
+        "level": 3,
+        "level_name": "MEDIUM",
+        "hparams": {
+          "lr": 0.0001,
+          "epochs": 2
+        }
+      }
+    ],
+    "chromosome": {
+      "b": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "g": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_g": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "d_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "title": "dual-channel: GA + WNOISE on layer4, WNOISE on fc",
+    "canonical_key": "da11f41c98f60538",
+    "n_actions": 3,
+    "active_groups": [
+      "layer4",
+      "fc"
+    ],
+    "estimated_epochs": 3.0,
+    "actions": [
+      {
+        "group_index": 4,
+        "group_name": "layer4",
+        "family": "gradient",
+        "operator_id": 0,
+        "operator_name": "GA",
+        "level": 2,
+        "level_name": "LOW",
+        "hparams": {
+          "lr": 0.0001,
+          "epochs": 1
+        }
+      },
+      {
+        "group_index": 4,
+        "group_name": "layer4",
+        "family": "smoothing",
+        "operator_id": 4,
+        "operator_name": "WNOISE",
+        "level": 4,
+        "level_name": "HIGH",
+        "hparams": {
+          "sigma": 0.01
+        }
+      },
+      {
+        "group_index": 5,
+        "group_name": "fc",
+        "family": "smoothing",
+        "operator_id": 4,
+        "operator_name": "WNOISE",
+        "level": 2,
+        "level_name": "LOW",
+        "hparams": {
+          "sigma": 0.001
+        }
+      }
+    ],
+    "chromosome": {
+      "b": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "g": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_g": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "d_s": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        2
+      ]
+    }
+  },
+  {
+    "title": "random (p_active=0.5)",
+    "canonical_key": "dca466b07100d3fa",
+    "n_actions": 5,
+    "active_groups": [
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "estimated_epochs": 8.0,
+    "actions": [
+      {
+        "group_index": 1,
+        "group_name": "layer1",
+        "family": "gradient",
+        "operator_id": 1,
+        "operator_name": "FT",
+        "level": 5,
+        "level_name": "VERY_HIGH",
+        "hparams": {
+          "lr": 0.01,
+          "epochs": 3
+        }
+      },
+      {
+        "group_index": 1,
+        "group_name": "layer1",
+        "family": "smoothing",
+        "operator_id": 4,
+        "operator_name": "WNOISE",
+        "level": 5,
+        "level_name": "VERY_HIGH",
+        "hparams": {
+          "sigma": 0.02
+        }
+      },
+      {
+        "group_index": 2,
+        "group_name": "layer2",
+        "family": "gradient",
+        "operator_id": 2,
+        "operator_name": "RL",
+        "level": 1,
+        "level_name": "VERY_LOW",
+        "hparams": {
+          "lr": 0.0001,
+          "epochs": 1
+        }
+      },
+      {
+        "group_index": 2,
+        "group_name": "layer2",
+        "family": "smoothing",
+        "operator_id": 4,
+        "operator_name": "WNOISE",
+        "level": 3,
+        "level_name": "MEDIUM",
+        "hparams": {
+          "sigma": 0.005
+        }
+      },
+      {
+        "group_index": 3,
+        "group_name": "layer3",
+        "family": "gradient",
+        "operator_id": 2,
+        "operator_name": "RL",
+        "level": 4,
+        "level_name": "HIGH",
+        "hparams": {
+          "lr": 0.01,
+          "epochs": 2
+        }
+      }
+    ],
+    "chromosome": {
+      "b": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "g": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d_g": [
+        3,
+        5,
+        1,
+        4,
+        4,
+        0
+      ],
+      "d_s": [
+        2,
+        5,
+        3,
+        0,
+        4,
+        4
+      ]
+    }
+  }
+]

@@ -1,0 +1,531 @@
+# MED-US operator lookup table.
+#
+# This file is the single source of truth that turns a chromosome's ORDINAL
+# intensity level into concrete hyperparameters.
+#
+#   d_g,i / d_s,i  in  {0, 1, 2, 3, 4, 5}
+#     0 = OFF          (operator skipped entirely for this layer group)
+#     1 = VERY_LOW
+#     2 = LOW
+#     3 = MEDIUM
+#     4 = HIGH
+#     5 = VERY_HIGH
+#
+# Levels 1..5 index the `levels` list of each operator (levels[0] corresponds to
+# VERY_LOW). Level 0 is never looked up -- the decoder skips the step.
+#
+# --------------------------------------------------------------------------
+# ATOMICITY RULE (supervisor-confirmed, Phase 6e)
+# --------------------------------------------------------------------------
+# Every SELECTABLE operator must be a single atomic layer-wise action:
+# one loss and one update loop, or one direct parameter write. Full published
+# METHODS -- which compose several atomic actions, or wrap one in a training
+# procedure -- are baseline/reference material and must not be selectable.
+#
+# Three fields express this, and they are independent:
+#
+#   selectable : may a chromosome choose this? Drives ChromosomeBounds via
+#                registry.selectable_operator_ids(). This is the ONLY gate.
+#   atomic     : is the entry a single layer-wise action?
+#   role       : `operator`          -- atomic, in the MED-US library
+#                `baseline_reference`-- method or composite; comparison only
+#
+# `selectable: false` covers two distinct cases, deliberately not merged:
+#   * COMPOSITE-BUT-IMPLEMENTED (RL id 2, L1_SPARSE smoothing id 0). Runnable,
+#     used for published-baseline numbers, never inside a chromosome.
+#   * UNPORTED (BE id 4, AMUN id 5, FF smoothing id 3). Declared with sources.
+#
+# IDs ARE STABLE. The Phase 6e cleanup did not renumber anything: demoted
+# entries keep their original IDs and the atomic replacements were appended
+# (gradient id 7, smoothing ids 5-6). What changed is which IDs are selectable,
+# and therefore what each GENE VALUE means. The old->new gene mapping is
+# recorded in docs/operator_method_audit.md; no population search had started,
+# so no recorded result is invalidated.
+#
+# PROVENANCE FIELDS
+#   `reference`   the file whose method body defines the operator
+#   `provenance`  how the MED-US implementation relates to that file:
+#                   reimplemented-verified : written from the method definition,
+#                                            then checked line-by-line against the
+#                                            reference source, which was downloaded
+#                                            and read (reference_external/)
+#                   adapted-atomic         : the atomic action was extracted from
+#                                            a larger method; the method itself is
+#                                            NOT what this entry runs
+#                   original               : no external source; MED-US baseline
+#                   pending                : declared only, not implemented
+# Reference sources are recorded in docs/operator_source_inventory.md and the
+# atomicity audit in docs/operator_method_audit.md. No reference method body is
+# copied into MED-US.
+
+# NOTE: the values are quoted deliberately. YAML 1.1 parses a bare `OFF` as the
+# boolean `false`, which silently corrupts the level-name mapping.
+intensity_levels:
+  0: "OFF"
+  1: "VERY_LOW"
+  2: "LOW"
+  3: "MEDIUM"
+  4: "HIGH"
+  5: "VERY_HIGH"
+
+# --------------------------------------------------------------------------
+# Gradient / update operators -- selected by g_i, dosed by d_g,i.
+# Applied FIRST within a layer group.
+#
+# Selectable set (gene value -> lookup id):
+#   0 -> 0  GA            Gradient Ascent Forget Update
+#   1 -> 1  FT            Gradient Descent Retain Update
+#   2 -> 3  BS            Boundary-Label Forget Update
+#   3 -> 6  NEGGRAD_PLUS  Joint Ascent-Descent Update
+#   4 -> 7  RL_FORGET     Random-Label Forget Update
+# --------------------------------------------------------------------------
+gradient_operators:
+  0:
+    name: GA
+    full_name: Gradient Ascent Forget Update -- one layer-wise update that
+               increases the loss on D_f
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one update loop over D_f descending -CE(f(x_f), y_f)
+    reference: OPTML-Group/Unlearn-Saliency -> Classification/unlearn/GA.py::GA
+    provenance: reimplemented-verified
+    requires: [forget]
+    # CALIBRATED Phase 6b. Unchanged by the Phase 6e cleanup -- GA was already
+    # atomic (one loss, one loader, one update loop).
+    # GA is gradient-starved on a memorised model (loss on D_f is ~0.001, so the
+    # gradient is ~0) and then cliffs: nothing at lr 0.4, model destroyed at
+    # lr 0.5. Levels 4-5 are deliberately destructive Pareto endpoints.
+    # Measured (forget_acc / test_acc) against 1.0000 / 0.9502.
+    levels:
+      - {lr: 0.3, epochs: 1}    # 1.0000 / 0.9521
+      - {lr: 0.4, epochs: 1}    # 0.9941 / 0.9502
+      - {lr: 0.1, epochs: 3}    # 0.9980 / 0.9463
+      - {lr: 0.5, epochs: 1}    # 0.2578 / 0.2373
+      - {lr: 1.0, epochs: 1}    # 0.0859 / 0.0781
+
+  1:
+    name: FT
+    full_name: Gradient Descent Retain Update -- one layer-wise update that
+               reduces the loss on D_r
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one update loop over D_r descending CE(f(x_r), y_r)
+    # NOTE ON NAMING: this entry is the atomic retain update, NOT the published
+    # "Fine-Tuning" unlearning method (which is this update run to convergence
+    # with a schedule, as a complete standalone unlearning procedure). The full
+    # method stays a baseline/reference; only the single update is selectable.
+    # The short code FT is kept unchanged so past results stay readable.
+    reference: OPTML-Group/Unlearn-Saliency -> Classification/unlearn/FT.py::FT_iter
+    provenance: reimplemented-verified
+    requires: [retain]
+    # CALIBRATED Phase 6b. Unchanged by the Phase 6e cleanup -- already atomic.
+    # FT is also gradient-starved (retain loss ~0.001). It is a utility-
+    # preserving operator, so barely moving forget_acc at low levels is correct
+    # behaviour, not weakness.
+    levels:
+      - {lr: 0.1, epochs: 1}    # 1.0000 / 0.9512
+      - {lr: 0.3, epochs: 1}    # 1.0000 / 0.9512
+      - {lr: 0.3, epochs: 5}    # 1.0000 / 0.9453
+      - {lr: 1.0, epochs: 5}    # 0.9727 / 0.9072
+      - {lr: 1.5, epochs: 1}    # 0.7168 / 0.6641
+
+  2:
+    name: RL
+    full_name: Random Labelling METHOD -- random-label pass over D_f followed by
+               a retain pass over D_r (COMPOSITE, baseline reference only)
+    selectable: false
+    atomic: false
+    role: baseline_reference
+    # DEMOTED Phase 6e. Two atomic actions in one entry: (1) a random-label
+    # update on D_f, (2) a true-label update on D_r. The retain pass is part of
+    # RL in the reference, so removing it would misreport the published method --
+    # hence the method is kept here, intact and runnable, and the atomic first
+    # action was split out as RL_FORGET (id 7), which is what chromosomes select.
+    # Labels are drawn uniformly over ALL classes, so ~1/C coincide with the
+    # truth -- published behaviour, deliberately preserved.
+    reference: OPTML-Group/Unlearn-Saliency -> Classification/unlearn/RL.py::RL (cifar10 branch)
+    provenance: reimplemented-verified
+    requires: [forget, retain]
+    # Phase 6b calibration retained for baseline reporting. These values are NOT
+    # used by any chromosome.
+    levels:
+      - {lr: 0.01, epochs: 1}   # 1.0000 / 0.9434
+      - {lr: 0.03, epochs: 1}   # 0.9980 / 0.9365
+      - {lr: 0.1, epochs: 1}    # 0.9902 / 0.9248
+      - {lr: 0.3, epochs: 1}    # 0.9688 / 0.9121
+      - {lr: 0.7, epochs: 1}    # 0.9062 / 0.8770
+
+  3:
+    name: BS
+    full_name: Boundary-Label Forget Update -- one layer-wise update towards
+               FGSM-derived nearest-wrong labels
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one update loop over D_f descending CE(f(x_f), y_adv), where
+                   y_adv comes from a frozen copy used for LABEL GENERATION ONLY
+    # AUDITED Phase 6e and confirmed atomic: the frozen model copy is never
+    # updated and exists only to produce target labels, which the supervisor's
+    # rule explicitly permits. There is exactly one update loop over one loader,
+    # and no second stage -- this entry is NOT the full Boundary Unlearning
+    # method (which pairs Boundary Shrink with Boundary Expand).
+    reference: OPTML-Group/Unlearn-Saliency -> Classification/unlearn/boundary_sh.py
+    provenance: reimplemented-verified
+    requires: [forget]
+    # CALIBRATED Phase 6d. Unchanged by the Phase 6e cleanup -- already atomic.
+    # fgsm_eps is in PIXEL units on [0, 1], matching the reference's hard-coded
+    # bound = 0.1.
+    #
+    # BS bites ~40x earlier than GA (lr 0.01 vs 0.4) because its adversarial
+    # labels are WRONG, so the loss is high and the gradient healthy -- the same
+    # reason random-label forgetting behaves well and GA does not.
+    #
+    # Measured on layer4 (forget_acc / test_acc), baseline 1.0000 / 0.9502:
+    levels:
+      - {lr: 0.005, epochs: 1, fgsm_eps: 0.1}   # 1.0000 / 0.9502
+      - {lr: 0.007, epochs: 1, fgsm_eps: 0.1}   # 1.0000 / 0.9473
+      - {lr: 0.01, epochs: 1, fgsm_eps: 0.1}    # 0.7812 / 0.7031
+      - {lr: 0.02, epochs: 1, fgsm_eps: 0.1}    # 0.4688 / 0.4209
+      - {lr: 0.03, epochs: 1, fgsm_eps: 0.1}    # 0.2559 / 0.2295
+
+  4:
+    name: BE
+    full_name: Boundary Expand METHOD (baseline reference only)
+    selectable: false
+    atomic: false
+    role: baseline_reference
+    # Multi-stage: extends the classifier with an extra logit, trains towards it,
+    # then removes it again. Not a single layer-wise action.
+    reference: OPTML-Group/Unlearn-Saliency -> Classification/unlearn/boundary_ex.py
+    provenance: pending
+    requires: [forget]
+    levels:
+      - {lr: 1.0e-5, epochs: 1}
+      - {lr: 1.0e-4, epochs: 1}
+      - {lr: 1.0e-4, epochs: 2}
+      - {lr: 1.0e-3, epochs: 2}
+      - {lr: 1.0e-3, epochs: 3}
+
+  5:
+    name: AMUN
+    full_name: Adversarial Machine UNlearning METHOD (baseline reference only)
+    selectable: false
+    atomic: false
+    role: baseline_reference
+    # Full pipeline: PGD-L2 adversarial example generation for every forget
+    # sample, then fine-tuning on the augmented set. The experimental
+    # architecture MED-US is built on, and its headline baseline -- but a method,
+    # not an operator.
+    reference: Ali-E/AMUN -> AMUN_all_in_one.py, pgdl2_modified.py
+    provenance: pending
+    requires: [forget, retain]
+    levels:
+      - {lr: 1.0e-4, epochs: 1}
+      - {lr: 1.0e-3, epochs: 1}
+      - {lr: 5.0e-3, epochs: 2}
+      - {lr: 1.0e-2, epochs: 2}
+      - {lr: 5.0e-2, epochs: 3}
+
+  6:
+    name: NEGGRAD_PLUS
+    full_name: Joint Ascent-Descent Update (NegGrad+) -- one combined loss over
+               D_r and D_f, one backward, one update
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one update loop descending
+                   alpha*CE(f(x_r), y_r) - (1-alpha)*CE(f(x_f), y_f)
+    # AUDITED Phase 6e and confirmed atomic. Two loaders, but ONE loss and ONE
+    # backward/step per iteration -- that is a single action, not a composition.
+    # This is the extracted NegGrad+ update only; SCRUB and every other
+    # teacher-student method is out of the library entirely.
+    reference: kairanzhao/RUM -> unlearn/neggrad.py::negative_grad
+               (Kurmanji et al. 2023, the SCRUB paper)
+    provenance: reimplemented-verified
+    requires: [forget, retain]
+    # CALIBRATED Phase 6d Wave 2. Unchanged by the Phase 6e cleanup.
+    # As predicted from GA/FT, NegGrad+ is gradient-starved (both terms are ~0 on
+    # a pristine model) and its response is locally NON-MONOTONE in alpha -- at
+    # lr 1.0, alpha 0.8 gave f_acc 0.9707 while both 0.85 and 0.7 gave far lower
+    # values. The ladder below is built only from points monotone in sequence;
+    # the operator is genuinely unstable and that is reported, not smoothed over.
+    # alpha weights retention; lower alpha = more ascent = stronger forgetting.
+    # Measured on layer4 (forget_acc / test_acc), baseline 1.0000 / 0.9502:
+    levels:
+      - {alpha: 0.5, lr: 0.3, epochs: 1}   # 1.0000 / 0.9502
+      - {alpha: 0.5, lr: 0.5, epochs: 1}   # 1.0000 / 0.9482
+      - {alpha: 0.9, lr: 1.0, epochs: 1}   # 0.8750 / 0.8389
+      - {alpha: 0.7, lr: 1.0, epochs: 1}   # 0.5645 / 0.5645
+      - {alpha: 0.5, lr: 1.0, epochs: 1}   # 0.2285 / 0.2334
+
+  7:
+    name: RL_FORGET
+    full_name: Random-Label Forget Update -- one layer-wise update on D_f with
+               uniformly resampled labels
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one update loop over D_f descending CE(f(x_f), y_random)
+    # ADDED Phase 6e as the atomic replacement for the composite RL (id 2).
+    # Forget loader ONLY -- no retain pass inside this operator. If a strategy
+    # wants a retain repair it must spend an FT or NEGGRAD_PLUS gene on it, which
+    # is precisely the design freedom the composite entry was hiding.
+    # Labels uniform over all C classes (reference behaviour, ~1/C coincide with
+    # the truth).
+    reference: OPTML-Group/Unlearn-Saliency -> Classification/unlearn/RL.py::RL
+               (first pass only; the retain pass is the separate FT action)
+    provenance: adapted-atomic
+    requires: [forget]
+    # CALIBRATED Phase 6e -- from scratch, and the recalibration was not optional.
+    # Removing the retain pass moved the entire usable range down by an order of
+    # magnitude: composite RL was still at f_acc 0.9902 at lr 0.1, whereas
+    # RL_FORGET is at 0.0879 there and the model is destroyed. The retain pass
+    # was repairing collateral damage every epoch, which is precisely the hidden
+    # second action that made the entry composite. Inheriting the old ladder
+    # would have made levels 1-5 all read "model destroyed".
+    #
+    # Strictly monotone in BOTH forget_acc and test_acc across all five levels --
+    # the same healthy-gradient behaviour composite RL had (wrong labels give a
+    # high loss, so nothing is gradient-starved), just at 10x smaller lr.
+    # Measured on layer4 (forget_acc / test_acc), baseline 1.0000 / 0.9502:
+    levels:
+      - {lr: 0.006, epochs: 1}   # 0.9941 / 0.9443
+      - {lr: 0.008, epochs: 1}   # 0.8926 / 0.8369
+      - {lr: 0.010, epochs: 1}   # 0.6895 / 0.6133
+      - {lr: 0.012, epochs: 1}   # 0.4746 / 0.4287
+      - {lr: 0.015, epochs: 1}   # 0.2852 / 0.2646
+
+# --------------------------------------------------------------------------
+# Smoothing / regularisation operators -- selected by s_i, dosed by d_s,i.
+# Applied SECOND within a layer group (after the gradient operator).
+#
+# Selectable set (gene value -> lookup id):
+#   0 -> 1  SALUN      Saliency-Masked Restore Update
+#   1 -> 2  WFISHER    WoodFisher-Weighted Direct Update
+#   2 -> 4  WNOISE     Relative Weight Noise
+#   3 -> 5  L1_SHRINK  L1 Shrinkage Update
+#   4 -> 6  EWC_PB     Fisher-Weighted Pull-Back Update
+# --------------------------------------------------------------------------
+smoothing_operators:
+  0:
+    name: L1_SPARSE
+    full_name: l1-sparse fine-tuning METHOD -- retain cross-entropy PLUS an L1
+               penalty (COMPOSITE, baseline reference only)
+    selectable: false
+    atomic: false
+    role: baseline_reference
+    # DEMOTED Phase 6e. Composite: it bundles a retain-set gradient update
+    # (CE on D_r) inside a smoothing operator, so one gene value silently buys
+    # two actions and the retain update cannot be dosed or removed independently.
+    # Under the atomic rule the L1 part is the operator (-> L1_SHRINK, id 5) and
+    # the retain update is FT's job (gradient id 1).
+    # Kept runnable so the published l1-sparse baseline can still be reported.
+    reference: OPTML-Group/Unlearn-Saliency -> Classification/unlearn/FT.py::FT_iter(with_l1=True); Unlearn-Sparse FT_prune
+    provenance: reimplemented-verified
+    requires: [retain]
+    # Phase 6d calibration retained for baseline reporting. NOT used by any
+    # chromosome. Note levels 4-5 are overshoot, not shrinkage: lr*alpha exceeds
+    # the weight scale and the -alpha*sign(theta) step drives weights past zero.
+    # The atomic L1_SHRINK replacement cannot do this (it clamps at zero).
+    levels:
+      - {alpha: 1.0e-3, lr: 0.1, epochs: 1}   # 1.0000 / 0.9512
+      - {alpha: 2.0e-3, lr: 0.1, epochs: 1}   # 1.0000 / 0.9443
+      - {alpha: 3.0e-3, lr: 0.1, epochs: 1}   # 0.9980 / 0.9414
+      - {alpha: 5.0e-3, lr: 0.1, epochs: 1}   # 0.9082 / 0.8525
+      - {alpha: 7.0e-3, lr: 0.1, epochs: 1}   # 0.5039 / 0.4375
+
+  1:
+    name: SALUN
+    full_name: Saliency-Masked Restore Update -- one masked parameter write that
+               reverts non-salient coordinates (ATOMIC ACTION EXTRACTED FROM
+               SalUn; not the full SalUn method)
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct parameter write,
+                   theta <- theta*m + theta_anchor*(1-m), m = top-k forget saliency
+    # AUDITED Phase 6e and confirmed atomic. The full SalUn METHOD is a mask
+    # threaded into a complete unlearning run (mask applied to gradients at every
+    # step of a fine-tuning loop); that method is NOT in the library. What is
+    # selectable here is the single masked restore write. See
+    # docs/operator_source_inventory.md section 3b.
+    reference: Ali-E/AMUN -> generate_mask.py::save_gradient_ratio;
+               OPTML-Group/Unlearn-Saliency -> _restore_masked_params
+    provenance: adapted-atomic
+    requires: [forget]
+    # No-op if no gradient operator ran on the same group (nothing to mask).
+    # mask_ratio = fraction of weights KEPT (allowed to have changed).
+    # CALIBRATED Phase 6d Wave 2, unchanged by the Phase 6e cleanup.
+    levels:
+      - {mask_ratio: 0.9}     # keep 90% -- weakest restriction
+      - {mask_ratio: 0.7}
+      - {mask_ratio: 0.5}
+      - {mask_ratio: 0.3}
+      - {mask_ratio: 0.1}     # keep only the 10% most salient -- strongest
+
+  2:
+    name: WFISHER
+    full_name: WoodFisher-Weighted Direct Update -- one second-order influence
+               write (ATOMIC ACTION; not the full Fisher Forgetting method)
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct parameter write,
+                   theta <- theta + alpha * WoodFisher(mean_g_f - mean_g_r)
+    # AUDITED Phase 6e and confirmed atomic: no fine-tuning loop, no optimiser,
+    # one write. Distinct from FF (smoothing id 3), the full Fisher Forgetting
+    # METHOD, which stays a baseline reference.
+    reference: OPTML-Group/Unlearn-Saliency -> Classification/unlearn/Wfisher.py
+    provenance: reimplemented-verified
+    requires: [forget, retain]
+    # DEVIATION: the reference runs the WoodFisher recursion over a batch_size=1
+    # retain loader for up to N=1000 single-sample backward passes. MED-US runs
+    # it batched and bounded by batch_cap -- a coarser, genuinely approximate
+    # correction, adopted because ~1000 backwards per SEC call is unaffordable.
+    # CALIBRATED Phase 6d Wave 2, unchanged by the Phase 6e cleanup. Cleanly
+    # monotone in both objectives -- the best-behaved operator in the library.
+    # Measured on layer4 (forget_acc / test_acc), baseline 1.0000 / 0.9502:
+    levels:
+      - {alpha: 10.0}   # 1.0000 / 0.9512
+      - {alpha: 30.0}   # 0.9512 / 0.8926
+      - {alpha: 50.0}   # 0.7676 / 0.7246
+      - {alpha: 70.0}   # 0.5137 / 0.4932
+      - {alpha: 85.0}   # 0.4180 / 0.3906
+
+  3:
+    name: FF
+    full_name: Fisher Forgetting METHOD (baseline reference only)
+    selectable: false
+    atomic: false
+    role: baseline_reference
+    # The complete method: full-model Fisher estimation followed by
+    # curvature-scaled noise injection across the whole network. Its atomic
+    # content overlaps WFISHER (id 2) and EWC_PB (id 6), both of which ARE
+    # selectable; the method itself is not.
+    reference: OPTML-Group/Unlearn-Saliency -> Classification/unlearn/fisher.py
+    provenance: pending
+    requires: [retain]
+    levels:
+      - {alpha: 1.0e-8}
+      - {alpha: 1.0e-7}
+      - {alpha: 1.0e-6}
+      - {alpha: 1.0e-5}
+      - {alpha: 1.0e-4}
+
+  4:
+    name: WNOISE
+    full_name: Relative Weight Noise -- one direct noise write, scaled per
+               parameter tensor (theta += eps * sigma * std(theta))
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct parameter write of relative Gaussian noise
+    reference: none (MED-US relative WeightNoise, no external source)
+    provenance: original
+    requires: []
+    # CALIBRATED Phase 6c, unchanged by the Phase 6e cleanup -- already atomic.
+    # sigma is a dimensionless multiple of each parameter tensor's own standard
+    # deviation, so one value means the same relative perturbation in every
+    # layer group. Absolute noise was unusable as a gene: sigma 0.0175 nearly
+    # destroyed layer4 while sigma 0.5 (30x larger) left fc at test_acc 0.88.
+    #
+    # Measured (forget_acc / test_acc), baseline 1.0000 / 0.9502:
+    #   sigma   layer4           layer2           fc
+    #   0.5     1.0000 / 0.9512  0.9980 / 0.9502  1.0000 / 0.9482
+    #   0.75    1.0000 / 0.9531  0.9512 / 0.8936  1.0000 / 0.9463
+    #   1.0     1.0000 / 0.9482  0.5508 / 0.5459  1.0000 / 0.9473
+    #   1.5     0.9727 / 0.9092  0.1309 / 0.1533  1.0000 / 0.9482
+    #   2.0     0.5117 / 0.5391  0.0996 / 0.1123  1.0000 / 0.9463
+    #
+    # fc is inert at every level -- not a scaling artefact: its correct-class
+    # logit is so dominant that argmax survives noise.
+    levels:
+      - {sigma: 0.5}
+      - {sigma: 0.75}
+      - {sigma: 1.0}
+      - {sigma: 1.5}
+      - {sigma: 2.0}
+
+  5:
+    name: L1_SHRINK
+    full_name: L1 Shrinkage Update -- one direct soft-thresholding write,
+               theta <- sign(theta) * max(|theta| - lambda, 0)
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct parameter write (proximal L1 operator), no data,
+                   no optimiser, no backward pass
+    # ADDED Phase 6e as the atomic replacement for the composite L1_SPARSE (id 0).
+    # `strength` is lambda expressed as a multiple of each parameter tensor's own
+    # standard deviation, for the same cross-group comparability reason WNOISE
+    # was made relative in Phase 6c.
+    # Clamping at zero (rather than stepping by -alpha*sign(theta)) removes the
+    # sign-flip overshoot that made L1_SPARSE collapse at high alpha.
+    reference: Liu et al. (2024), sparsity-aware unlearning -- the L1 proximal
+               step only; no reference source code was used for this entry
+    provenance: adapted-atomic
+    requires: []
+    # CALIBRATED Phase 6e. Strictly monotone in both forget_acc and test_acc
+    # across all five levels, with no cliff and no NaN -- the overshoot collapse
+    # that L1_SPARSE showed between alpha 5e-3 and 1e-2 does not exist here,
+    # because soft-thresholding clamps at zero instead of stepping past it.
+    # `strength` is a multiple of each tensor's own std, so the ladder transfers
+    # across layer groups.
+    # Measured on layer4 (forget_acc / test_acc), baseline 1.0000 / 0.9502:
+    levels:
+      - {strength: 0.3}   # 1.0000 / 0.9453
+      - {strength: 0.5}   # 0.9941 / 0.9277
+      - {strength: 0.7}   # 0.9375 / 0.8828
+      - {strength: 0.9}   # 0.7441 / 0.6992
+      - {strength: 1.1}   # 0.4082 / 0.3838
+
+  6:
+    name: EWC_PB
+    full_name: Fisher-Weighted Pull-Back Update (EWC-style) -- one direct write
+               pulling weights back towards their pre-operator anchor in
+               proportion to retain-set Fisher information
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct parameter write,
+                   theta <- theta - lambda * F_hat * (theta - theta_anchor)
+    # ADDED Phase 6e as the fifth smoothing operator. This is EWC's atomic
+    # content -- the Fisher-weighted quadratic pull towards an anchor -- as a
+    # single closed-form step. The EWC METHOD (that penalty added to a task loss
+    # and trained for many steps) is NOT in the library.
+    # F_hat is the diagonal empirical Fisher of D_r, normalised by a high
+    # quantile of its own values and clamped to [0, 1].
+    # No-op if no gradient operator ran on the same group (no anchor to pull to).
+    reference: Kirkpatrick et al. (2017), EWC -- penalty term only; no reference
+               source code was used for this entry
+    provenance: adapted-atomic
+    requires: [retain]
+    # CALIBRATED Phase 6e, swept PAIRED with RL_FORGET[HIGH] as the damage source
+    # (unpaired it is a no-op by construction, like SALUN).
+    #
+    # DIRECTION: like SALUN and unlike every gradient operator, EWC_PB is a
+    # DAMAGE LIMITER. Rising intensity means a stronger pull-back, so
+    # forget_acc goes UP and utility RECOVERS as the level rises. Level 5 is
+    # "strongest protection", not "most forgetting". Reading the ladder as though
+    # higher = more forgetting would invert its meaning.
+    #
+    # Strictly monotone on BOTH layer4 and layer2, no cliff, no NaN. lambda >= 0.8
+    # saturates (the pull-back is complete and further lambda buys nothing), so
+    # the ladder stops at 0.6.
+    #
+    # Measured forget_acc / test_acc, with RL_FORGET[HIGH] alone giving
+    # 0.4746 / 0.4287 on layer4 and 0.9375 / 0.8877 on layer2:
+    #   lambda   layer4           layer2
+    #   0.1      0.5625 / 0.5000  0.9473 / 0.9023
+    #   0.2      0.6504 / 0.5840  0.9688 / 0.9189
+    #   0.3      0.7598 / 0.6914  0.9785 / 0.9287
+    #   0.4      0.8809 / 0.8096  0.9863 / 0.9346
+    #   0.6      0.9980 / 0.9385  0.9980 / 0.9385
+    levels:
+      - {lambda: 0.1, fisher_quantile: 0.99}
+      - {lambda: 0.2, fisher_quantile: 0.99}
+      - {lambda: 0.3, fisher_quantile: 0.99}
+      - {lambda: 0.4, fisher_quantile: 0.99}
+      - {lambda: 0.6, fisher_quantile: 0.99}

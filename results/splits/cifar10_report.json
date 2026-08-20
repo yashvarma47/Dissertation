@@ -1,0 +1,35 @@
+{
+  "dataset": "cifar10",
+  "train_size": 50000,
+  "test_size": 10000,
+  "split": {
+    "dataset_size": 50000,
+    "forget_fraction": 0.1,
+    "seed": 1,
+    "n_forget": 5000,
+    "n_retain": 45000,
+    "actual_forget_fraction": 0.1,
+    "forget_indices_head": [
+      10,
+      44,
+      45,
+      58,
+      74,
+      85,
+      92,
+      95,
+      108,
+      113
+    ]
+  },
+  "loader_sizes": {
+    "forget": 5000,
+    "retain": 45000,
+    "test": 10000
+  },
+  "batch_size": {
+    "debug": 32,
+    "train": 64,
+    "eval": 128
+  }
+}
