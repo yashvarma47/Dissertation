@@ -101,7 +101,20 @@ def analyse_pareto(result, history) -> dict[str, Any]:
 
 
 def analyse_candidates(records, thresholds, near_miss, front_keys) -> dict[str, Any]:
-    """Screen every evaluated individual against the pilot filters."""
+    """Screen every evaluated individual against the pilot filters.
+
+    Two filter shapes are supported, because the meaning of ``obj1`` depends on
+    the objective mode:
+
+    ``forget_acc_max``  legacy. Under ``objective_mode: forget_acc``, a LOW
+                        forget accuracy is the goal.
+    ``obj1_gap_max``    Phase 8. Under ``gap_to_reference``, ``obj1`` is already
+                        the distance from the retrained model, so the threshold
+                        applies to ``obj1`` directly. Reusing ``forget_acc_max``
+                        here would count severe over-forgetting as success.
+    """
+    gap_mode = "obj1_gap_max" in thresholds
+
     seen: dict[str, Any] = {}
     for r in records:
         if r.status != "ok" or r.canonical_key in seen:
@@ -122,17 +135,32 @@ def analyse_candidates(records, thresholds, near_miss, front_keys) -> dict[str, 
             "chromosome": " ".join(str(g) for g in r.chromosome),
         }
 
+    obj1_max = thresholds["obj1_gap_max"] if gap_mode else thresholds["forget_acc_max"]
+
     balanced, forget_costly, utility_weak = [], [], []
     for r in seen.values():
-        if (r.obj1 < thresholds["forget_acc_max"]
+        if (r.obj1 < obj1_max
                 and r.obj2 < thresholds["utility_loss_max"]
                 and r.obj3 < thresholds["privacy_leakage_max"]):
             balanced.append(row(r, "balanced"))
-        elif (r.obj1 < thresholds["forget_acc_max"]
+        elif gap_mode:
+            # Near-miss buckets: close to the reference but too costly, or
+            # cheap but too far from the reference.
+            if (r.obj1 < obj1_max
+                    and thresholds["utility_loss_max"] <= r.obj2 < 0.5):
+                forget_costly.append(
+                    row(r, "near-miss: near reference, utility cost 0.3-0.5")
+                )
+            elif (r.obj2 < thresholds["utility_loss_max"]
+                  and obj1_max <= r.obj1 < 0.25):
+                utility_weak.append(
+                    row(r, f"near-miss: keeps utility, obj1 gap {obj1_max}-0.25")
+                )
+        elif (r.obj1 < obj1_max
               and thresholds["utility_loss_max"] <= r.obj2 < near_miss["utility_loss_relaxed_max"]):
             forget_costly.append(row(r, "near-miss: forgets well, utility cost 0.3-0.5"))
         elif (r.obj2 < thresholds["utility_loss_max"]
-              and thresholds["forget_acc_max"] <= r.obj1 < near_miss["forget_acc_relaxed_max"]):
+              and obj1_max <= r.obj1 < near_miss["forget_acc_relaxed_max"]):
             utility_weak.append(row(r, "near-miss: keeps utility, forget_acc 0.5-0.8"))
 
     for bucket in (balanced, forget_costly, utility_weak):
@@ -314,6 +342,9 @@ def main() -> int:
     print(f"  smoothing operator ids {list(bounds.smoothing_operator_ids)}")
     print(f"  population / gens      {search_cfg['population_size']} / {search_cfg['generations']}")
     print(f"  seed                   {search_cfg['seed']}")
+    print(f"  objective_mode         {sec.objective_mode}")
+    if sec.reference_forget_acc is not None:
+        print(f"  reference_forget_acc   {sec.reference_forget_acc:.4f}  (measured)")
 
     # --- pre-flight: gene mapping unchanged, nothing forbidden reachable ---
     checks: list[tuple[str, bool, str]] = []
@@ -445,8 +476,19 @@ def main() -> int:
     pareto = analyse_pareto(result, result.history)
     candidates = analyse_candidates(
         evaluator.records, search_cfg["balanced_filter"],
-        search_cfg["near_miss"], front_keys,
+        search_cfg.get("near_miss", {}), front_keys,
     )
+    # Strict variant, reported alongside so the threshold choice is transparent.
+    if "balanced_filter_strict" in search_cfg:
+        strict = analyse_candidates(
+            evaluator.records, search_cfg["balanced_filter_strict"],
+            search_cfg.get("near_miss", {}), front_keys,
+        )
+        candidates["strict"] = {
+            "thresholds": strict["thresholds"],
+            "counts": strict["counts"],
+            "balanced": strict["balanced"],
+        }
     operators = analyse_operators(evaluator.records)
     actions = analyse_actions(evaluator.records)
     runtime = analyse_runtime(evaluator.records, config, evaluator.runtime_summary())
@@ -480,6 +522,11 @@ def main() -> int:
             "mutation_probability": algorithm.mutation_probability,
             "p_active": config.p_active,
             "cache_objectives": evaluator.cache_objectives,
+            "objective_mode": sec.objective_mode,
+            "reference_forget_acc": (
+                float(sec.reference_forget_acc)
+                if sec.reference_forget_acc is not None else None
+            ),
             "batch_cap": sec.batch_cap,
             "eval_sizes": sec.loaders.sizes(),
             "n_groups": bounds.n_groups,

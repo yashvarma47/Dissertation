@@ -154,6 +154,91 @@ def forgetting_objective(forget_accuracy: float) -> float:
     return float(forget_accuracy)
 
 
+def memorisation_gap_objective(
+    forget_accuracy: float, reference_forget_accuracy: float
+) -> float:
+    """``obj1`` in ``gap_to_reference`` mode -- distance from the retrained model.
+
+    ``obj1 = |forget_acc - reference_forget_acc|``, minimised.
+
+    Why this mode exists
+    --------------------
+    :func:`forgetting_objective` drives ``forget_acc`` towards **zero**. Phase 8
+    measured what a model that never trained on ``D_f`` actually scores on
+    ``D_f``, by retraining ResNet-18 on the 45 000 retain samples only:
+
+    ==========================  ==========  =========
+    Model                       forget_acc  test_acc
+    ==========================  ==========  =========
+    Original (memorised)        1.0000      0.9479
+    Retrained reference         0.9438      0.9441
+    ==========================  ==========  =========
+
+    The reference scores **0.9438** on data it has never seen -- indistinguishable
+    from its own test accuracy (they differ by 0.0003). It classifies those
+    images correctly because it learned the classes from other examples; it
+    simply has no memory of these particular ones. Its MIA AUC is 0.5024, i.e.
+    chance.
+
+    So the correct target is ``forget_acc ~= 0.944``, not 0. Driving to zero
+    demands the model be *actively wrong* about those images, which is well
+    beyond what retraining achieves and is reachable only by damaging the
+    network.
+
+    What this fixes, and what it does not
+    -------------------------------------
+    **Fixes:** under :func:`forgetting_objective` a destroyed model scored
+    ``obj1 ~= 0.1`` -- the *best* value in the population. Here it scores
+    ``|0.1 - 0.944| = 0.844``, the worst. That inversion is the point of this
+    mode.
+
+    **Does not fix:** the coupling between ``obj1`` and ``obj2``. Simulating this
+    objective over the 120 Phase 7 pilot individuals moves
+    ``corr(obj1, obj2)`` from ``-0.9992`` to ``+0.9966`` -- the sign flips, the
+    magnitude does not. Because ~78% of candidates fall *below* the reference,
+    the absolute value is inactive for them and ``obj1 = ref - forget_acc``
+    tracks ``obj2 = 1 - forget_acc`` almost exactly.
+
+    That coupling is a property of the operator library, not of this objective:
+    no strategy currently available forgets ``D_f`` without losing general
+    accuracy by the same amount. A different objective definition cannot
+    manufacture a trade-off the operators cannot physically produce. What the
+    objectives *do* separate is ``obj3``: ``corr(obj1, obj3) = -0.81``, so
+    privacy leakage falls as the model is damaged, giving a genuine
+    fidelity-versus-privacy trade-off in place of the previous meaningless
+    one-dimensional line.
+
+    Absolute value, not one-sided
+    -----------------------------
+    Over-forgetting is penalised too, deliberately. A model scoring 0.20 where
+    the reference scores 0.944 is conspicuously *wrong* on exactly the forgotten
+    samples, and "suspiciously bad here" is itself a membership signal -- an
+    attacker learns those samples were in the training set. One-sided
+    ``max(0, forget_acc - ref)`` would score such a model 0, i.e. perfect.
+
+    Parameters
+    ----------
+    reference_forget_accuracy:
+        Accuracy on ``D_f`` of a model trained without ``D_f``. Must be measured
+        on the **same** ``D_f`` subset this objective is computed on -- see
+        :class:`medus.evaluation.sec.SEC`, which measures it rather than
+        hard-coding it, for the same reason ``original_test_acc`` is measured.
+
+    Raises
+    ------
+    ValueError
+        If ``reference_forget_accuracy`` is outside ``[0, 1]``. An accuracy
+        cannot be, and a silently wrong reference would bias every objective
+        value in the run by a constant.
+    """
+    if not 0.0 <= reference_forget_accuracy <= 1.0:
+        raise ValueError(
+            f"reference_forget_accuracy must be in [0, 1], got "
+            f"{reference_forget_accuracy}"
+        )
+    return float(abs(forget_accuracy - reference_forget_accuracy))
+
+
 def forgetting_score(forget_accuracy: float) -> float:
     """Human-readable forgetting, ``1 - forget_acc``. **Higher is better.**
 

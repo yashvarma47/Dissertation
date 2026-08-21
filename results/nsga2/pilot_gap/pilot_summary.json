@@ -1,0 +1,597 @@
+{
+  "phase": "7 - NSGA-II pilot",
+  "note": "Pilot run. Larger than the smoke test and large enough to show trade-off structure, but not a converged Pareto front.",
+  "config": {
+    "config_file": "search/nsga2_pilot_gap.yaml",
+    "dataset": "cifar10",
+    "model": "resnet18",
+    "checkpoint": "cifar10_resnet18_seed42_best.pt",
+    "population_size": 20,
+    "generations": 5,
+    "seed": 42,
+    "crossover_probability": 0.9,
+    "mutation_probability": 0.03333333333333333,
+    "p_active": 0.5,
+    "cache_objectives": true,
+    "objective_mode": "gap_to_reference",
+    "reference_forget_acc": 0.94921875,
+    "batch_cap": 8,
+    "eval_sizes": {
+      "forget": 512,
+      "retain": 1024,
+      "test": 1024,
+      "mia_nonmember": 512
+    },
+    "n_groups": 6,
+    "n_genes": 30,
+    "gradient_operator_ids": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "smoothing_operator_ids": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "blocked_operators": {
+      "gradient": [
+        "RL",
+        "BE",
+        "AMUN"
+      ],
+      "smoothing": [
+        "L1_SPARSE",
+        "FF"
+      ]
+    }
+  },
+  "counts": {
+    "total_individual_slots": 120,
+    "individuals_evaluated": 109,
+    "cache_hits": 11,
+    "cache_hit_rate": 0.0917,
+    "unique_strategies": 109,
+    "successes": 109,
+    "failures": 0,
+    "nan_objectives": 0,
+    "generations_run": 5
+  },
+  "pareto": {
+    "pareto_front_size": 20,
+    "population_size": 20,
+    "n_fronts_final": 1,
+    "final_front_sizes": [
+      20
+    ],
+    "fronts_per_generation": [
+      {
+        "generation": 0,
+        "n_fronts": 5,
+        "front_sizes": [
+          10,
+          5,
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "generation": 1,
+        "n_fronts": 3,
+        "front_sizes": [
+          9,
+          8,
+          3
+        ]
+      },
+      {
+        "generation": 2,
+        "n_fronts": 2,
+        "front_sizes": [
+          11,
+          9
+        ]
+      },
+      {
+        "generation": 3,
+        "n_fronts": 2,
+        "front_sizes": [
+          13,
+          7
+        ]
+      },
+      {
+        "generation": 4,
+        "n_fronts": 2,
+        "front_sizes": [
+          18,
+          2
+        ]
+      },
+      {
+        "generation": 5,
+        "n_fronts": 1,
+        "front_sizes": [
+          20
+        ]
+      }
+    ],
+    "objectives": {
+      "obj1_forget_acc": {
+        "best": 0.0,
+        "worst": 0.849609,
+        "median": 0.050781
+      },
+      "obj2_utility_loss": {
+        "best": 0.0,
+        "worst": 0.881809,
+        "median": 0.062693
+      },
+      "obj3_privacy_leakage": {
+        "best": 4e-06,
+        "worst": 0.185184,
+        "median": 0.083784
+      }
+    },
+    "rank_is_informative": false,
+    "smoke_test_n_fronts": 1
+  },
+  "candidates": {
+    "thresholds": {
+      "obj1_gap_max": 0.1,
+      "utility_loss_max": 0.3,
+      "privacy_leakage_max": 0.08
+    },
+    "unique_strategies_screened": 109,
+    "balanced": [
+      {
+        "label": "balanced",
+        "canonical_key": "4e7eb51f4a8d5329",
+        "on_final_front": true,
+        "obj1_forget_acc": 0.019531,
+        "obj2_utility_loss": 0.065776,
+        "obj3_privacy_leakage": 0.079002,
+        "n_actions": 4,
+        "operators": "GA|L1_SHRINK|FT|L1_SHRINK",
+        "active_groups": "layer1|fc",
+        "chromosome": "0 1 0 0 0 1 4 0 0 0 1 1 0 3 2 1 0 3 5 4 4 1 3 1 5 2 5 4 2 2"
+      }
+    ],
+    "near_miss_forget_costly": [],
+    "near_miss_utility_preserving": [
+      {
+        "label": "near-miss: keeps utility, obj1 gap 0.1-0.25",
+        "canonical_key": "a3a72bf4f639c8d3",
+        "on_final_front": true,
+        "obj1_forget_acc": 0.148438,
+        "obj2_utility_loss": 0.203494,
+        "obj3_privacy_leakage": 0.068424,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|WNOISE|BS|SALUN",
+        "active_groups": "layer1|layer4",
+        "chromosome": "0 1 0 0 1 0 3 3 4 3 2 0 4 2 2 1 0 4 4 2 2 4 3 2 2 1 0 3 5 0"
+      },
+      {
+        "label": "near-miss: keeps utility, obj1 gap 0.1-0.25",
+        "canonical_key": "82cba694b0e7a272",
+        "on_final_front": false,
+        "obj1_forget_acc": 0.185547,
+        "obj2_utility_loss": 0.291881,
+        "obj3_privacy_leakage": 0.147038,
+        "n_actions": 3,
+        "operators": "EWC_PB|BS|SALUN",
+        "active_groups": "layer1|layer4",
+        "chromosome": "0 1 0 0 1 0 3 3 3 1 2 0 4 4 4 1 0 4 4 0 2 4 3 2 2 5 0 0 5 5"
+      },
+      {
+        "label": "near-miss: keeps utility, obj1 gap 0.1-0.25",
+        "canonical_key": "425664a03a512137",
+        "on_final_front": true,
+        "obj1_forget_acc": 0.205078,
+        "obj2_utility_loss": 0.258993,
+        "obj3_privacy_leakage": 0.045452,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|WNOISE|BS|SALUN",
+        "active_groups": "layer1|layer4",
+        "chromosome": "0 1 0 0 1 0 3 3 3 3 2 0 4 2 2 1 0 4 4 3 2 4 3 2 2 1 0 3 5 0"
+      },
+      {
+        "label": "near-miss: keeps utility, obj1 gap 0.1-0.25",
+        "canonical_key": "6de73e53bff83758",
+        "on_final_front": true,
+        "obj1_forget_acc": 0.232422,
+        "obj2_utility_loss": 0.279548,
+        "obj3_privacy_leakage": 0.005627,
+        "n_actions": 4,
+        "operators": "BS|L1_SHRINK|BS|WNOISE",
+        "active_groups": "layer1|fc",
+        "chromosome": "0 1 0 0 0 1 4 2 0 2 1 2 0 3 2 3 1 2 5 3 4 1 3 1 5 2 5 4 0 2"
+      }
+    ],
+    "counts": {
+      "balanced": 1,
+      "near_miss_forget_costly": 0,
+      "near_miss_utility_preserving": 4
+    },
+    "strict": {
+      "thresholds": {
+        "obj1_gap_max": 0.05,
+        "utility_loss_max": 0.3,
+        "privacy_leakage_max": 0.08
+      },
+      "counts": {
+        "balanced": 1,
+        "near_miss_forget_costly": 0,
+        "near_miss_utility_preserving": 28
+      },
+      "balanced": [
+        {
+          "label": "balanced",
+          "canonical_key": "4e7eb51f4a8d5329",
+          "on_final_front": true,
+          "obj1_forget_acc": 0.019531,
+          "obj2_utility_loss": 0.065776,
+          "obj3_privacy_leakage": 0.079002,
+          "n_actions": 4,
+          "operators": "GA|L1_SHRINK|FT|L1_SHRINK",
+          "active_groups": "layer1|fc",
+          "chromosome": "0 1 0 0 0 1 4 0 0 0 1 1 0 3 2 1 0 3 5 4 4 1 3 1 5 2 5 4 2 2"
+        }
+      ]
+    }
+  },
+  "operators": {
+    "gradient_frequency": {
+      "FT": 79,
+      "GA": 71,
+      "RL_FORGET": 61,
+      "BS": 56,
+      "NEGGRAD_PLUS": 35
+    },
+    "smoothing_frequency": {
+      "L1_SHRINK": 94,
+      "WNOISE": 86,
+      "SALUN": 54,
+      "EWC_PB": 48,
+      "WFISHER": 42
+    },
+    "never_selected": {
+      "gradient": [],
+      "smoothing": []
+    },
+    "all_operators_used": true,
+    "most_common_full_combinations": [
+      {
+        "operators": "NEGGRAD_PLUS|WNOISE|BS|SALUN",
+        "count": 4
+      },
+      {
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE|FT|WFISHER|BS|SALUN|FT|L1_SHRINK",
+        "count": 4
+      },
+      {
+        "operators": "RL_FORGET|L1_SHRINK|GA|WFISHER|GA|EWC_PB|FT|SALUN|FT|L1_SHRINK",
+        "count": 4
+      },
+      {
+        "operators": "(identity - no actions)",
+        "count": 3
+      },
+      {
+        "operators": "GA|L1_SHRINK|BS|WNOISE",
+        "count": 3
+      },
+      {
+        "operators": "NEGGRAD_PLUS|WFISHER|RL_FORGET|WFISHER|GA|EWC_PB|FT|WNOISE",
+        "count": 2
+      },
+      {
+        "operators": "WNOISE|L1_SHRINK|RL_FORGET|GA|WFISHER",
+        "count": 2
+      },
+      {
+        "operators": "L1_SHRINK",
+        "count": 2
+      },
+      {
+        "operators": "WNOISE",
+        "count": 2
+      },
+      {
+        "operators": "FT|L1_SHRINK",
+        "count": 2
+      }
+    ],
+    "most_common_pairs": [
+      {
+        "pair": "L1_SHRINK+WNOISE",
+        "count": 42
+      },
+      {
+        "pair": "FT+L1_SHRINK",
+        "count": 42
+      },
+      {
+        "pair": "BS+WNOISE",
+        "count": 39
+      },
+      {
+        "pair": "GA+L1_SHRINK",
+        "count": 37
+      },
+      {
+        "pair": "L1_SHRINK+RL_FORGET",
+        "count": 34
+      },
+      {
+        "pair": "GA+WNOISE",
+        "count": 32
+      },
+      {
+        "pair": "BS+L1_SHRINK",
+        "count": 30
+      },
+      {
+        "pair": "GA+RL_FORGET",
+        "count": 29
+      },
+      {
+        "pair": "RL_FORGET+WNOISE",
+        "count": 28
+      },
+      {
+        "pair": "BS+SALUN",
+        "count": 27
+      }
+    ]
+  },
+  "actions": {
+    "distribution": {
+      "0": 3,
+      "1": 4,
+      "2": 13,
+      "3": 7,
+      "4": 25,
+      "5": 14,
+      "6": 19,
+      "7": 9,
+      "8": 15,
+      "9": 2,
+      "10": 9
+    },
+    "by_action_count": {
+      "0": {
+        "count": 3,
+        "mean_utility_loss": 0.0,
+        "mean_forget_acc": 0.0508,
+        "mean_privacy_leakage": 0.1908,
+        "collapsed_fraction": 0.0
+      },
+      "1": {
+        "count": 4,
+        "mean_utility_loss": 0.2276,
+        "mean_forget_acc": 0.2539,
+        "mean_privacy_leakage": 0.1319,
+        "collapsed_fraction": 0.25
+      },
+      "2": {
+        "count": 13,
+        "mean_utility_loss": 0.2373,
+        "mean_forget_acc": 0.2548,
+        "mean_privacy_leakage": 0.1354,
+        "collapsed_fraction": 0.231
+      },
+      "3": {
+        "count": 7,
+        "mean_utility_loss": 0.2956,
+        "mean_forget_acc": 0.296,
+        "mean_privacy_leakage": 0.124,
+        "collapsed_fraction": 0.286
+      },
+      "4": {
+        "count": 25,
+        "mean_utility_loss": 0.3415,
+        "mean_forget_acc": 0.3204,
+        "mean_privacy_leakage": 0.0882,
+        "collapsed_fraction": 0.28
+      },
+      "5": {
+        "count": 14,
+        "mean_utility_loss": 0.8705,
+        "mean_forget_acc": 0.8311,
+        "mean_privacy_leakage": 0.0331,
+        "collapsed_fraction": 0.929
+      },
+      "6": {
+        "count": 19,
+        "mean_utility_loss": 0.8605,
+        "mean_forget_acc": 0.8218,
+        "mean_privacy_leakage": 0.0294,
+        "collapsed_fraction": 0.895
+      },
+      "7": {
+        "count": 9,
+        "mean_utility_loss": 0.8159,
+        "mean_forget_acc": 0.7817,
+        "mean_privacy_leakage": 0.0225,
+        "collapsed_fraction": 0.889
+      },
+      "8": {
+        "count": 15,
+        "mean_utility_loss": 0.7946,
+        "mean_forget_acc": 0.7555,
+        "mean_privacy_leakage": 0.0287,
+        "collapsed_fraction": 0.867
+      },
+      "9": {
+        "count": 2,
+        "mean_utility_loss": 0.9275,
+        "mean_forget_acc": 0.873,
+        "mean_privacy_leakage": 0.0341,
+        "collapsed_fraction": 1.0
+      },
+      "10": {
+        "count": 9,
+        "mean_utility_loss": 0.8476,
+        "mean_forget_acc": 0.8047,
+        "mean_privacy_leakage": 0.008,
+        "collapsed_fraction": 1.0
+      }
+    },
+    "pearson_r_actions_vs_utility_loss": 0.6165,
+    "high_action_strategies": {
+      "threshold": 4,
+      "n": 93,
+      "mean_utility_loss": 0.7077,
+      "fraction_collapsed_utility_loss_over_0.8": 0.742
+    }
+  },
+  "runtime": {
+    "n": 109,
+    "total": 910.54,
+    "mean": 8.354,
+    "min": 2.689,
+    "max": 17.947,
+    "slowest_strategies": [
+      {
+        "runtime_seconds": 17.947,
+        "n_actions": 10,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE|FT|WFISHER|BS|SALUN|FT|L1_SHRINK",
+        "active_groups": "stem|layer2|layer3|layer4|fc"
+      },
+      {
+        "runtime_seconds": 17.729,
+        "n_actions": 10,
+        "operators": "RL_FORGET|L1_SHRINK|GA|WFISHER|GA|EWC_PB|FT|SALUN|FT|L1_SHRINK",
+        "active_groups": "stem|layer1|layer2|layer4|fc"
+      },
+      {
+        "runtime_seconds": 16.95,
+        "n_actions": 8,
+        "operators": "NEGGRAD_PLUS|WNOISE|GA|EWC_PB|FT|BS|EWC_PB|L1_SHRINK",
+        "active_groups": "stem|layer2|layer3|layer4|fc"
+      },
+      {
+        "runtime_seconds": 16.876,
+        "n_actions": 10,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE|FT|WFISHER|BS|SALUN|FT|L1_SHRINK",
+        "active_groups": "stem|layer2|layer3|layer4|fc"
+      },
+      {
+        "runtime_seconds": 14.964,
+        "n_actions": 9,
+        "operators": "BS|L1_SHRINK|GA|EWC_PB|BS|WNOISE|RL_FORGET|GA|WNOISE",
+        "active_groups": "stem|layer1|layer2|layer3|layer4"
+      },
+      {
+        "runtime_seconds": 14.655,
+        "n_actions": 10,
+        "operators": "RL_FORGET|L1_SHRINK|GA|WFISHER|GA|EWC_PB|FT|SALUN|FT|L1_SHRINK",
+        "active_groups": "stem|layer1|layer2|layer4|fc"
+      },
+      {
+        "runtime_seconds": 14.149,
+        "n_actions": 7,
+        "operators": "RL_FORGET|L1_SHRINK|GA|WFISHER|FT|FT|L1_SHRINK",
+        "active_groups": "stem|layer1|layer4|fc"
+      },
+      {
+        "runtime_seconds": 14.109,
+        "n_actions": 8,
+        "operators": "BS|WNOISE|FT|FT|SALUN|BS|FT|L1_SHRINK",
+        "active_groups": "stem|layer2|layer3|layer4|fc"
+      }
+    ],
+    "mean_runtime_when_operator_present": {
+      "WFISHER": 11.136,
+      "GA": 10.03,
+      "NEGGRAD_PLUS": 9.834,
+      "BS": 9.751,
+      "SALUN": 9.687,
+      "FT": 9.416,
+      "RL_FORGET": 9.225,
+      "EWC_PB": 9.155,
+      "WNOISE": 8.972,
+      "L1_SHRINK": 8.721
+    },
+    "projection": {
+      "note": "Uncached evaluations x mean runtime. The mean is unreliable on its own -- per-individual cost varies several-fold with the number of active groups and which operators are drawn -- so the worst case is given alongside.",
+      "pilot_uncached_evaluations": 109,
+      "full_run_20x30_evaluations_before_caching": 620,
+      "full_run_estimate_at_mean_minutes": 86.3,
+      "full_run_estimate_at_max_minutes": 185.5
+    },
+    "wall_clock_total": 910.62
+  },
+  "outputs": {
+    "pareto_front": "results\\nsga2\\pilot_gap\\pareto_front.csv",
+    "evaluation_history": "results\\nsga2\\pilot_gap\\evaluation_history.csv",
+    "generations": "results\\nsga2\\pilot_gap\\generations.csv",
+    "final_population": "results\\nsga2\\pilot_gap\\final_population.csv"
+  },
+  "checkpoint_sha256_before": "67dde6058de6ab831e367ff9173e4da15f8ccf3a03d6a224c7d634e296f53968",
+  "checkpoint_sha256_after": "67dde6058de6ab831e367ff9173e4da15f8ccf3a03d6a224c7d634e296f53968",
+  "checkpoint_unchanged": true,
+  "checks": [
+    {
+      "name": "4. gene-to-ID mapping unchanged",
+      "passed": true,
+      "detail": "g=[0, 1, 3, 6, 7] s=[1, 2, 4, 5, 6]"
+    },
+    {
+      "name": "3a. no non-selectable operator reachable",
+      "passed": true,
+      "detail": "blocked ['RL', 'BE', 'AMUN', 'L1_SPARSE', 'FF']"
+    },
+    {
+      "name": "1. NSGA-II ran without failures",
+      "passed": true,
+      "detail": "109/109 ok"
+    },
+    {
+      "name": "2. no NaN objective values",
+      "passed": true,
+      "detail": "nan=0"
+    },
+    {
+      "name": "3b. no non-selectable method executed",
+      "passed": true,
+      "detail": "used 10 operators"
+    },
+    {
+      "name": "5. all objectives finite",
+      "passed": true,
+      "detail": "120 slots"
+    },
+    {
+      "name": "6. runtime logged per individual",
+      "passed": true,
+      "detail": "109 timed"
+    },
+    {
+      "name": "7. cache hit rate reported",
+      "passed": true,
+      "detail": "11/120 = 9.2%"
+    },
+    {
+      "name": "8. Pareto front saved",
+      "passed": true,
+      "detail": "20 rows"
+    },
+    {
+      "name": "9. generation history saved",
+      "passed": true,
+      "detail": "120 rows"
+    },
+    {
+      "name": "10. checkpoint unchanged",
+      "passed": true,
+      "detail": "67dde6058de6ab83"
+    }
+  ]
+}

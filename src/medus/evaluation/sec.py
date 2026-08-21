@@ -60,6 +60,7 @@ from medus.evaluation.metrics import (
     evaluate,
     forgetting_objective,
     forgetting_score,
+    memorisation_gap_objective,
     utility_objective,
 )
 from medus.evaluation.privacy import PrivacyResult, get_privacy_metric
@@ -73,6 +74,15 @@ from medus.utils.seeding import seed_everything
 #: value, so a diverged chromosome is dominated by every valid one and cannot
 #: survive selection -- while still being a rankable point rather than a crash.
 PENALTY_OBJECTIVES = (1.0, 1.0, 1.0)
+
+#: Valid values for ``sec.objective_mode``.
+#:
+#: ``forget_acc``        obj1 = forget_acc. The original definition and the
+#:                       DEFAULT, so results recorded before Phase 8 keep their
+#:                       meaning without any config edit.
+#: ``gap_to_reference``  obj1 = |forget_acc - reference_forget_acc|, where the
+#:                       reference is a model retrained without D_f.
+OBJECTIVE_MODES = ("forget_acc", "gap_to_reference")
 
 
 @dataclass
@@ -108,6 +118,12 @@ class SECResult:
     test_loss: float = float("nan")
     original_test_acc: float = float("nan")
     utility_loss_norm: float = float("nan")
+    #: Which obj1 definition produced this result. Recorded on every result so a
+    #: stored objective value can never be misread as the other mode's.
+    objective_mode: str = "forget_acc"
+    #: The retrained reference's D_f accuracy, when objective_mode is
+    #: gap_to_reference; nan otherwise.
+    reference_forget_acc: float = float("nan")
 
     # --- diagnostics only -----------------------------------------------
     retain_acc: float = float("nan")
@@ -151,6 +167,8 @@ class SECResult:
             "canonical_action_key": self.canonical_action_key,
             "operators": "|".join(self.operator_names_used),
             "n_actions": len(self.decoded_actions),
+            "objective_mode": self.objective_mode,
+            "reference_forget_acc": self.reference_forget_acc,
             "obj1_forget_acc": self.obj1,
             "obj2_utility_loss": self.obj2,
             "obj3_privacy_leakage": self.obj3,
@@ -221,6 +239,10 @@ class SEC:
 
         # --- model ------------------------------------------------------
         self.checkpoint_path = str(sec_cfg["checkpoint"])
+        # Kept so the retrained reference can be rebuilt into the same
+        # architecture later, without re-reading the config.
+        self.model_cfg = model_cfg
+        self.num_classes = int(data_cfg["num_classes"])
         self.model = build_model(model_cfg, num_classes=data_cfg["num_classes"])
         metadata = load_checkpoint(self.checkpoint_path, self.model, map_location="cpu")
         self.checkpoint_metadata = metadata
@@ -255,6 +277,99 @@ class SEC:
                 f"could not determine original_test_acc (baseline: {self.baseline}). "
                 f"Set sec.original_test_acc in the config."
             )
+
+        # --- obj1 mode ---------------------------------------------------
+        # Default is the original definition, so every result file written
+        # before Phase 8 keeps exactly the meaning it had.
+        self.objective_mode = sec_cfg.get("objective_mode", "forget_acc")
+        if self.objective_mode not in OBJECTIVE_MODES:
+            raise ValueError(
+                f"unknown sec.objective_mode {self.objective_mode!r}; "
+                f"expected one of {sorted(OBJECTIVE_MODES)}"
+            )
+
+        self.reference_checkpoint = sec_cfg.get("reference_checkpoint")
+        self.reference_forget_acc: float | None = None
+        if self.objective_mode == "gap_to_reference":
+            self.reference_forget_acc = self._resolve_reference_forget_acc(sec_cfg)
+
+    def _resolve_reference_forget_acc(self, sec_cfg: dict[str, Any]) -> float:
+        """Determine the retrained reference's accuracy on ``D_f``.
+
+        Two sources, in order of preference:
+
+        1. ``sec.reference_checkpoint`` -- load the retrained model and
+           **measure** it on this SEC's own ``D_f`` subset. Preferred, because
+           the reference must be measured on the same samples the objective is
+           computed on. A full-``D_f`` number (0.9438) differs from the
+           512-sample subset number (0.9492) by 0.0054, and hard-coding the
+           wrong one biases every objective value in the run by that constant.
+           This is the same trap ``original_test_acc`` documents for ``obj2``.
+        2. ``sec.reference_forget_acc`` -- an explicit value, for when the
+           checkpoint is unavailable (a machine without the 90 MB file, or a
+           unit test).
+
+        Raises
+        ------
+        ValueError
+            If neither is supplied, or the value is outside ``[0, 1]``.
+        """
+        configured = sec_cfg.get("reference_forget_acc")
+
+        if self.reference_checkpoint:
+            path = resolve_path(self.reference_checkpoint)
+            if not path.is_file():
+                raise ValueError(
+                    f"sec.reference_checkpoint does not exist: {path}\n"
+                    f"objective_mode 'gap_to_reference' needs the retrained "
+                    f"reference model, or an explicit sec.reference_forget_acc."
+                )
+            measured = self._measure_reference(path)
+            if configured is not None and abs(measured - float(configured)) > 0.05:
+                # Not fatal -- the configured value may legitimately refer to a
+                # different subset -- but a large disagreement usually means the
+                # wrong checkpoint or the wrong split, so it must not pass quietly.
+                print(
+                    f"  WARNING: configured reference_forget_acc "
+                    f"{float(configured):.4f} disagrees with the value measured "
+                    f"from {path.name} ({measured:.4f}). Using the measured value."
+                )
+            return measured
+
+        if configured is None:
+            raise ValueError(
+                "objective_mode 'gap_to_reference' requires either "
+                "sec.reference_checkpoint (preferred -- the reference is then "
+                "measured on this SEC's own D_f subset) or an explicit "
+                "sec.reference_forget_acc."
+            )
+
+        value = float(configured)
+        if not 0.0 <= value <= 1.0:
+            raise ValueError(
+                f"sec.reference_forget_acc must be in [0, 1], got {value}"
+            )
+        return value
+
+    def _measure_reference(self, path: Path) -> float:
+        """Load the retrained reference and evaluate it on this SEC's ``D_f``.
+
+        Forward passes only, on a throwaway model instance -- the SEC's own
+        working model and its cached original weights are untouched.
+        """
+        reference = build_model(self.model_cfg, num_classes=self.num_classes)
+        payload = torch.load(path, map_location="cpu", weights_only=False)
+        state = payload["model_state_dict"] if "model_state_dict" in payload else payload
+        reference.load_state_dict(state, strict=True)
+        reference.to(self.device).eval()
+
+        output = evaluate(
+            reference, self.loaders.forget_eval, self.device, collect_per_sample=False
+        )
+        del reference
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        return float(output.accuracy)
 
     # -- model lifecycle --------------------------------------------------
 
@@ -499,7 +614,12 @@ class SEC:
             model, self.loaders.retain_eval, self.device, collect_per_sample=False
         )
 
-        obj1 = forgetting_objective(forget.accuracy)
+        if self.objective_mode == "gap_to_reference":
+            obj1 = memorisation_gap_objective(
+                forget.accuracy, self.reference_forget_acc
+            )
+        else:
+            obj1 = forgetting_objective(forget.accuracy)
         obj2 = utility_objective(test.accuracy, self.original_test_acc)
 
         privacy = self._privacy(model, forget)
@@ -515,6 +635,12 @@ class SEC:
             test_acc=test.accuracy,
             test_loss=test.loss,
             utility_loss_norm=obj2,
+            objective_mode=self.objective_mode,
+            reference_forget_acc=(
+                float(self.reference_forget_acc)
+                if self.reference_forget_acc is not None
+                else float("nan")
+            ),
             retain_acc=retain.accuracy,
             retain_loss=retain.loss,
             mia_auc=privacy.auc,

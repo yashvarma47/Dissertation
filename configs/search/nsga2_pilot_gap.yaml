@@ -1,0 +1,93 @@
+# NSGA-II PILOT (gap_to_reference) -- Phase 8 Stage 5.
+#
+# Larger than the smoke test, still controlled. The question this run answers is
+# NOT "which unlearning strategy is best" -- it is "does NSGA-II find meaningful
+# trade-off structure at all, and does rank start doing real work once the
+# population is big enough for domination to bite?"
+#
+# The smoke test (8 x 2) collapsed to a single front: with 8 individuals and 3
+# objectives nothing dominated anything, so crowding distance did all the
+# selection and rank did none. 20 individuals is the smallest population where
+# that is expected to change.
+#
+# Budget: 20 + 5 x 20 = 120 evaluations before caching, ~7 s each => ~14 minutes.
+# The full experiment (configs/evolution/nsga2.yaml) is 20 x 30 = 600.
+#
+# Evaluation subsets are the DEBUG ones, identical to the smoke test. Objective
+# values from this run are therefore comparable with the smoke test and with the
+# Phase 6e calibration sweeps, but are NOT full-fidelity numbers.
+
+_base_:
+  - base.yaml
+  - data/cifar10.yaml
+  - model/resnet18.yaml
+  - evaluation/sec_debug.yaml
+
+# --- THE ONE CHANGE vs configs/search/nsga2_pilot.yaml ------------------
+# obj1 becomes |forget_acc - reference_forget_acc| instead of forget_acc.
+# Everything else -- population, generations, seed, variation, subsets,
+# batch_cap, operators, ladders -- is identical, so the before/after
+# comparison isolates the objective and nothing else.
+sec:
+  objective_mode: gap_to_reference
+  # PREFERRED source: the SEC loads this and measures it on its OWN D_f subset.
+  # Hard-coding a number risks using the full-D_f value (0.9438) against a
+  # 512-sample subset (0.9492) and biasing every objective by 0.0054 -- the same
+  # trap `original_test_acc` documents for obj2.
+  reference_checkpoint: results/checkpoints/cifar10_resnet18_seed42_retain_dr_best.pt
+  # Fallback only, used if the checkpoint above is absent (e.g. a fresh clone
+  # without the 90 MB file). A large disagreement with the measured value
+  # produces a warning rather than passing quietly.
+  reference_forget_acc: 0.9492
+
+search:
+  name: nsga2_pilot_gap
+  algorithm: nsga2
+
+  # --- population ----------------------------------------------------------
+  population_size: 20
+  generations: 5
+  seed: 42
+
+  # --- variation -----------------------------------------------------------
+  # Unchanged from the smoke test, deliberately: the pilot is testing the effect
+  # of population size and generation count, so changing the variation operators
+  # at the same time would confound the two.
+  crossover_probability: 0.9
+  mutation_probability: null   # null -> 1 / n_genes (= 1/30)
+  p_active: 0.5
+
+  # --- evaluation ----------------------------------------------------------
+  cache_objectives: true
+
+  # --- output --------------------------------------------------------------
+  results_dir: results/nsga2/pilot_gap
+
+  # --- analysis filters ----------------------------------------------------
+  # Approximate pilot thresholds for a "balanced" candidate: forgets most of
+  # D_f, keeps most of its utility, and leaves the MIA near chance. These are
+  # screening thresholds for reading the pilot, NOT dissertation success
+  # criteria -- they were chosen to be readable on debug subsets, and the final
+  # experiment should set them from full-fidelity evaluation.
+  # REPLACED for Phase 8. The legacy filter used `forget_acc_max: 0.5`, which
+  # under gap_to_reference describes a model that has over-forgotten badly
+  # (obj1 ~ 0.45). Reusing it would count failures as successes.
+  #
+  # 0.10 rather than 0.05: the identity chromosome already sits at obj1 = 0.0508,
+  # so a 0.05 threshold could only ever be met by a candidate better than the
+  # untouched model on every axis. Both are reported.
+  balanced_filter:
+    obj1_gap_max: 0.10
+    utility_loss_max: 0.3
+    privacy_leakage_max: 0.08
+  balanced_filter_strict:
+    obj1_gap_max: 0.05
+    utility_loss_max: 0.3
+    privacy_leakage_max: 0.08
+
+# SEC settings inherited from evaluation/sec_debug.yaml: forget 512,
+# retain 1024, test 1024, MIA non-members 512, batch_cap 8, num_workers 0.
+#
+# Operator ladders come from configs/operators/lookup.yaml and are NOT
+# overridden. Selectable IDs: gradient (0,1,3,6,7), smoothing (1,2,4,5,6),
+# intensities 0-5, L = 6 groups, genome length 30.
