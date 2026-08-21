@@ -1,0 +1,248 @@
+{
+  "phase": "8 stage 3 - retrained reference evaluation",
+  "checkpoints": {
+    "original": {
+      "path": "results/checkpoints/cifar10_resnet18_seed42_best.pt",
+      "sha256": "67dde6058de6ab831e367ff9173e4da15f8ccf3a03d6a224c7d634e296f53968",
+      "metadata": {
+        "model_name": "resnet18",
+        "dataset": "cifar10",
+        "seed": 42,
+        "epoch": 199,
+        "metrics": {
+          "train_loss": 0.0030266081797331573,
+          "train_acc": 0.99982,
+          "test_loss": 0.19838133454322815,
+          "test_acc": 0.9479,
+          "best_test_acc": 0.9479
+        },
+        "split_file": null,
+        "notes": "original model, trained on the FULL CIFAR-10 training set (includes D_f); fp32, amp disabled",
+        "created_at": "2026-08-09T14:38:47+00:00",
+        "torch_version": "2.5.1+cu121",
+        "format_version": 1
+      }
+    },
+    "reference": {
+      "path": "results/checkpoints/cifar10_resnet18_seed42_retain_dr_best.pt",
+      "sha256": "bc8fdce1d82850451ef08596ce176651354c6b00ee3d43fe9f2c2adb99484caa",
+      "metadata": {
+        "model_name": "resnet18",
+        "dataset": "cifar10",
+        "seed": 42,
+        "epoch": 179,
+        "metrics": {
+          "train_loss": 0.0032522624117632707,
+          "train_acc": 0.9997111111111111,
+          "test_loss": 0.2242854746937752,
+          "test_acc": 0.9441,
+          "best_test_acc": 0.9441
+        },
+        "split_file": "results/splits/cifar10_forget_idx_seed1_10pct.csv",
+        "training_config": {
+          "train_size": 45000,
+          "epochs": 200,
+          "batch_size": 64,
+          "optimizer": {
+            "name": "sgd",
+            "lr": 0.1,
+            "momentum": 0.9,
+            "weight_decay": 0.0005
+          },
+          "scheduler": {
+            "name": "step",
+            "step_size": 40,
+            "gamma": 0.1
+          },
+          "precision": "fp32",
+          "architecture": "resnet18",
+          "run_name": "cifar10_resnet18_seed42_retain_dr"
+        },
+        "notes": "RETAIN-ONLY reference model, trained on D_r (45000 of 50000 CIFAR-10 training samples); D_f EXCLUDED; fp32, amp disabled",
+        "created_at": "2026-08-21T01:13:47+00:00",
+        "torch_version": "2.5.1+cu121",
+        "format_version": 1
+      }
+    }
+  },
+  "split": {
+    "path": "results/splits/cifar10_forget_idx_seed1_10pct.csv",
+    "sha256": "832a12c95338dc13a97ef02fa62fcb55c6dcc1cfa8491c3b3e49d8f35392ea17",
+    "n_forget": 5000,
+    "n_retain": 45000
+  },
+  "sec_eval_sizes": {
+    "forget": 512,
+    "retain": 1024,
+    "test": 1024,
+    "mia_nonmember": 512
+  },
+  "results": {
+    "original": {
+      "sec_subsets": {
+        "forget": {
+          "acc": 1.0,
+          "loss": 0.0008573177910875529,
+          "n": 512
+        },
+        "retain": {
+          "acc": 1.0,
+          "loss": 0.0009812350399442948,
+          "n": 1024
+        },
+        "test": {
+          "acc": 0.9501953125,
+          "loss": 0.1897931955754757,
+          "n": 1024
+        },
+        "mia": {
+          "metric": "mia_auc",
+          "score_type": "neg_loss",
+          "auc": 0.5953998565673828,
+          "leakage": 0.19079971313476562,
+          "n_members": 512,
+          "n_nonmembers": 512,
+          "auc_by_score_type": {
+            "neg_loss": 0.5953998565673828,
+            "confidence": 0.5937938690185547
+          }
+        }
+      },
+      "full_sets": {
+        "forget": {
+          "acc": 1.0,
+          "loss": 0.0010077310835942626,
+          "n": 5000
+        },
+        "retain": {
+          "acc": 1.0,
+          "loss": 0.0011154314367307558,
+          "n": 45000
+        },
+        "test": {
+          "acc": 0.9479,
+          "loss": 0.19838130803108214,
+          "n": 10000
+        }
+      }
+    },
+    "reference": {
+      "sec_subsets": {
+        "forget": {
+          "acc": 0.94921875,
+          "loss": 0.187286876142025,
+          "n": 512
+        },
+        "retain": {
+          "acc": 1.0,
+          "loss": 0.0011643959660432301,
+          "n": 1024
+        },
+        "test": {
+          "acc": 0.951171875,
+          "loss": 0.1907431911677122,
+          "n": 1024
+        },
+        "mia": {
+          "metric": "mia_auc",
+          "score_type": "neg_loss",
+          "auc": 0.5023670196533203,
+          "leakage": 0.004734039306640625,
+          "n_members": 512,
+          "n_nonmembers": 512,
+          "auc_by_score_type": {
+            "neg_loss": 0.5023670196533203,
+            "confidence": 0.4989795684814453
+          }
+        }
+      },
+      "full_sets": {
+        "forget": {
+          "acc": 0.9438,
+          "loss": 0.20873603076934816,
+          "n": 5000
+        },
+        "retain": {
+          "acc": 0.9999777777777777,
+          "loss": 0.0013074907819430033,
+          "n": 45000
+        },
+        "test": {
+          "acc": 0.9441,
+          "loss": 0.22428543632030487,
+          "n": 10000
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "reference_forget_acc": 0.9438,
+    "reference_test_acc": 0.9441,
+    "abs_forget_minus_test": 0.000300000000000078,
+    "case": "A",
+    "verdict": "Reference scores near test-like accuracy on D_f. The old objective (minimise forget_acc) demands far more than retraining and rewards destructive over-forgetting."
+  },
+  "integrity_checks": [
+    {
+      "name": "1. exactly 5000 forget indices loaded",
+      "passed": true,
+      "detail": "5000"
+    },
+    {
+      "name": "2. forget indices are unique and in range",
+      "passed": true,
+      "detail": "[10, 49983]"
+    },
+    {
+      "name": "3. labels align through Subset",
+      "passed": true,
+      "detail": "[4, 1, 1, 4, 3]"
+    },
+    {
+      "name": "4. reference metadata records the split",
+      "passed": true,
+      "detail": "results/splits/cifar10_forget_idx_seed1_10pct.csv"
+    },
+    {
+      "name": "5. reference trained on 45000 samples",
+      "passed": true,
+      "detail": "45000"
+    },
+    {
+      "name": "6. original trained on the FULL set (split_file is null)",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "name": "7. D_f eval transform is deterministic (no augmentation)",
+      "passed": true,
+      "detail": "ToTensor -> Normalize"
+    },
+    {
+      "name": "7b. D_f train loader IS augmented (so the two differ)",
+      "passed": true,
+      "detail": "RandomCrop -> RandomHorizontalFlip -> ToTensor -> Normalize"
+    },
+    {
+      "name": "8. D_f/D_r come from train=True, D_T from train=False",
+      "passed": true,
+      "detail": "forget=True, retain=True, test=False"
+    },
+    {
+      "name": "8b. normalisation matches the config",
+      "passed": true,
+      "detail": "mean=[0.4914, 0.4822, 0.4465]"
+    },
+    {
+      "name": "9. SEC D_f is a subset of the split's forget indices",
+      "passed": true,
+      "detail": "512 of 5000"
+    },
+    {
+      "name": "10. both checkpoints load strictly into the architecture",
+      "passed": true,
+      "detail": "verified below"
+    }
+  ],
+  "all_integrity_checks_passed": true
+}

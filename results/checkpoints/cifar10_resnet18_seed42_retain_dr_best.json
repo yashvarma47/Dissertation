@@ -1,0 +1,37 @@
+{
+  "model_name": "resnet18",
+  "dataset": "cifar10",
+  "seed": 42,
+  "epoch": 179,
+  "metrics": {
+    "train_loss": 0.0032522624117632707,
+    "train_acc": 0.9997111111111111,
+    "test_loss": 0.2242854746937752,
+    "test_acc": 0.9441,
+    "best_test_acc": 0.9441
+  },
+  "split_file": "results/splits/cifar10_forget_idx_seed1_10pct.csv",
+  "training_config": {
+    "train_size": 45000,
+    "epochs": 200,
+    "batch_size": 64,
+    "optimizer": {
+      "name": "sgd",
+      "lr": 0.1,
+      "momentum": 0.9,
+      "weight_decay": 0.0005
+    },
+    "scheduler": {
+      "name": "step",
+      "step_size": 40,
+      "gamma": 0.1
+    },
+    "precision": "fp32",
+    "architecture": "resnet18",
+    "run_name": "cifar10_resnet18_seed42_retain_dr"
+  },
+  "notes": "RETAIN-ONLY reference model, trained on D_r (45000 of 50000 CIFAR-10 training samples); D_f EXCLUDED; fp32, amp disabled",
+  "created_at": "2026-08-21T01:13:47+00:00",
+  "torch_version": "2.5.1+cu121",
+  "format_version": 1
+}

@@ -1,0 +1,16 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121",
+  "cuda_compiled_version": "12.1",
+  "cudnn_version": 90100,
+  "device": {
+    "device": "cuda:0",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "total_memory_gb": 4.0,
+    "compute_capability": "7.5"
+  }
+}

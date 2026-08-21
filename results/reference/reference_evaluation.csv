@@ -1,0 +1,13 @@
+﻿model,scope,split,accuracy,loss,n_samples
+original,sec_subsets,forget,1.0,0.000857,512
+original,sec_subsets,retain,1.0,0.000981,1024
+original,sec_subsets,test,0.950195,0.189793,1024
+original,full_sets,forget,1.0,0.001008,5000
+original,full_sets,retain,1.0,0.001115,45000
+original,full_sets,test,0.9479,0.198381,10000
+reference,sec_subsets,forget,0.949219,0.187287,512
+reference,sec_subsets,retain,1.0,0.001164,1024
+reference,sec_subsets,test,0.951172,0.190743,1024
+reference,full_sets,forget,0.9438,0.208736,5000
+reference,full_sets,retain,0.999978,0.001307,45000
+reference,full_sets,test,0.9441,0.224285,10000
