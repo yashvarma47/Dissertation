@@ -32,6 +32,7 @@ from typing import Any, Callable, Iterable, Sequence
 import numpy as np
 
 from medus.chromosome.genome import GENE_NAMES, Chromosome, ChromosomeBounds
+from medus.evaluation.metrics import normalise_objectives
 
 #: A chromosome's objective vector. Minimised on every axis.
 Objectives = tuple[float, float, float]
@@ -260,6 +261,16 @@ class GenerationRecord:
 @dataclass
 class NSGA2Config:
     population_size: int = 8
+    #: Apply per-generation min-max normalisation to the objectives before
+    #: selection (supervisor-specified for the loss_kl objective set).
+    #:
+    #: Note this CANNOT change the Pareto fronts: min-max is a strictly
+    #: increasing per-objective transform and dominance is invariant under
+    #: such transforms. Its purpose is to put objectives of very different
+    #: scale on a common footing -- f1 = -L_f is unbounded while f2 and f3 are
+    #: not -- which matters for crowding distance on the boundary cases and for
+    #: reading the numbers. Raw values are what get recorded.
+    normalise_objectives: bool = False
     generations: int = 2
     crossover_probability: float = 0.9
     #: ``None`` -> 1 / n_genes, the standard default.
@@ -350,6 +361,18 @@ class NSGA2:
 
     # -- survival -----------------------------------------------------------
 
+    def _for_selection(self, objectives: list[Objectives]) -> list[Objectives]:
+        """Objectives as selection should see them.
+
+        Normalisation is applied here rather than at evaluation time so the RAW
+        values are what reach the result files. Per-generation normalised values
+        are not comparable across generations -- the range is recomputed each
+        time -- so recording them would make convergence unreadable.
+        """
+        if not self.config.normalise_objectives:
+            return objectives
+        return [tuple(row) for row in normalise_objectives(objectives)]
+
     def select_survivors(
         self, objectives: list[Objectives]
     ) -> tuple[list[int], list[int], list[float]]:
@@ -360,14 +383,15 @@ class NSGA2:
         indices together with their rank and distance, so the caller does not
         have to recompute either.
         """
-        fronts = fast_non_dominated_sort(objectives)
+        scored = self._for_selection(objectives)
+        fronts = fast_non_dominated_sort(scored)
 
         survivors: list[int] = []
         rank_of: dict[int, int] = {}
         distance_of: dict[int, float] = {}
 
         for rank, front in enumerate(fronts):
-            front_distance = crowding_distance([objectives[i] for i in front])
+            front_distance = crowding_distance([scored[i] for i in front])
             for index, member in enumerate(front):
                 rank_of[member] = rank
                 distance_of[member] = front_distance[index]

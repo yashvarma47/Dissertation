@@ -168,7 +168,15 @@ def test_the_two_reference_values_differ_enough_to_matter() -> None:
 # --------------------------------------------------------------------------
 
 def test_objective_modes_are_declared() -> None:
-    assert OBJECTIVE_MODES == ("forget_acc", "gap_to_reference")
+    """Both Stage 4 modes must survive later additions.
+
+    Asserts the invariant this file cares about -- backward compatibility --
+    rather than pinning the full tuple, which would need editing every time a
+    mode is added. The exact tuple is pinned once, in
+    ``test_loss_kl_objectives.py``.
+    """
+    assert OBJECTIVE_MODES[0] == "forget_acc", "the default must stay first"
+    assert "gap_to_reference" in OBJECTIVE_MODES
 
 
 def test_sec_result_records_the_mode_and_reference() -> None:

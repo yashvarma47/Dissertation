@@ -114,6 +114,7 @@ def analyse_candidates(records, thresholds, near_miss, front_keys) -> dict[str, 
                         here would count severe over-forgetting as success.
     """
     gap_mode = "obj1_gap_max" in thresholds
+    loss_mode = "f1_max" in thresholds
 
     seen: dict[str, Any] = {}
     for r in records:
@@ -133,6 +134,27 @@ def analyse_candidates(records, thresholds, near_miss, front_keys) -> dict[str, 
             "operators": r.operators,
             "active_groups": r.active_groups,
             "chromosome": " ".join(str(g) for g in r.chromosome),
+        }
+
+    if loss_mode:
+        # loss_kl mode: all three objectives are raw and unbounded, so each has
+        # its own threshold rather than a shared shape.
+        balanced = [
+            row(r, "balanced") for r in seen.values()
+            if r.obj1 <= thresholds["f1_max"]
+            and r.obj2 <= thresholds["f2_max"]
+            and r.obj3 <= thresholds["f3_max"]
+        ]
+        balanced.sort(key=lambda d: (d["obj3_privacy_leakage"], d["obj1_forget_acc"]))
+        return {
+            "thresholds": dict(thresholds),
+            "unique_strategies_screened": len(seen),
+            "balanced": balanced,
+            "near_miss_forget_costly": [],
+            "near_miss_utility_preserving": [],
+            "counts": {"balanced": len(balanced),
+                       "near_miss_forget_costly": 0,
+                       "near_miss_utility_preserving": 0},
         }
 
     obj1_max = thresholds["obj1_gap_max"] if gap_mode else thresholds["forget_acc_max"]
@@ -379,6 +401,7 @@ def main() -> int:
         mutation_probability=search_cfg.get("mutation_probability"),
         p_active=float(search_cfg.get("p_active", 0.5)),
         seed=int(search_cfg["seed"]),
+        normalise_objectives=bool(search_cfg.get("normalise_objectives", False)),
     )
     algorithm = NSGA2(bounds=bounds, config=config, evaluate=evaluator)
 

@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from medus.chromosome import Chromosome, decode
-from medus.evaluation.sec import PENALTY_OBJECTIVES, SEC, SECResult
+from medus.evaluation.sec import SEC, SECResult
 
 
 @dataclass
@@ -136,7 +136,10 @@ class PopulationEvaluator:
                 # individual, and the worst possible one both keeps the
                 # population size correct and drives selection away from it.
                 self.failures += 1
-                values = PENALTY_OBJECTIVES
+                # Mode-aware: loss-based objectives are unbounded, so the
+                # bounded (1,1,1) penalty would rank a crash ABOVE a genuinely
+                # bad candidate. See SEC.penalty_objectives.
+                values = self.sec.penalty_objectives
 
             if self.cache_objectives:
                 self._cache[key] = values

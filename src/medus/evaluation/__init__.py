@@ -39,6 +39,9 @@ from medus.evaluation.metrics import (
     evaluate,
     forgetting_objective,
     memorisation_gap_objective,
+    reference_logits,
+    normalise_objectives,
+    kl_to_reference,
     forgetting_score,
     utility_objective,
 )
@@ -52,6 +55,8 @@ from medus.evaluation.privacy import (
 )
 from medus.evaluation.sec import (
     OBJECTIVE_MODES,
+    UNBOUNDED_MODES,
+    PENALTY_OBJECTIVES_UNBOUNDED,
     PENALTY_OBJECTIVES,
     SEC,
     SECResult,
@@ -61,10 +66,15 @@ from medus.evaluation.sec import (
 
 __all__ = [
     "OBJECTIVE_MODES",
+    "UNBOUNDED_MODES",
+    "PENALTY_OBJECTIVES_UNBOUNDED",
     "EvalOutput",
     "evaluate",
     "forgetting_objective",
     "memorisation_gap_objective",
+    "reference_logits",
+    "normalise_objectives",
+    "kl_to_reference",
     "forgetting_score",
     "utility_objective",
     "PRIVACY_METRICS",

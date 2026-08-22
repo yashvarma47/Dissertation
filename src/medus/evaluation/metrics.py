@@ -20,7 +20,9 @@ double the dominant cost of an SEC call.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
+from typing import Sequence
 
 import numpy as np
 import torch
@@ -237,6 +239,163 @@ def memorisation_gap_objective(
             f"{reference_forget_accuracy}"
         )
     return float(abs(forget_accuracy - reference_forget_accuracy))
+
+
+@torch.no_grad()
+def reference_logits(
+    model: nn.Module, loader: DataLoader, device: str = "cpu"
+) -> torch.Tensor:
+    """Cache a fixed model's logits over a loader, in loader order.
+
+    The retrained reference never changes, so its outputs are computed once at
+    SEC construction and reused by every ``f3`` evaluation. Recomputing them per
+    chromosome would double the cost of the objective for no benefit.
+
+    The loader must be deterministic and unshuffled -- ``forget_eval`` is -- or
+    the cached rows would not line up with the candidate's rows.
+    """
+    was_training = model.training
+    model.eval()
+    chunks: list[torch.Tensor] = []
+    try:
+        for images, _ in loader:
+            chunks.append(model(images.to(device, non_blocking=True)).detach())
+    finally:
+        model.train(was_training)
+    return torch.cat(chunks)
+
+
+@torch.no_grad()
+def kl_to_reference(
+    model: nn.Module,
+    loader: DataLoader,
+    cached_reference_logits: torch.Tensor,
+    device: str = "cpu",
+) -> float:
+    """``obj3`` in ``loss_kl`` mode -- KL divergence from the retrained reference.
+
+    .. math::
+
+        f_3 = \\mathrm{KL}(P_r \\| P)
+            = \\frac{1}{|\\mathcal{D}|}\\sum_{x}\\sum_{c}
+              P_r(c \\mid x)\\,\\log\\frac{P_r(c \\mid x)}{P(c \\mid x)}
+
+    where :math:`P_r` is the retrained reference's predictive distribution and
+    :math:`P` the candidate's, both softmax over the ``C`` classes. Evaluated on
+    ``D_f`` -- the only region where the two models are supposed to differ.
+
+    Direction matters. This is the **forward** KL with the reference first, which
+    is *mass-covering*: it grows sharply wherever the candidate assigns low
+    probability to a class the reference is confident about. A destroyed model,
+    which spreads probability roughly uniformly or confidently onto the wrong
+    class, is therefore penalised hard. The reverse direction ``KL(P || P_r)``
+    would be mode-seeking and far more forgiving of exactly that failure.
+
+    Zero if and only if the candidate's predictive distribution matches the
+    reference's everywhere on the evaluation set -- so the retrained model itself
+    scores exactly 0.
+
+    Numerics
+    --------
+    Computed from log-softmax rather than ``log(softmax(...))``. Softmax outputs
+    are never exactly zero, so the divergence is finite, but taking the log of a
+    tiny probability directly loses precision where this objective is most
+    sensitive.
+
+    Raises
+    ------
+    ValueError
+        If the cached reference logits do not match the loader's sample count,
+        which would mean the two models were compared on different data.
+    """
+    was_training = model.training
+    model.eval()
+
+    total = 0.0
+    seen = 0
+    try:
+        for images, _ in loader:
+            images = images.to(device, non_blocking=True)
+            candidate_logits = model(images)
+
+            reference_slice = cached_reference_logits[seen : seen + images.size(0)]
+            if reference_slice.size(0) != images.size(0):
+                raise ValueError(
+                    f"cached reference logits exhausted at sample {seen}: the "
+                    f"cache holds {cached_reference_logits.size(0)} rows but the "
+                    f"loader yielded more. The two must cover the same samples."
+                )
+
+            log_p_ref = F.log_softmax(reference_slice.to(candidate_logits.device), dim=1)
+            log_p_cand = F.log_softmax(candidate_logits, dim=1)
+            p_ref = log_p_ref.exp()
+
+            # sum_c P_r * (log P_r - log P), summed over classes then samples
+            total += float((p_ref * (log_p_ref - log_p_cand)).sum().item())
+            seen += images.size(0)
+    finally:
+        model.train(was_training)
+
+    if seen == 0:
+        raise ValueError("cannot compute KL over an empty loader")
+    if seen != cached_reference_logits.size(0):
+        raise ValueError(
+            f"loader yielded {seen} samples but the reference cache holds "
+            f"{cached_reference_logits.size(0)}; the two models would be "
+            f"compared on different data"
+        )
+    return total / seen
+
+
+def normalise_objectives(
+    objectives: Sequence[Sequence[float]],
+) -> list[tuple[float, ...]]:
+    """Per-generation min-max normalisation, applied per objective.
+
+    .. math::
+
+        f'_i = \\frac{f_i - f_i^{\\min}}{f_i^{\\max} - f_i^{\\min}}
+
+    Supervisor-specified. Two things worth being clear about:
+
+    1. **It cannot change the Pareto fronts.** Min-max is a strictly increasing
+       transform of each objective independently, and Pareto dominance is
+       invariant under such transforms. The fronts are identical with or without
+       it. Its real value is making objectives of wildly different scale
+       readable side by side -- which matters here because ``f1 = -L_f`` is
+       unbounded while ``f2`` and ``f3`` are not.
+    2. **Zero range is not an error.** When every individual scores the same on
+       an objective, the range is 0 and the objective carries no discriminating
+       information for that generation. Those entries map to 0.0 rather than
+       dividing by zero. MED-US hits this routinely -- ``obj2`` was exactly 0.0
+       for many individuals in early generations of the Phase 7 pilot.
+
+    Values are **not** comparable across generations: the same normalised 0.5
+    means different things in different generations, because the range is
+    recomputed each time. Raw objective values are what get recorded.
+    """
+    if not objectives:
+        return []
+
+    n_objectives = len(objectives[0])
+    columns = list(zip(*objectives))
+    bounds = []
+    for column in columns:
+        finite = [v for v in column if math.isfinite(v)]
+        if finite:
+            bounds.append((min(finite), max(finite)))
+        else:
+            bounds.append((0.0, 0.0))
+
+    normalised: list[tuple[float, ...]] = []
+    for row in objectives:
+        scaled = []
+        for index in range(n_objectives):
+            low, high = bounds[index]
+            spread = high - low
+            scaled.append(0.0 if spread <= 0.0 else (row[index] - low) / spread)
+        normalised.append(tuple(scaled))
+    return normalised
 
 
 def forgetting_score(forget_accuracy: float) -> float:

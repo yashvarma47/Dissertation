@@ -60,7 +60,9 @@ from medus.evaluation.metrics import (
     evaluate,
     forgetting_objective,
     forgetting_score,
+    kl_to_reference,
     memorisation_gap_objective,
+    reference_logits,
     utility_objective,
 )
 from medus.evaluation.privacy import PrivacyResult, get_privacy_metric
@@ -75,6 +77,22 @@ from medus.utils.seeding import seed_everything
 #: survive selection -- while still being a rankable point rather than a crash.
 PENALTY_OBJECTIVES = (1.0, 1.0, 1.0)
 
+#: Penalty for a failed evaluation when the objectives are UNBOUNDED
+#: (``loss_kl`` mode). ``PENALTY_OBJECTIVES`` above assumes every objective lies
+#: in ``[0, 1]``, where 1.0 really is the worst attainable value. That assumption
+#: breaks for loss-based objectives: a badly damaged model reaches ``L_r ~ 5``
+#: and ``KL ~ 8``, so scoring a *crash* at 1.0 would rank it BETTER than a
+#: genuine bad candidate and could put it on the Pareto front.
+#:
+#: A large finite value is used rather than ``inf`` because infinities break both
+#: the per-generation min-max normalisation (``inf - inf``) and the crowding
+#: distance. This is comfortably worse than anything the operators produce -- the
+#: worst observed across every pilot is ~1 for f1 and single digits for f2/f3.
+UNBOUNDED_PENALTY = 1.0e6
+PENALTY_OBJECTIVES_UNBOUNDED = (
+    UNBOUNDED_PENALTY, UNBOUNDED_PENALTY, UNBOUNDED_PENALTY,
+)
+
 #: Valid values for ``sec.objective_mode``.
 #:
 #: ``forget_acc``        obj1 = forget_acc. The original definition and the
@@ -82,7 +100,14 @@ PENALTY_OBJECTIVES = (1.0, 1.0, 1.0)
 #:                       meaning without any config edit.
 #: ``gap_to_reference``  obj1 = |forget_acc - reference_forget_acc|, where the
 #:                       reference is a model retrained without D_f.
-OBJECTIVE_MODES = ("forget_acc", "gap_to_reference")
+#: ``loss_kl``           the supervisor's final formulation:
+#:                       f1 = -L_f, f2 = L_r, f3 = KL(P_r(D_f) || P(D_f)).
+#:                       All three are UNBOUNDED, which is why failed
+#:                       evaluations use PENALTY_OBJECTIVES_UNBOUNDED.
+OBJECTIVE_MODES = ("forget_acc", "gap_to_reference", "loss_kl")
+
+#: Modes whose objectives are not confined to [0, 1].
+UNBOUNDED_MODES = frozenset({"loss_kl"})
 
 
 @dataclass
@@ -121,9 +146,11 @@ class SECResult:
     #: Which obj1 definition produced this result. Recorded on every result so a
     #: stored objective value can never be misread as the other mode's.
     objective_mode: str = "forget_acc"
-    #: The retrained reference's D_f accuracy, when objective_mode is
-    #: gap_to_reference; nan otherwise.
+    #: The retrained reference's D_f accuracy, when a reference is loaded.
     reference_forget_acc: float = float("nan")
+    #: KL(P_r(D_f) || P(D_f)) in loss_kl mode; nan otherwise. Recorded even
+    #: though it is obj3 there, so the raw value survives normalisation.
+    kl_to_reference: float = float("nan")
 
     # --- diagnostics only -----------------------------------------------
     retain_acc: float = float("nan")
@@ -169,6 +196,7 @@ class SECResult:
             "n_actions": len(self.decoded_actions),
             "objective_mode": self.objective_mode,
             "reference_forget_acc": self.reference_forget_acc,
+            "kl_to_reference": self.kl_to_reference,
             "obj1_forget_acc": self.obj1,
             "obj2_utility_loss": self.obj2,
             "obj3_privacy_leakage": self.obj3,
@@ -290,8 +318,40 @@ class SEC:
 
         self.reference_checkpoint = sec_cfg.get("reference_checkpoint")
         self.reference_forget_acc: float | None = None
+        self._reference_logits: torch.Tensor | None = None
+
         if self.objective_mode == "gap_to_reference":
             self.reference_forget_acc = self._resolve_reference_forget_acc(sec_cfg)
+        elif self.objective_mode == "loss_kl":
+            # f3 = KL(P_r(D_f) || P(D_f)) needs the reference model's predictive
+            # distribution on D_f. It never changes, so it is computed ONCE here
+            # and reused by every evaluation -- recomputing per chromosome would
+            # double the cost of the objective for no benefit.
+            if not self.reference_checkpoint:
+                raise ValueError(
+                    "objective_mode 'loss_kl' requires sec.reference_checkpoint: "
+                    "f3 is a KL divergence against the retrained reference model, "
+                    "which must be loaded to produce its outputs."
+                )
+            path = resolve_path(self.reference_checkpoint)
+            if not path.is_file():
+                raise ValueError(
+                    f"sec.reference_checkpoint does not exist: {path}"
+                )
+            self.reference_forget_acc = self._measure_reference(path)
+            self._reference_logits = self._cache_reference_logits(path)
+
+    @property
+    def penalty_objectives(self) -> tuple[float, float, float]:
+        """Worst-case objectives for a failed evaluation, correct for the mode.
+
+        The bounded penalty (1, 1, 1) is only 'worst' when every objective lies
+        in [0, 1]. Under loss_kl a damaged model routinely exceeds 1 on f2 and
+        f3, so a crash scored at 1.0 would outrank a genuine bad candidate.
+        """
+        if self.objective_mode in UNBOUNDED_MODES:
+            return PENALTY_OBJECTIVES_UNBOUNDED
+        return PENALTY_OBJECTIVES
 
     def _resolve_reference_forget_acc(self, sec_cfg: dict[str, Any]) -> float:
         """Determine the retrained reference's accuracy on ``D_f``.
@@ -350,6 +410,27 @@ class SEC:
                 f"sec.reference_forget_acc must be in [0, 1], got {value}"
             )
         return value
+
+    def _cache_reference_logits(self, path: Path) -> torch.Tensor:
+        """Precompute the retrained reference's logits over ``D_f``.
+
+        Kept on the SEC's device. For the debug subset (512 samples x 10 classes)
+        this is ~20 KB, so device residency costs nothing and avoids a transfer
+        per evaluation.
+
+        ``forget_eval`` is deterministic and unshuffled, so the cached rows line
+        up with the candidate's rows sample for sample.
+        """
+        reference = build_model(self.model_cfg, num_classes=self.num_classes)
+        payload = torch.load(path, map_location="cpu", weights_only=False)
+        state = payload["model_state_dict"] if "model_state_dict" in payload else payload
+        reference.load_state_dict(state, strict=True)
+        reference.to(self.device).eval()
+
+        logits = reference_logits(reference, self.loaders.forget_eval, self.device)
+        del reference
+        empty_cache()
+        return logits
 
     def _measure_reference(self, path: Path) -> float:
         """Load the retrained reference and evaluate it on this SEC's ``D_f``.
@@ -614,13 +695,26 @@ class SEC:
             model, self.loaders.retain_eval, self.device, collect_per_sample=False
         )
 
-        if self.objective_mode == "gap_to_reference":
+        if self.objective_mode == "loss_kl":
+            # Supervisor's final formulation. All three are UNBOUNDED.
+            #   f1 = -L_f   maximise forget loss
+            #   f2 =  L_r   minimise retain loss  (test loss reported separately)
+            #   f3 = KL(P_r(D_f) || P(D_f))
+            obj1 = -float(forget.loss)
+            obj2 = float(retain.loss)
+            obj3_value = kl_to_reference(
+                model, self.loaders.forget_eval, self._reference_logits, self.device
+            )
+        elif self.objective_mode == "gap_to_reference":
             obj1 = memorisation_gap_objective(
                 forget.accuracy, self.reference_forget_acc
             )
+            obj2 = utility_objective(test.accuracy, self.original_test_acc)
+            obj3_value = None
         else:
             obj1 = forgetting_objective(forget.accuracy)
-        obj2 = utility_objective(test.accuracy, self.original_test_acc)
+            obj2 = utility_objective(test.accuracy, self.original_test_acc)
+            obj3_value = None
 
         privacy = self._privacy(model, forget)
 
@@ -628,13 +722,19 @@ class SEC:
             status="ok",
             obj1=obj1,
             obj2=obj2,
-            obj3=privacy.leakage,
+            obj3=privacy.leakage if obj3_value is None else obj3_value,
             forget_acc=forget.accuracy,
             forget_loss=forget.loss,
             forgetting_score=forgetting_score(forget.accuracy),
             test_acc=test.accuracy,
             test_loss=test.loss,
-            utility_loss_norm=obj2,
+            utility_loss_norm=(
+                utility_objective(test.accuracy, self.original_test_acc)
+                if self.objective_mode == "loss_kl" else obj2
+            ),
+            kl_to_reference=(
+                float(obj3_value) if obj3_value is not None else float("nan")
+            ),
             objective_mode=self.objective_mode,
             reference_forget_acc=(
                 float(self.reference_forget_acc)
