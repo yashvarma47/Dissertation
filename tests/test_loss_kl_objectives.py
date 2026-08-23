@@ -299,3 +299,135 @@ def test_default_mode_is_still_the_original() -> None:
     )
     assert result.objective_mode == "forget_acc"
     assert math.isnan(result.kl_to_reference)
+
+
+# --------------------------------------------------------------------------
+# MIA failure must not discard a candidate whose objectives are fine
+# --------------------------------------------------------------------------
+
+def test_mia_is_not_an_objective_in_loss_kl_mode() -> None:
+    """obj3 is the KL divergence there, so the MIA is purely diagnostic.
+
+    That is what makes it safe to record the MIA as nan and keep the candidate:
+    nothing the search ranks on depends on it.
+    """
+    assert "loss_kl" in UNBOUNDED_MODES
+
+    from medus.evaluation.sec import SECResult
+
+    result = SECResult(
+        status="ok", canonical_action_key="k", chromosome_flat=[],
+        chromosome_json={}, decoded_actions=[], operator_names_used=[],
+        checkpoint_path="c", split_path="s", seed=42, device="cpu",
+        obj1=-0.5, obj2=0.3, obj3=0.8,
+        objective_mode="loss_kl",
+        mia_auc=float("nan"), privacy_leakage=float("nan"),
+        mia_detail={"unavailable": "ValueError: all scores were non-finite"},
+    )
+    # objectives usable, MIA explicitly absent rather than silently zero
+    assert all(math.isfinite(v) for v in (result.obj1, result.obj2, result.obj3))
+    assert math.isnan(result.mia_auc)
+    assert "unavailable" in result.mia_detail
+
+
+def test_non_finite_objectives_are_still_a_real_failure() -> None:
+    """The distinction the MIA fix must preserve.
+
+    A failed MIA is survivable; a nan OBJECTIVE is not. Every comparison
+    against nan is False, so a nan individual is neither dominated nor
+    dominating -- it would sit in the front permanently and poison the
+    per-generation normalisation for everything else.
+    """
+    from medus.evolutionary import dominates
+
+    nan_row = (float("nan"), 0.0, 0.0)
+    good_row = (-0.5, 0.1, 0.2)
+
+    assert not dominates(good_row, nan_row)
+    assert not dominates(nan_row, good_row)
+
+    normalised = normalise_objectives([nan_row, good_row])
+    assert all(math.isfinite(v) for v in normalised[1]), (
+        "a nan individual must not destroy the range for the others"
+    )
+
+
+# --------------------------------------------------------------------------
+# The ln(C) cap on f1
+# --------------------------------------------------------------------------
+
+def test_uniform_predictor_loss_is_log_c() -> None:
+    """The cap's justification: ln(C) is the loss of maximal uncertainty."""
+    from medus.evaluation.metrics import uniform_predictor_loss
+
+    assert uniform_predictor_loss(10) == pytest.approx(math.log(10))
+    assert uniform_predictor_loss(10) == pytest.approx(2.302585, abs=1e-5)
+
+    # verified against an actual uniform distribution over 10 classes
+    uniform = torch.full((1, 10), 0.1)
+    ce = float(-torch.log(uniform[0, 0]))
+    assert ce == pytest.approx(uniform_predictor_loss(10), abs=1e-6)
+
+    with pytest.raises(ValueError):
+        uniform_predictor_loss(1)
+
+
+def test_cap_leaves_the_meaningful_range_untouched() -> None:
+    """Everything at or below ln(C) must pass through unchanged.
+
+    The retrained reference sits at 0.1873, 8% of the cap, so the cap cannot
+    interfere with the region where real unlearning happens.
+    """
+    from medus.evaluation.metrics import forget_loss_objective, uniform_predictor_loss
+
+    cap = uniform_predictor_loss(10)
+    for loss in (0.0009, ORIGINAL_FORGET_LOSS, REFERENCE_FORGET_LOSS, 1.0, cap):
+        assert forget_loss_objective(loss, cap) == pytest.approx(-loss)
+
+
+def test_cap_bounds_the_explosion() -> None:
+    """The failure this fixes, at the magnitudes actually observed."""
+    from medus.evaluation.metrics import forget_loss_objective, uniform_predictor_loss
+
+    cap = uniform_predictor_loss(10)
+    for exploded in (5.0, 257.9431, 1.8e35):
+        assert forget_loss_objective(exploded, cap) == pytest.approx(-cap)
+
+    # f1 is now bounded below by -ln(C) for every possible input
+    assert forget_loss_objective(float("inf"), cap) == pytest.approx(-cap)
+
+
+def test_cap_can_be_disabled_to_reproduce_the_negative_result() -> None:
+    """The uncapped run is recorded evidence and must stay reproducible."""
+    from medus.evaluation.metrics import forget_loss_objective
+
+    assert forget_loss_objective(257.9431, None) == pytest.approx(-257.9431)
+    assert forget_loss_objective(1.8e35, None) == pytest.approx(-1.8e35)
+
+
+def test_cap_restores_normalisation() -> None:
+    """The measured consequence: 1 distinct normalised value became 29.
+
+    Reproduces the pilot's collapse in miniature -- one exploded outlier
+    alongside a spread of sane individuals.
+    """
+    from medus.evaluation.metrics import forget_loss_objective, uniform_predictor_loss
+
+    cap = uniform_predictor_loss(10)
+    losses = [0.001, 0.05, 0.19, 0.4, 0.9, 1.5, 2.0, 1.8e35]
+
+    uncapped = [(forget_loss_objective(x, None), 0.0, 0.0) for x in losses]
+    capped = [(forget_loss_objective(x, cap), 0.0, 0.0) for x in losses]
+
+    distinct = lambda rows: len({round(r[0], 9) for r in normalise_objectives(rows)})
+    assert distinct(uncapped) == 2, "outlier collapses every sane individual onto one value"
+    assert distinct(capped) == len(losses), "capping separates all of them again"
+
+
+def test_capped_f1_still_prefers_more_forgetting() -> None:
+    """The supervisor's direction is preserved: higher L_f is still better."""
+    from medus.evaluation.metrics import forget_loss_objective, uniform_predictor_loss
+
+    cap = uniform_predictor_loss(10)
+    scores = [forget_loss_objective(x, cap) for x in (0.001, 0.1873, 0.5, 1.0, 2.0)]
+    assert scores == sorted(scores, reverse=True)

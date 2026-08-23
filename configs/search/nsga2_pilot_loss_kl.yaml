@@ -43,6 +43,17 @@ sec:
   # cached, making f3 nearly free per evaluation.
   reference_checkpoint: results/checkpoints/cifar10_resnet18_seed42_retain_dr_best.pt
 
+  # f1 ceiling: L_f is counted up to ln(C) = ln(10) = 2.3026, the cross-entropy
+  # of a uniform predictor. Below it the model is uncertain; above it it is
+  # confidently WRONG, which is a different behaviour from forgetting and is
+  # separately detectable. The retrained reference sits at L_f = 0.1873, 8% of
+  # the cap, so genuine forgetting has ample headroom.
+  #
+  # Without this, the first loss_kl pilot reached f1 = -1.8e35, put 13 of 20
+  # exploded models on the Pareto front, and collapsed every sane individual to
+  # a bit-identical normalised f1. Set to null to reproduce that run.
+  forget_loss_cap: 2.302585092994046
+
 search:
   name: nsga2_pilot_loss_kl
   algorithm: nsga2

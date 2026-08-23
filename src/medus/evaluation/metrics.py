@@ -156,6 +156,69 @@ def forgetting_objective(forget_accuracy: float) -> float:
     return float(forget_accuracy)
 
 
+def uniform_predictor_loss(num_classes: int) -> float:
+    """Cross-entropy of a maximally uncertain predictor: ``ln(C)``.
+
+    A model that outputs a uniform distribution over ``C`` classes has
+    ``-log(1/C) = log(C)`` cross-entropy on every sample, regardless of the
+    label. For CIFAR-10 that is ``ln(10) = 2.3026``.
+
+    This is the natural ceiling for a *forgetting* objective. Below it the model
+    is uncertain; above it the model is confidently **wrong** -- it has moved
+    probability mass onto a specific incorrect class. Those are different
+    behaviours, and only the first is what unlearning should produce: the
+    retrained reference, which genuinely never saw ``D_f``, sits at
+    ``L_f = 0.1873``, i.e. 8% of this value.
+    """
+    if num_classes < 2:
+        raise ValueError(f"num_classes must be >= 2, got {num_classes}")
+    return math.log(num_classes)
+
+
+def forget_loss_objective(forget_loss: float, cap: float | None = None) -> float:
+    """``f1`` in ``loss_kl`` mode -- the negated forget loss, optionally capped.
+
+    ``f1 = -min(L_f, cap)``, minimised. Minimising the negative maximises the
+    forget-set loss, which is the supervisor-specified direction.
+
+    Why the cap exists
+    ------------------
+    Cross-entropy is unbounded above, so an uncapped ``-L_f`` has no minimum and
+    the search chases it without limit. The first ``loss_kl`` pilot measured the
+    consequence directly: best ``f1`` reached ``-1.8e35``, 21 of 119 evaluations
+    were numerically exploded, and 13 of the 20 final Pareto-front members were
+    such models -- legitimately non-dominated, since nothing beats them on f1.
+
+    It also destroyed the per-generation normalisation. With one outlier setting
+    the range, all 98 numerically sane individuals normalised to bit-identical
+    ``f1`` values, so the objective stopped separating real candidates at all.
+
+    Capping at :func:`uniform_predictor_loss` fixes both while keeping the
+    supervisor's formula intact -- it is a ceiling on ``L_f``, not a different
+    objective. Re-scored against the same pilot data, the ``f1`` range becomes
+    ``-2.3026 .. -0.0008`` and the count of distinct normalised values rises
+    from 1 to 29.
+
+    Parameters
+    ----------
+    cap:
+        Maximum ``L_f`` counted. ``None`` disables capping, reproducing the
+        original unbounded behaviour -- kept so the recorded negative result
+        stays reproducible.
+
+    Notes
+    -----
+    Capping is deliberately NOT clamping the loss itself: ``forget_loss`` is
+    still recorded raw on the result, so how far past the cap a candidate went
+    remains visible in the diagnostics even though the objective ignores it.
+    """
+    if cap is None:
+        return -float(forget_loss)
+    if cap <= 0:
+        raise ValueError(f"forget-loss cap must be positive, got {cap}")
+    return -float(min(forget_loss, cap))
+
+
 def memorisation_gap_objective(
     forget_accuracy: float, reference_forget_accuracy: float
 ) -> float:

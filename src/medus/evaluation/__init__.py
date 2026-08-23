@@ -42,6 +42,8 @@ from medus.evaluation.metrics import (
     reference_logits,
     normalise_objectives,
     kl_to_reference,
+    uniform_predictor_loss,
+    forget_loss_objective,
     forgetting_score,
     utility_objective,
 )
@@ -75,6 +77,8 @@ __all__ = [
     "reference_logits",
     "normalise_objectives",
     "kl_to_reference",
+    "uniform_predictor_loss",
+    "forget_loss_objective",
     "forgetting_score",
     "utility_objective",
     "PRIVACY_METRICS",
