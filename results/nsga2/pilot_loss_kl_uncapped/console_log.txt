@@ -1,0 +1,85 @@
+====================================================================================================
+MED-US NSGA-II PILOT RUN (Phase 7)
+====================================================================================================
+  Pilot, not the final experiment. 20 x 5 is large enough to show
+  trade-off structure but not to establish a converged Pareto front.
+
+  device                 cuda:0
+  checkpoint             cifar10_resnet18_seed42_best.pt
+  eval sizes             {'forget': 512, 'retain': 1024, 'test': 1024, 'mia_nonmember': 512}
+  batch_cap              8
+  original_test_acc      0.9502
+  layer groups (L)       6   genome 30
+  gradient operator ids  [0, 1, 3, 6, 7]
+  smoothing operator ids [1, 2, 4, 5, 6]
+  population / gens      20 / 5
+  seed                   42
+  objective_mode         loss_kl
+  reference_forget_acc   0.9492  (measured)
+
+--- running --------------------------------------------------------------------------------------
+  gen 0: fronts [20]                         best (-2.9800033678158497e+34, 0.001, 0.3451)   evaluated 20  cached 0
+  gen 1: fronts [19, 1]                      best (-2.9800033678158497e+34, 0.001, 0.3451)   evaluated 38  cached 2
+  gen 2: fronts [18, 2]                      best (-2.9800033678158497e+34, 0.001, 0.3451)   evaluated 55  cached 5
+  gen 3: fronts [20]                         best (-2.9800033678158497e+34, 0.001, 0.341)   evaluated 72  cached 8
+  gen 4: fronts [20]                         best (-1.8029297577914338e+35, 0.001, 0.341)   evaluated 86  cached 14
+  gen 5: fronts [20]                         best (-1.8029297577914338e+35, 0.001, 0.2839)   evaluated 102  cached 18
+
+--- Pareto front ---------------------------------------------------------------------------------
+  [ 0] obj1 -180292975779143376258452651815993344.0000  obj2 181217565959804762507408759918166016.0000  obj3 178299647203766135510570631788756992.0000  n=2  WNOISE|WFISHER
+  [ 1] obj1 -0.0009  obj2 0.0010  obj3 0.4104  n=2  FT|EWC_PB
+  [ 2] obj1 -0.0877  obj2 0.0524  obj3 0.2839  n=3  NEGGRAD_PLUS|RL_FORGET|SALUN
+  [ 3] obj1 -0.0009  obj2 0.0010  obj3 0.4101  n=0  (none)
+  [ 4] obj1 -29800033678158497099637453028851712.0000  obj2 28051092726151769877379574885515264.0000  obj3 29818609587417993873352451837394944.0000  n=4  RL_FORGET|L1_SHRINK|WNOISE|WFISHER
+  [ 5] obj1 -4543897524265352241236502642688.0000  obj2 4454633501838488922506297081856.0000  obj3 4548647922715664200664187142144.0000  n=6  WFISHER|FT|EWC_PB|WFISHER|GA|EWC_PB
+  [ 6] obj1 -5396310308609183839460261888.0000  obj2 5377286107658990884040474624.0000  obj3 5388868596901944226985541632.0000  n=8  RL_FORGET|L1_SHRINK|FT|FT|EWC_PB|WFISHER|GA|EWC_PB
+  [ 7] obj1 -190871246389027860713046016.0000  obj2 196905888881028102078070784.0000  obj3 191363290228763970865463296.0000  n=4  RL_FORGET|SALUN|GA|WFISHER
+  [ 8] obj1 -73948812021547858395136.0000  obj2 73708349074843851816960.0000  obj3 73959727621144697634816.0000  n=4  RL_FORGET|WFISHER|GA|WFISHER
+  [ 9] obj1 -6350818850005892202496.0000  obj2 6223861813560364498944.0000  obj3 6372946864562512068608.0000  n=4  WFISHER|WNOISE|GA|WFISHER
+  [10] obj1 -71936055394784088424448.0000  obj2 72217314761662584061952.0000  obj3 71731030147647953436672.0000  n=6  RL_FORGET|SALUN|GA|BS|WFISHER|GA
+  [11] obj1 -61571267969828257792.0000  obj2 61439563519250923520.0000  obj3 62501349253810487296.0000  n=5  RL_FORGET|WFISHER|FT|EWC_PB|WFISHER
+  [12] obj1 -61571267969828257792.0000  obj2 61439563519250923520.0000  obj3 62501349253810487296.0000  n=5  RL_FORGET|WFISHER|FT|EWC_PB|WFISHER
+  [13] obj1 -43040675139384508416.0000  obj2 43148888524034408448.0000  obj3 42919734357887287296.0000  n=8  NEGGRAD_PLUS|WFISHER|BS|GA|WFISHER|L1_SHRINK|GA|L1_SHRIN
+  [14] obj1 -0.0092  obj2 0.0067  obj3 0.3410  n=2  WFISHER|SALUN
+  [15] obj1 -0.0092  obj2 0.0067  obj3 0.3410  n=2  WFISHER|EWC_PB
+  [16] obj1 -0.0013  obj2 0.0014  obj3 0.3883  n=4  GA|SALUN|GA|EWC_PB
+  [17] obj1 -0.0317  obj2 0.0023  obj3 0.3451  n=2  GA|EWC_PB
+  [18] obj1 -0.0028  obj2 0.0014  obj3 0.3660  n=1  GA
+  [19] obj1 -0.0079  obj2 0.0022  obj3 0.3656  n=3  SALUN|GA|EWC_PB
+
+--- balanced candidates --------------------------------------------------------------------------
+  none met all three thresholds
+  near-miss (forgets well, utility 0.3-0.5): 0
+  near-miss (keeps utility, forget 0.5-0.8): 0
+
+--- operator usage -------------------------------------------------------------------------------
+  gradient  {'GA': 58, 'RL_FORGET': 53, 'FT': 33, 'NEGGRAD_PLUS': 22, 'BS': 16}
+  smoothing {'WFISHER': 64, 'EWC_PB': 58, 'SALUN': 40, 'L1_SHRINK': 37, 'WNOISE': 31}
+  never selected: {'gradient': [], 'smoothing': []}
+
+--- checks ---------------------------------------------------------------------------------------
+  PASS  4. gene-to-ID mapping unchanged               g=[0, 1, 3, 6, 7] s=[1, 2, 4, 5, 6]
+  PASS  3a. no non-selectable operator reachable      blocked ['RL', 'BE', 'AMUN', 'L1_SPARSE', 'FF']
+  FAIL  1. NSGA-II ran without failures               101/102 ok
+  PASS  2. no NaN objective values                    nan=0
+  PASS  3b. no non-selectable method executed         used 10 operators
+  PASS  5. all objectives finite                      120 slots
+  PASS  6. runtime logged per individual              102 timed
+  PASS  7. cache hit rate reported                    18/120 = 15.0%
+  PASS  8. Pareto front saved                         20 rows
+  PASS  9. generation history saved                   120 rows
+  PASS  10. checkpoint unchanged                      67dde6058de6ab83
+
+====================================================================================================
+  slots / evaluated / cached   120 / 102 / 18 (15.0%)
+  successes / failures / NaN   101 / 1 / 0
+  runtime per individual       mean 9.019s  min 3.682s  max 23.973s
+  wall clock                   15.3 min
+  Pareto front / fronts        20 / 1  [20]
+  outputs                      results\nsga2\pilot_loss_kl
+  CHECKPOINT UNCHANGED         True
+
+RESULT: FAIL
+Pilot complete. Full NSGA-II experiment NOT started.
+
+[exited with code 1]
