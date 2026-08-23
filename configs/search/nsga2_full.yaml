@@ -1,21 +1,27 @@
 # NSGA-II FULL SEARCH (loss_kl) -- 50 x 100.
 #
-# Larger than the smoke test, still controlled. The question this run answers is
-# NOT "which unlearning strategy is best" -- it is "does NSGA-II find meaningful
-# trade-off structure at all, and does rank start doing real work once the
-# population is big enough for domination to bite?"
+# The main search, not a pilot. The three pilots that preceded it each answered
+# a narrower question and are what fixed the settings below:
 #
-# The smoke test (8 x 2) collapsed to a single front: with 8 individuals and 3
-# objectives nothing dominated anything, so crowding distance did all the
-# selection and rank did none. 20 individuals is the smallest population where
-# that is expected to change.
+#   smoke (8 x 2)        collapsed to a single front -- with 8 individuals and 3
+#                        objectives nothing dominated anything, so crowding
+#                        distance did all the selection and rank did none.
+#   pilot (20 x 5)       corr(obj1, obj2) = -0.9992, which diagnosed forget_acc
+#                        as the wrong target and led to Phase 8.
+#   pilot_loss_kl        uncapped, f1 reached -1.8e35 and 13 of 20 front members
+#                        were numerical explosions. Capping at ln(C) fixed it.
 #
-# Budget: 20 + 5 x 20 = 120 evaluations before caching, ~7 s each => ~14 minutes.
-# The full experiment (configs/evolution/nsga2.yaml) is 20 x 30 = 600.
+# 50 is the first population where domination is expected to do real work across
+# 3 objectives, and 100 generations is what the compute budget allows.
 #
-# Evaluation subsets are the DEBUG ones, identical to the smoke test. Objective
-# values from this run are therefore comparable with the smoke test and with the
-# Phase 6e calibration sweeps, but are NOT full-fidelity numbers.
+# Budget: 50 + 100 x 50 = 5050 evaluations. At a ~16% cache hit rate that is
+# ~4240 SEC calls at ~8.15 s each => ~9.6 hours. This is why
+# checkpoint_every_generation is set below.
+#
+# Evaluation subsets are the DEBUG ones, identical to every pilot. Objective
+# values from this run are therefore comparable with the pilots and with the
+# Phase 6e calibration sweeps, but are NOT full-fidelity numbers -- the final
+# dissertation figures should re-evaluate the chosen front at full fidelity.
 
 _base_:
   - base.yaml
