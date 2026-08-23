@@ -42,5 +42,13 @@ results/checkpoints/*.tar
 !results/checkpoints/cifar10_resnet18_seed42_final.pt
 !results/checkpoints/cifar10_resnet18_seed42_retain_dr_final.pt
 
+# Archives of the above. A zip of results/checkpoints/ is ~400 MB -- four times
+# GitHub's 100 MB per-file hard limit, so committing one wedges the push and
+# leaves the blob in history. Kept out by extension rather than by name so any
+# future archive is covered too.
+*.zip
+*.tar.gz
+*.7z
+
 # Keep the directory structure of results/
 !results/**/.gitkeep

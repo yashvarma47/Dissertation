@@ -44,6 +44,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import time
 import traceback
 from dataclasses import asdict, dataclass, field
@@ -59,10 +60,12 @@ from medus.evaluation.metrics import (
     EvalOutput,
     evaluate,
     forgetting_objective,
+    forget_loss_objective,
     forgetting_score,
     kl_to_reference,
     memorisation_gap_objective,
     reference_logits,
+    uniform_predictor_loss,
     utility_objective,
 )
 from medus.evaluation.privacy import PrivacyResult, get_privacy_metric
@@ -319,6 +322,7 @@ class SEC:
         self.reference_checkpoint = sec_cfg.get("reference_checkpoint")
         self.reference_forget_acc: float | None = None
         self._reference_logits: torch.Tensor | None = None
+        self.forget_loss_cap: float | None = None
 
         if self.objective_mode == "gap_to_reference":
             self.reference_forget_acc = self._resolve_reference_forget_acc(sec_cfg)
@@ -340,6 +344,18 @@ class SEC:
                 )
             self.reference_forget_acc = self._measure_reference(path)
             self._reference_logits = self._cache_reference_logits(path)
+
+            # f1 ceiling. Default ln(C): the loss of a uniform predictor, above
+            # which a model is confidently wrong rather than uncertain. Set
+            # `forget_loss_cap: null` to reproduce the unbounded behaviour that
+            # produced the recorded negative result.
+            if "forget_loss_cap" in sec_cfg:
+                configured_cap = sec_cfg["forget_loss_cap"]
+                self.forget_loss_cap = (
+                    None if configured_cap is None else float(configured_cap)
+                )
+            else:
+                self.forget_loss_cap = uniform_predictor_loss(self.num_classes)
 
     @property
     def penalty_objectives(self) -> tuple[float, float, float]:
@@ -583,9 +599,9 @@ class SEC:
         except Exception as exc:  # noqa: BLE001 - any operator failure is a result
             return SECResult(
                 status="failed",
-                obj1=PENALTY_OBJECTIVES[0],
-                obj2=PENALTY_OBJECTIVES[1],
-                obj3=PENALTY_OBJECTIVES[2],
+                obj1=self.penalty_objectives[0],
+                obj2=self.penalty_objectives[1],
+                obj3=self.penalty_objectives[2],
                 runtime_seconds=time.perf_counter() - started,
                 error=f"{type(exc).__name__}: {exc}\n{traceback.format_exc(limit=3)}",
                 **base,
@@ -595,9 +611,9 @@ class SEC:
         if diverged:
             return SECResult(
                 status="failed",
-                obj1=PENALTY_OBJECTIVES[0],
-                obj2=PENALTY_OBJECTIVES[1],
-                obj3=PENALTY_OBJECTIVES[2],
+                obj1=self.penalty_objectives[0],
+                obj2=self.penalty_objectives[1],
+                obj3=self.penalty_objectives[2],
                 runtime_seconds=time.perf_counter() - started,
                 operator_results=[r.to_dict() for r in operator_results],
                 error=(
@@ -613,9 +629,9 @@ class SEC:
         except Exception as exc:  # noqa: BLE001
             return SECResult(
                 status="failed",
-                obj1=PENALTY_OBJECTIVES[0],
-                obj2=PENALTY_OBJECTIVES[1],
-                obj3=PENALTY_OBJECTIVES[2],
+                obj1=self.penalty_objectives[0],
+                obj2=self.penalty_objectives[1],
+                obj3=self.penalty_objectives[2],
                 runtime_seconds=time.perf_counter() - started,
                 operator_results=[r.to_dict() for r in operator_results],
                 error=f"evaluation failed: {type(exc).__name__}: {exc}",
@@ -696,11 +712,12 @@ class SEC:
         )
 
         if self.objective_mode == "loss_kl":
+            # f1 = -min(L_f, cap); see forget_loss_objective for why the cap.
             # Supervisor's final formulation. All three are UNBOUNDED.
             #   f1 = -L_f   maximise forget loss
             #   f2 =  L_r   minimise retain loss  (test loss reported separately)
             #   f3 = KL(P_r(D_f) || P(D_f))
-            obj1 = -float(forget.loss)
+            obj1 = forget_loss_objective(forget.loss, self.forget_loss_cap)
             obj2 = float(retain.loss)
             obj3_value = kl_to_reference(
                 model, self.loaders.forget_eval, self._reference_logits, self.device
@@ -716,7 +733,47 @@ class SEC:
             obj2 = utility_objective(test.accuracy, self.original_test_acc)
             obj3_value = None
 
-        privacy = self._privacy(model, forget)
+        # An objective that is not a real number cannot be ranked: every
+        # comparison against nan is False, so a nan individual is neither
+        # dominated nor dominating, and it would poison the min-max
+        # normalisation for the whole generation. This is a genuine failure and
+        # must be scored with the penalty vector, NOT let through as "ok".
+        #
+        # Distinct from the MIA case below: here the objectives themselves are
+        # unavailable, so there is nothing to keep.
+        for name, value in (("f1", obj1), ("f2", obj2),
+                            ("f3", obj3_value if obj3_value is not None else 0.0)):
+            if not math.isfinite(value):
+                raise ValueError(
+                    f"objective {name} is not finite ({value}); the model is "
+                    f"numerically destroyed. forget_loss={forget.loss}, "
+                    f"retain_loss={retain.loss}"
+                )
+
+        # Whether the MIA is load-bearing depends on the mode. In forget_acc and
+        # gap_to_reference it IS obj3, so a failure to compute it is a failure of
+        # the evaluation. In loss_kl obj3 is the KL divergence and the MIA is a
+        # reported diagnostic only -- so a candidate whose f1/f2/f3 all computed
+        # fine must not be thrown away just because the attack could not be run.
+        #
+        # This is not hypothetical: the first loss_kl pilot lost an individual to
+        #   "all 'neg_loss' scores were non-finite; the model is too damaged for
+        #    a membership attack to be meaningful"
+        # even though its three objectives were all available.
+        mia_is_objective = obj3_value is None
+        if mia_is_objective:
+            privacy = self._privacy(model, forget)
+            mia_error: str | None = None
+        else:
+            try:
+                privacy = self._privacy(model, forget)
+                mia_error = None
+            except (ValueError, RuntimeError) as exc:
+                # Recorded, not swallowed: the diagnostic is nan and the reason
+                # travels with the result, so "no MIA here" is never mistaken
+                # for "MIA was 0".
+                privacy = None
+                mia_error = f"{type(exc).__name__}: {exc}"
 
         return SECResult(
             status="ok",
@@ -743,9 +800,14 @@ class SEC:
             ),
             retain_acc=retain.accuracy,
             retain_loss=retain.loss,
-            mia_auc=privacy.auc,
-            privacy_leakage=privacy.leakage,
-            mia_detail=privacy.to_dict(),
+            mia_auc=privacy.auc if privacy is not None else float("nan"),
+            privacy_leakage=(
+                privacy.leakage if privacy is not None else float("nan")
+            ),
+            mia_detail=(
+                privacy.to_dict() if privacy is not None
+                else {"unavailable": mia_error}
+            ),
             runtime_seconds=time.perf_counter() - started,
             operator_results=[r.to_dict() for r in operator_results],
             eval_sizes=self.loaders.sizes(),
