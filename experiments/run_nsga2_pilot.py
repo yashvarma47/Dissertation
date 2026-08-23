@@ -39,8 +39,17 @@ from medus.evolutionary import (  # noqa: E402
     OBJECTIVE_NAMES,
     NSGA2Config,
     PopulationEvaluator,
+    ResumeMismatch,
+    SearchState,
+    assert_compatible,
+    build_fingerprint,
     fast_non_dominated_sort,
+    load_state,
+    record_from_dict,
+    restore_population,
+    save_state,
 )
+from medus.evolutionary.checkpoint import CHECKPOINT_VERSION  # noqa: E402
 from medus.operators import (  # noqa: E402
     is_selectable,
     n_operators,
@@ -51,6 +60,14 @@ from medus.utils.config import PROJECT_ROOT, load_config, resolve_path  # noqa: 
 from medus.utils.seeding import seed_everything  # noqa: E402
 
 FORBIDDEN = {"RL", "L1_SPARSE", "BE", "AMUN", "FF"}
+
+
+class StopAfterGeneration(Exception):
+    """Raised to stop a run cleanly at a chosen generation, for resume tests."""
+
+    def __init__(self, generation: int) -> None:
+        super().__init__(f"stopped after generation {generation}")
+        self.generation = generation
 
 
 def sha256(path: Path) -> str:
@@ -335,6 +352,23 @@ def analyse_runtime(records, config, summary) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="search/nsga2_pilot.yaml")
+    parser.add_argument(
+        "--resume",
+        nargs="?",
+        const="",
+        default=None,
+        help=(
+            "resume from a search checkpoint. With no value, uses "
+            "<results_dir>/search_state.pkl. Refuses to continue if the config "
+            "differs from the one the checkpoint was written under."
+        ),
+    )
+    parser.add_argument(
+        "--stop-after-generation",
+        type=int,
+        default=None,
+        help="stop cleanly after this generation (used to test resume).",
+    )
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -405,19 +439,91 @@ def main() -> int:
     )
     algorithm = NSGA2(bounds=bounds, config=config, evaluate=evaluator)
 
+    # --- checkpointing / resume -------------------------------------------
+    out_dir_early = resolve_path(search_cfg["results_dir"])
+    checkpoint_path = out_dir_early / "search_state.pkl"
+    fingerprint = build_fingerprint(search_cfg, cfg.get("sec", {}))
+    checkpointing = bool(search_cfg.get("checkpoint_every_generation", False))
+
+    resume_from = None
+    resumed_elapsed = 0.0
+    if args.resume is not None:
+        path = Path(args.resume) if args.resume else checkpoint_path
+        state = load_state(path)
+        assert_compatible(state, fingerprint)      # refuses on any drift
+        evaluator.import_state({
+            "records": state.records, "cache": state.cache,
+            "cached_status": state.cached_status, "counters": state.counters,
+        })
+        # The RNG state MUST be restored before run(), or the resumed search
+        # draws a different stream and stops being the same experiment.
+        algorithm.rng.bit_generator.state = state.rng_state
+        resume_from = (
+            state.generation,
+            restore_population(state, bounds),
+            [tuple(o) for o in state.objectives],
+            [record_from_dict(h) for h in state.history],
+        )
+        resumed_elapsed = state.elapsed_seconds
+        print(f"\nRESUMED from {path.name}")
+        print(f"    completed generations : {state.generation}")
+        print(f"    evaluations recorded  : {len(state.records)}")
+        print(f"    cache entries         : {len(state.cache)}")
+        print(f"    elapsed so far        : {resumed_elapsed/3600:.2f} h")
+        if state.generation >= config.generations:
+            print(f"\nNothing to do: already at generation {state.generation} "
+                  f"of {config.generations}.")
+            return 0
+
     print("\n--- running " + "-" * 86)
 
     def on_generation(generation, population, objectives) -> None:
         fronts = fast_non_dominated_sort(objectives)
         best = tuple(round(min(c), 4) for c in zip(*objectives))
         sizes = str([len(f) for f in fronts])
-        print(f"  gen {generation}: fronts {sizes:<28} "
-              f"best {best}   evaluated {evaluator.evaluated}  "
-              f"cached {evaluator.cache_hits}")
+        spent = resumed_elapsed + (time.perf_counter() - started)
+        eta = ""
+        if generation > 0:
+            per_gen = spent / max(generation, 1)
+            remaining = (config.generations - generation) * per_gen
+            eta = f"  eta {remaining/3600:5.2f}h"
+        print(f"  gen {generation:>3}: fronts {sizes:<24} "
+              f"best {best}   eval {evaluator.evaluated}  "
+              f"cached {evaluator.cache_hits}{eta}", flush=True)
+
+        if checkpointing:
+            state_now = evaluator.export_state()
+            save_state(checkpoint_path, SearchState(
+                version=CHECKPOINT_VERSION,
+                generation=generation,
+                population=[c.to_vector().tolist() for c in population],
+                objectives=[tuple(float(v) for v in o) for o in objectives],
+                rng_state=algorithm.rng.bit_generator.state,
+                history=[h.to_dict() for h in algorithm.history],
+                records=state_now["records"],
+                cache=state_now["cache"],
+                cached_status=state_now["cached_status"],
+                counters=state_now["counters"],
+                fingerprint=fingerprint,
+                results_dir=str(out_dir_early),
+                elapsed_seconds=spent,
+            ))
+
+        if (args.stop_after_generation is not None
+                and generation >= args.stop_after_generation):
+            raise StopAfterGeneration(generation)
 
     started = time.perf_counter()
-    result = algorithm.run(on_generation=on_generation)
-    elapsed = time.perf_counter() - started
+    try:
+        result = algorithm.run(
+            on_generation=on_generation, resume_from=resume_from
+        )
+    except StopAfterGeneration as stop:
+        print(f"\nSTOPPED cleanly after generation {stop.generation} "
+              f"(--stop-after-generation). Checkpoint written to "
+              f"{checkpoint_path.name}; resume with --resume.")
+        return 0
+    elapsed = resumed_elapsed + (time.perf_counter() - started)
 
     # --- post-run checks ---------------------------------------------------
     ran = [r for r in evaluator.records if not r.cached]

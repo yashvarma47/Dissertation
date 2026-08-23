@@ -31,8 +31,19 @@ from medus.evolutionary.nsga2 import (
     dominates,
     fast_non_dominated_sort,
     objective_matrix,
+    record_from_dict,
     random_reset_mutation,
     uniform_crossover,
+)
+from medus.evolutionary.checkpoint import (
+    CHECKPOINT_VERSION,
+    ResumeMismatch,
+    SearchState,
+    assert_compatible,
+    build_fingerprint,
+    load_state,
+    restore_population,
+    save_state,
 )
 from medus.evolutionary.population import EvaluationRecord, PopulationEvaluator
 
@@ -50,6 +61,15 @@ __all__ = [
     "uniform_crossover",
     "random_reset_mutation",
     "objective_matrix",
+    "CHECKPOINT_VERSION",
+    "ResumeMismatch",
+    "SearchState",
+    "assert_compatible",
+    "build_fingerprint",
+    "load_state",
+    "restore_population",
+    "save_state",
+    "record_from_dict",
     "PopulationEvaluator",
     "EvaluationRecord",
 ]

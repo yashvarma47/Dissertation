@@ -1,0 +1,119 @@
+# NSGA-II FULL SEARCH (loss_kl) -- 50 x 100.
+#
+# Larger than the smoke test, still controlled. The question this run answers is
+# NOT "which unlearning strategy is best" -- it is "does NSGA-II find meaningful
+# trade-off structure at all, and does rank start doing real work once the
+# population is big enough for domination to bite?"
+#
+# The smoke test (8 x 2) collapsed to a single front: with 8 individuals and 3
+# objectives nothing dominated anything, so crowding distance did all the
+# selection and rank did none. 20 individuals is the smallest population where
+# that is expected to change.
+#
+# Budget: 20 + 5 x 20 = 120 evaluations before caching, ~7 s each => ~14 minutes.
+# The full experiment (configs/evolution/nsga2.yaml) is 20 x 30 = 600.
+#
+# Evaluation subsets are the DEBUG ones, identical to the smoke test. Objective
+# values from this run are therefore comparable with the smoke test and with the
+# Phase 6e calibration sweeps, but are NOT full-fidelity numbers.
+
+_base_:
+  - base.yaml
+  - data/cifar10.yaml
+  - model/resnet18.yaml
+  - evaluation/sec_debug.yaml
+
+# --- FINAL OBJECTIVES, as specified by the supervisor -------------------
+#
+#   f1 = -L_f                        maximise forget-set loss
+#   f2 =  L_r                        minimise retain-set loss
+#   f3 =  KL(P_r(D_f) || P(D_f))     match the retrained reference on D_f
+#
+# All minimised. All UNBOUNDED, unlike the earlier accuracy-based objectives.
+# Test loss is reported separately as a generalisation check, not optimised.
+# MIA/RMIA is an evaluation metric, not an objective.
+#
+# Population, generations, seed, variation, subsets, batch_cap, operators and
+# ladders are identical to the earlier pilots, so the comparison isolates the
+# objective change and nothing else.
+sec:
+  objective_mode: loss_kl
+  # REQUIRED in loss_kl mode: f3 is a KL divergence against this model, so its
+  # outputs on D_f are needed. They are computed ONCE at SEC construction and
+  # cached, making f3 nearly free per evaluation.
+  reference_checkpoint: results/checkpoints/cifar10_resnet18_seed42_retain_dr_best.pt
+
+  # f1 ceiling: L_f is counted up to ln(C) = ln(10) = 2.3026, the cross-entropy
+  # of a uniform predictor. Below it the model is uncertain; above it it is
+  # confidently WRONG, which is a different behaviour from forgetting and is
+  # separately detectable. The retrained reference sits at L_f = 0.1873, 8% of
+  # the cap, so genuine forgetting has ample headroom.
+  #
+  # Without this, the first loss_kl pilot reached f1 = -1.8e35, put 13 of 20
+  # exploded models on the Pareto front, and collapsed every sane individual to
+  # a bit-identical normalised f1. Set to null to reproduce that run.
+  forget_loss_cap: 2.302585092994046
+
+search:
+  name: nsga2_resume_test
+  algorithm: nsga2
+
+  # --- population ----------------------------------------------------------
+  population_size: 4
+  generations: 3
+  seed: 42
+
+  # --- variation -----------------------------------------------------------
+  # Unchanged from the smoke test, deliberately: the pilot is testing the effect
+  # of population size and generation count, so changing the variation operators
+  # at the same time would confound the two.
+  crossover_probability: 0.9
+  mutation_probability: null   # null -> 1 / n_genes (= 1/30)
+  p_active: 0.5
+
+  # Supervisor-specified. Cannot change the Pareto fronts (min-max is a monotone
+  # per-objective transform), but puts the unbounded f1 on a common footing with
+  # f2 and f3 for crowding distance. Raw values are what get recorded.
+  normalise_objectives: true
+
+  # --- evaluation ----------------------------------------------------------
+  cache_objectives: true
+
+  # Checkpoint after every generation. A 50 x 100 run is ~9.6 hours and this
+  # machine has already lost one multi-hour job, so the run is made resumable
+  # rather than gambled on an uninterrupted window.
+  #   resume with:  --resume results/nsga2/full_loss_kl/search_state.pkl
+  checkpoint_every_generation: true
+
+  # --- output --------------------------------------------------------------
+  results_dir: results/nsga2/_resume_test
+
+  # --- analysis filters ----------------------------------------------------
+  # Approximate pilot thresholds for a "balanced" candidate: forgets most of
+  # D_f, keeps most of its utility, and leaves the MIA near chance. These are
+  # screening thresholds for reading the pilot, NOT dissertation success
+  # criteria -- they were chosen to be readable on debug subsets, and the final
+  # experiment should set them from full-fidelity evaluation.
+  # REPLACED for Phase 8. The legacy filter used `forget_acc_max: 0.5`, which
+  # under gap_to_reference describes a model that has over-forgotten badly
+  # (obj1 ~ 0.45). Reusing it would count failures as successes.
+  #
+  # 0.10 rather than 0.05: the identity chromosome already sits at obj1 = 0.0508,
+  # so a 0.05 threshold could only ever be met by a candidate better than the
+  # untouched model on every axis. Both are reported.
+  # Screening thresholds for READING the pilot. The objectives are unbounded
+  # now, so these are anchored on the two models we have measured:
+  #   retrained reference : L_f = 0.1873, KL = 0 by definition
+  #   original model      : L_f = 0.0009, L_r ~ 0.001
+  # f1 <= -0.1873 means "forgets at least as much as retraining did".
+  balanced_filter:
+    f1_max: -0.1873
+    f2_max: 0.5
+    f3_max: 0.5
+
+# SEC settings inherited from evaluation/sec_debug.yaml: forget 512,
+# retain 1024, test 1024, MIA non-members 512, batch_cap 8, num_workers 0.
+#
+# Operator ladders come from configs/operators/lookup.yaml and are NOT
+# overridden. Selectable IDs: gradient (0,1,3,6,7), smoothing (1,2,4,5,6),
+# intensities 0-5, L = 6 groups, genome length 30.

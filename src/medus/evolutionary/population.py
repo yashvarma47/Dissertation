@@ -195,3 +195,37 @@ class PopulationEvaluator:
             "min": round(min(times), 3),
             "max": round(max(times), 3),
         }
+
+    # -- checkpointing ------------------------------------------------------
+
+    def export_state(self) -> dict[str, Any]:
+        """Everything a resume needs to continue without losing history.
+
+        The records matter as much as the cache: without them the final
+        evaluation_history.csv would contain only the post-resume portion,
+        silently corrupting every runtime statistic computed from it.
+        """
+        from dataclasses import asdict
+
+        return {
+            "records": [asdict(r) for r in self.records],
+            "cache": dict(self._cache),
+            "cached_status": dict(self._cached_status),
+            "counters": {
+                "generation": self.generation,
+                "evaluated": self.evaluated,
+                "cache_hits": self.cache_hits,
+                "failures": self.failures,
+            },
+        }
+
+    def import_state(self, state: dict[str, Any]) -> None:
+        """Restore from :meth:`export_state`."""
+        self.records = [EvaluationRecord(**r) for r in state.get("records", [])]
+        self._cache = dict(state.get("cache", {}))
+        self._cached_status = dict(state.get("cached_status", {}))
+        counters = state.get("counters", {})
+        self.generation = counters.get("generation", 0)
+        self.evaluated = counters.get("evaluated", 0)
+        self.cache_hits = counters.get("cache_hits", 0)
+        self.failures = counters.get("failures", 0)

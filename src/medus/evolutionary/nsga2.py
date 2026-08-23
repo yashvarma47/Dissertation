@@ -295,6 +295,27 @@ class NSGA2Result:
 OBJECTIVE_NAMES = ("obj1_forget_acc", "obj2_utility_loss", "obj3_privacy_leakage")
 
 
+def record_from_dict(payload: dict[str, Any]) -> "GenerationRecord":
+    """Rebuild a GenerationRecord from its saved dict form (for resume)."""
+    sizes = payload.get("front_sizes")
+    if isinstance(sizes, str):
+        sizes = [int(x) for x in sizes.split("|") if x]
+    return GenerationRecord(
+        generation=payload["generation"],
+        evaluated=payload.get("evaluated", 0),
+        cache_hits=payload.get("cache_hits", 0),
+        failures=payload.get("failures", 0),
+        wall_time=payload.get("wall_time", 0.0),
+        front_sizes=list(sizes or []),
+        best_per_objective={
+            k[len("best_"):]: v for k, v in payload.items() if k.startswith("best_")
+        },
+        worst_per_objective={
+            k[len("worst_"):]: v for k, v in payload.items() if k.startswith("worst_")
+        },
+    )
+
+
 class NSGA2:
     """NSGA-II over :class:`Chromosome`, with an injected objective function.
 
@@ -415,22 +436,49 @@ class NSGA2:
 
     # -- the loop -----------------------------------------------------------
 
-    def run(self, on_generation: Callable[[int, list, list], None] | None = None):
+    def run(
+        self,
+        on_generation: Callable[[int, list, list], None] | None = None,
+        resume_from: "tuple[int, list, list, list] | None" = None,
+    ):
+        """Run the search, optionally continuing from a saved state.
+
+        ``resume_from`` is ``(generation, population, objectives, history)``
+        from a checkpoint. The caller is responsible for having restored the RNG
+        state onto ``self.rng`` first -- without that the resumed run draws a
+        different stream and is no longer the same experiment.
+        """
         import time
 
-        population = self.initial_population()
-        objectives = self.evaluate(population)
+        if resume_from is None:
+            population = self.initial_population()
+            objectives = self.evaluate(population)
 
-        survivors, rank, distance = self.select_survivors(objectives)
-        population = [population[i] for i in survivors]
-        objectives = [objectives[i] for i in survivors]
+            survivors, rank, distance = self.select_survivors(objectives)
+            population = [population[i] for i in survivors]
+            objectives = [objectives[i] for i in survivors]
 
-        history: list[GenerationRecord] = []
-        history.append(self._record(0, len(population), objectives, 0.0))
-        if on_generation:
-            on_generation(0, population, objectives)
+            history: list[GenerationRecord] = []
+            history.append(self._record(0, len(population), objectives, 0.0))
+            # Exposed so a checkpointing callback can persist progress so far;
+            # the callback fires before run() returns, so it cannot reach the
+            # local otherwise.
+            self.history = history
+            if on_generation:
+                on_generation(0, population, objectives)
+            first_generation = 1
+        else:
+            done, population, objectives, history = resume_from
+            self.history = history
+            # rank and distance are pure functions of the objectives, so they
+            # are recomputed rather than stored -- one less thing to keep in
+            # sync with the checkpoint format.
+            survivors, rank, distance = self.select_survivors(objectives)
+            population = [population[i] for i in survivors]
+            objectives = [objectives[i] for i in survivors]
+            first_generation = done + 1
 
-        for generation in range(1, self.config.generations + 1):
+        for generation in range(first_generation, self.config.generations + 1):
             started = time.perf_counter()
 
             offspring = self.make_offspring(population, rank, distance)
