@@ -1,0 +1,23 @@
+{
+  "front": "results\\nsga2\\full_loss_kl\\top_selectivity_debug.csv",
+  "evaluated": 10,
+  "front_size": 10,
+  "sec_build_seconds": 58.8,
+  "runtime_seconds": {
+    "mean": 61.91,
+    "median": 61.74,
+    "min": 59.23,
+    "max": 64.48,
+    "total": 619.1
+  },
+  "config": "evaluation/sec_full.yaml",
+  "objective_mode": "loss_kl",
+  "forget_loss_cap": 2.302585092994046,
+  "batch_cap": 8,
+  "eval_sizes": {
+    "forget_eval": 5000,
+    "retain_eval": 45000,
+    "test_eval": 10000,
+    "mia_nonmember": 0
+  }
+}

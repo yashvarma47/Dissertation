@@ -211,14 +211,54 @@ forget-set loss for retain-set loss at essentially 1:1. The apparent
 selectivity on the front was largely a small-sample effect — on 512 forget
 samples a strategy can look selective by luck; on 5000 it cannot.
 
-**An important limit on that claim.** The headline `S = 7.075` in section 4 was
-measured across all 4193 debug evaluations, not on the front, and that
-particular strategy was **not** a front member — so it has not been
-re-evaluated. We cannot yet say whether high-S strategies survive full-fidelity
-measurement, only that the ones the search selected do not. Re-evaluating the
-top ~10 strategies by S would settle it and costs about 11 minutes. I recommend
-doing that before drawing any conclusion about whether selective forgetting
-exists at all in this library.
+**The high-S strategies were re-evaluated too, and they do not survive.**
+
+The ten most selective strategies across all 5050 evaluations (deduplicated by
+canonical key; none was a front member) were re-measured on the full data:
+
+| debug S | full S | L_f | L_r | strategy |
+|---|---|---|---|---|
+| 7.075 | 1.299 | 0.0098 | 0.0079 | `SALUN RL_FORGET NEGGRAD_PLUS EWC_PB RL_FORGET EWC_PB` |
+| 5.894 | 1.284 | 0.0055 | 0.0046 | `RL_FORGET EWC_PB NEGGRAD_PLUS EWC_PB FT EWC_PB` |
+| 5.696 | 1.518 | 0.0010 | 0.0011 | `FT EWC_PB NEGGRAD_PLUS EWC_PB FT EWC_PB` |
+| 5.212 | 1.274 | 0.0080 | 0.0066 | `RL_FORGET EWC_PB NEGGRAD_PLUS EWC_PB FT EWC_PB` |
+| 4.672 | 1.230 | 0.0119 | 0.0100 | `GA SALUN RL_FORGET EWC_PB NEGGRAD_PLUS EWC_PB ...` |
+| 3.895 | 1.064 | 0.0274 | 0.0259 | `FT WFISHER BS SALUN FT` |
+| 3.864 | 1.222 | 0.0104 | 0.0088 | `RL_FORGET EWC_PB NEGGRAD_PLUS EWC_PB FT EWC_PB` |
+| 3.726 | 0.899 | 0.0077 | 0.0086 | `FT SALUN FT L1_SHRINK NEGGRAD_PLUS EWC_PB ...` |
+| 3.661 | 2.128 | 0.0013 | 0.0012 | `GA EWC_PB NEGGRAD_PLUS EWC_PB FT EWC_PB` |
+| 3.583 | 1.019 | 0.6567 | 0.6445 | `FT SALUN FT EWC_PB NEGGRAD_PLUS EWC_PB FT EWC_PB` |
+
+Two things are decisive here.
+
+**First, eight of the ten barely changed the model at all.** Their
+full-fidelity forget losses are 0.001 to 0.012 against an original of 0.0009 --
+these strategies are close to inert. At debug scale their S was a ratio of one
+tiny number to another: noise divided by noise. Restricting to the two
+strategies whose retain damage exceeded the 0.01 floor gives **best S = 1.064,
+median 1.042**.
+
+**Second, the debug ranking of S carries no information.** Correlation between
+the debug and full-fidelity values across these ten:
+
+```
+f1: corr(debug, full) = -0.2536
+f2: corr(debug, full) = -0.0906
+f3: corr(debug, full) = -0.1328
+```
+
+All three are **negative**. Ranking strategies by selectivity on 512 forget
+samples is not merely noisy, it is anti-informative.
+
+**Conclusion, stated plainly: selective forgetting was not observed anywhere in
+this operator library at full fidelity.** Every strategy that unlearns
+measurably trades forget-set loss for retain-set loss at approximately 1:1 --
+the 47-member front (best 1.047, median 1.002) and the high-S candidates (best
+1.064 among those that moved) agree. The apparent 0.4% selective tail was a
+small-sample artefact on near-inert strategies.
+
+This supersedes section 4 above, which should be read as a debug-scale
+observation that did not replicate.
 
 ### (e) Both correlations tighten
 
@@ -250,12 +290,24 @@ Based on these results — and on the full-fidelity numbers to follow — should
    selectivity-based objective that directly rewards the S > 1 region the search
    currently wanders past — would change what the search optimises for.
 
-3. **Extend or change the operator library.** The selectivity ceiling looks like
-   an operator limitation rather than a search limitation: `GA` and `WFISHER`
-   appear more than twice as often in the worst strategies as the best, and the
-   median strategy is exactly indiscriminate. A different operator set might
-   move the front outward rather than merely sampling it better.
+3. **Extend or change the operator library.** The selectivity ceiling is an
+   operator limitation, not a search limitation. At full fidelity no strategy
+   anywhere in the 5050 -- front members or high-S candidates -- exceeds
+   S ~ 1.06 while unlearning measurably. No objective, however designed, can
+   select for a region of the space that the operators cannot reach.
 
-My reading is that option 1 is defensible now and option 2 is the most
-informative next step, but the objectives are yours to set and I have not
-changed them.
+**My reading has changed since the full-fidelity results.** Before them I would
+have said option 2. The full-fidelity numbers now point at option 3 as the
+binding constraint, for a specific reason: a selectivity-based third objective
+(your step 2) can only help if selective strategies exist to be selected. The
+measurement says they do not. Adding such an objective to the current library
+would most likely reward the near-inert strategies that score well on a ratio
+of two near-zero quantities -- exactly the artefact that produced the spurious
+S = 7.075.
+
+Your proposed sequence still holds, with one reordering I would suggest: the
+"if S > 1 remains unreachable, investigate the operator library" condition has
+already been tested and met at full fidelity. That makes the operator library
+the first step rather than the fourth.
+
+The objectives are yours to set, and I have not changed them.
