@@ -1,0 +1,72 @@
+# SEC FULL-FIDELITY configuration -- for re-evaluating a finished Pareto front.
+#
+# NOT for searching. One evaluation here costs far more than the debug config's
+# ~7.7 s, which is affordable for 50 front members and ruinous for 5050.
+#
+# What changes relative to sec_debug.yaml, and what deliberately does NOT:
+#
+#   forget_subset_size  512 -> null   f1 measured over the WHOLE forget set
+#   eval_subset_size   1024 -> null   f2 over all 45 000 of D_r, utility over
+#                                     all 10 000 test images
+#   mia_nonmember_size  512 -> null   forced: see below
+#   batch_cap             8 -> 8      UNCHANGED, deliberately: see below
+#
+# Why batch_cap stays at 8
+# ------------------------
+# batch_cap bounds how many batches each OPERATOR consumes; it is part of what a
+# strategy does, not part of how it is measured. The front was searched under
+# batch_cap: 8, so raising it here would not re-measure those 50 strategies at
+# higher fidelity -- it would execute 50 different, stronger strategies and
+# report the result under the same name. The subset sizes above are pure
+# measurement knobs; batch_cap is not, so it is held fixed.
+#
+# Why the MIA is dropped
+# ----------------------
+# eval_subset_size: null hands the entire 10 000-image test set to the utility
+# objective, leaving no held-out non-members. build_unlearning_loaders raises
+# rather than letting f2 and the MIA silently share samples, so the MIA cannot
+# be computed at this setting. That is acceptable here only because the run
+# being re-evaluated uses objective_mode: loss_kl, where f3 is a KL divergence
+# against the retrained reference and the MIA is a reported diagnostic rather
+# than an objective.
+#
+# To keep the MIA instead, set eval_subset_size: 5000 and mia_nonmember_size:
+# 5000, which partitions the test set 5000/5000. That measures utility on half
+# the test set rather than all of it -- a straight trade of one diagnostic
+# against the other.
+#
+# A caveat on forget_subset_size
+# ------------------------------
+# This knob is not purely a measurement lever. It sizes BOTH forget_eval (where
+# f1 is measured) and forget_train (what the forget-set operators consume), so
+# raising it changes the operators' input as well as the measurement. Measuring
+# f1 over all of D_f is the more correct evaluation -- sec_debug.yaml says so
+# itself -- but a strategy evaluated here is therefore not bit-identical in
+# behaviour to the same genome evaluated during the search. Ranking shifts
+# between the debug and full-fidelity fronts have this as one of their causes.
+
+_base_:
+  - base.yaml
+  - data/cifar10.yaml
+  - model/resnet18.yaml
+
+sec:
+  checkpoint: results/checkpoints/cifar10_resnet18_seed42_best.pt
+  original_test_acc: null
+  num_workers: 0
+
+  # --- evaluation subsets (full) -------------------------------------------
+  forget_subset_size: null    # all 5 000 of D_f
+  eval_subset_size: null      # all 45 000 of D_r, all 10 000 test images
+  mia_nonmember_size: null    # forced by eval_subset_size: null (see above)
+  batch_size_key: train
+
+  # --- operator cost cap ---------------------------------------------------
+  # Held at the search value on purpose. See the header.
+  batch_cap: 8
+
+  privacy_metric: mia_auc
+  mia_score_type: neg_loss
+
+  results_dir: results/sec
+  summary_csv: results/sec/sec_full_summary.csv
