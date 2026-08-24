@@ -1,0 +1,57 @@
+# SEC CHEAP-STAGE configuration -- the supervisor's proposed screening budget.
+#
+# Purpose: measure whether a 64-forget / 256-retain evaluation preserves the
+# RANKING of candidate strategies well enough to screen on. It is not a
+# configuration for producing results.
+#
+# Why this needs measuring rather than assuming
+# ---------------------------------------------
+# The 50 x 100 search ran at 512 forget / 1024 retain. Re-measuring its front on
+# the full data showed ranking correlation of about +0.91 -- adequate for
+# screening -- but 41 of 50 positions still moved and 3 of 50 members turned out
+# to be dominated. This config is 8x smaller on the forget set and 4x smaller on
+# retain. Whether the ranking survives that is an empirical question, and the 50
+# front members have already been measured at both 512/1024 and full fidelity,
+# so the comparison costs one cheap pass.
+#
+# What is held fixed, and why it matters
+# --------------------------------------
+# ``batch_cap`` stays at 8, the search value. The question here is purely how
+# much SUBSET SIZE degrades ranking; changing the operator budget at the same
+# time would confound the two and make the answer uninterpretable.
+#
+# One thing that cannot be held fixed: ``forget_subset_size`` sizes both
+# forget_eval (measurement) and forget_train (what the forget operators
+# consume). At 64 samples with batch_cap 8 the operators see a single batch, so
+# they are doing genuinely less work as well as being measured more coarsely.
+# That confound is inherent to the proposal itself, not to this test -- a cheap
+# stage that shrinks the forget set necessarily shrinks what the operators act
+# on. It is recorded here so the result is read correctly.
+#
+# The MIA stays enabled: at eval_subset_size 256 the test set has ample samples
+# left over for disjoint non-members.
+
+_base_:
+  - base.yaml
+  - data/cifar10.yaml
+  - model/resnet18.yaml
+
+sec:
+  checkpoint: results/checkpoints/cifar10_resnet18_seed42_best.pt
+  original_test_acc: null
+  num_workers: 0
+
+  # --- evaluation subsets (supervisor's cheap stage) -----------------------
+  forget_subset_size: 64      # vs 512 in the search, 5000 at full fidelity
+  eval_subset_size: 256       # D_r and D_T; vs 1024 in the search
+  mia_nonmember_size: 256
+  batch_size_key: train
+
+  # Held at the search value on purpose -- see the header.
+  batch_cap: 8
+
+  privacy_metric: mia_auc
+  mia_score_type: neg_loss
+
+  results_dir: results/sec
+  summary_csv: results/sec/sec_cheap64_summary.csv

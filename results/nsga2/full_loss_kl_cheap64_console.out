@@ -1,0 +1,86 @@
+====================================================================================================
+FULL-FIDELITY RE-EVALUATION OF THE PARETO FRONT
+====================================================================================================
+  front            results\nsga2\full_loss_kl\pareto_front.csv  (50 members)
+  evaluating       50 (all)
+  config           evaluation/sec_cheap64.yaml
+
+  building SEC (loads the model, the reference, and the full loaders)...
+  SEC ready in 5.8 s
+  device           cuda:0
+  eval sizes       {'forget': 64, 'retain': 256, 'test': 256, 'mia_nonmember': 256}
+      forget_eval      64
+      retain_eval      256
+      test_eval        256
+      mia_nonmember    256
+  batch_cap        8   (held at the search value)
+  objective_mode   loss_kl
+  reference D_f acc 0.9531
+
+--- evaluating ------------------------------------------------------------------------------------
+  [ 1/50] pos  0  ok      f1  -1.7909 (debug  -2.3026)  f2  1.4180  f3  1.5821     4.4 s   eta   3.6 min
+  [ 2/50] pos  1  ok      f1  -0.0487 (debug  -0.0791)  f2  0.0569  f3  0.1406     5.2 s   eta   3.9 min
+  [ 3/50] pos  2  ok      f1  -1.0909 (debug  -2.2822)  f2  1.0931  f3  1.0378     1.8 s   eta   3.0 min
+  [ 4/50] pos  3  ok      f1  -2.3026 (debug  -0.0008)  f2 36.8609  f3 39.8029     7.3 s   eta   3.6 min
+  [ 5/50] pos  4  ok      f1  -2.3026 (debug  -2.3026)  f2  0.8074  f3  2.5754     3.4 s   eta   3.3 min
+  [ 6/50] pos  5  ok      f1  -2.3026 (debug  -1.4839)  f2  2.3049  f3  2.2196     7.9 s   eta   3.7 min
+  [ 7/50] pos  6  ok      f1  -1.0449 (debug  -1.0984)  f2  1.0570  f3  0.9957     1.2 s   eta   3.2 min
+  [ 8/50] pos  7  ok      f1  -1.2016 (debug  -1.1917)  f2  1.1124  f3  1.1183     4.3 s   eta   3.1 min
+  [ 9/50] pos  8  ok      f1  -0.0920 (debug  -1.8276)  f2  0.0167  f3  0.2001     5.3 s   eta   3.1 min
+  [10/50] pos  9  ok      f1  -2.3026 (debug  -1.1751)  f2  1.1751  f3  3.1495     3.7 s   eta   3.0 min
+  [11/50] pos 10  ok      f1  -2.3026 (debug  -1.5924)  f2  3.7089  f3  4.2886     3.8 s   eta   2.9 min
+  [12/50] pos 11  ok      f1  -1.5599 (debug  -1.7651)  f2  1.2639  f3  1.4769     3.7 s   eta   2.7 min
+  [13/50] pos 12  ok      f1  -0.2155 (debug  -0.7505)  f2  0.1565  f3  0.2764     2.4 s   eta   2.6 min
+  [14/50] pos 13  ok      f1  -1.9604 (debug  -2.1449)  f2  1.8700  f3  1.8687     9.4 s   eta   2.7 min
+  [15/50] pos 14  ok      f1  -1.8489 (debug  -1.6857)  f2  1.3062  f3  1.8119     5.3 s   eta   2.7 min
+  [16/50] pos 15  ok      f1  -0.0624 (debug  -1.0688)  f2  0.0137  f3  0.1752     4.8 s   eta   2.6 min
+  [17/50] pos 16  ok      f1  -2.2113 (debug  -2.2152)  f2  1.9118  f3  2.1121     2.9 s   eta   2.5 min
+  [18/50] pos 17  ok      f1  -0.7168 (debug  -0.7073)  f2  0.6920  f3  0.6775     4.9 s   eta   2.4 min
+  [19/50] pos 18  ok      f1  -0.0085 (debug  -0.2601)  f2  0.0013  f3  0.3143     5.3 s   eta   2.4 min
+  [20/50] pos 19  ok      f1  -0.1833 (debug  -0.5295)  f2  0.1440  f3  0.2553     2.7 s   eta   2.2 min
+  [21/50] pos 20  ok      f1  -1.5735 (debug  -1.6371)  f2  1.4481  f3  1.5197     2.9 s   eta   2.1 min
+  [22/50] pos 21  ok      f1  -0.7916 (debug  -0.7867)  f2  0.7455  f3  0.7515     5.6 s   eta   2.1 min
+  [23/50] pos 22  ok      f1  -0.0026 (debug  -0.1664)  f2  0.0014  f3  0.3200     2.4 s   eta   2.0 min
+  [24/50] pos 23  ok      f1  -0.9057 (debug  -1.3257)  f2  0.8442  f3  0.8545     2.3 s   eta   1.9 min
+  [25/50] pos 24  ok      f1  -1.0923 (debug  -0.6561)  f2  1.0180  f3  1.0656     6.9 s   eta   1.8 min
+  [26/50] pos 25  ok      f1  -0.0407 (debug  -0.4537)  f2  0.0175  f3  0.0896     2.6 s   eta   1.7 min
+  [27/50] pos 26  ok      f1  -1.0948 (debug  -1.6035)  f2  1.0974  f3  1.0425     1.7 s   eta   1.6 min
+  [28/50] pos 27  ok      f1  -2.1827 (debug  -2.1148)  f2  2.1192  f3  2.1122     5.1 s   eta   1.6 min
+  [29/50] pos 28  ok      f1  -0.8536 (debug  -0.8408)  f2  0.8213  f3  0.8150     3.1 s   eta   1.5 min
+  [30/50] pos 29  ok      f1  -2.1266 (debug  -2.2502)  f2  2.0978  f3  2.0447     7.4 s   eta   1.4 min
+  [31/50] pos 30  ok      f1  -2.1688 (debug  -0.9173)  f2  0.5661  f3  1.9487     3.6 s   eta   1.4 min
+  [32/50] pos 31  ok      f1  -2.3026 (debug  -0.5841)  f2  1.1874  f3  3.0817     3.7 s   eta   1.3 min
+  [33/50] pos 32  ok      f1  -1.9587 (debug  -1.8641)  f2  1.5649  f3  1.8421     3.0 s   eta   1.2 min
+  [34/50] pos 33  ok      f1  -0.0020 (debug  -0.0940)  f2  0.0013  f3  0.3375     2.4 s   eta   1.1 min
+  [35/50] pos 34  ok      f1  -0.0083 (debug  -0.0183)  f2  0.0102  f3  0.1842     4.2 s   eta   1.0 min
+  [36/50] pos 35  ok      f1  -1.8955 (debug  -1.8972)  f2  1.8949  f3  1.8108     3.0 s   eta   1.0 min
+  [37/50] pos 36  ok      f1  -0.0184 (debug  -0.3466)  f2  0.0131  f3  0.1154     4.6 s   eta   0.9 min
+  [38/50] pos 37  ok      f1  -0.3211 (debug  -0.8908)  f2  0.3991  f3  0.3189     2.1 s   eta   0.8 min
+  [39/50] pos 38  ok      f1  -0.0195 (debug  -0.1828)  f2  0.0125  f3  0.1447     4.7 s   eta   0.8 min
+  [40/50] pos 39  ok      f1  -2.2438 (debug  -1.8690)  f2  2.2077  f3  2.1667     6.2 s   eta   0.7 min
+  [41/50] pos 40  ok      f1  -2.3026 (debug  -2.0307)  f2  2.0906  f3  2.5210     5.1 s   eta   0.6 min
+  [42/50] pos 41  ok      f1  -2.0680 (debug  -1.9911)  f2  1.9982  f3  1.9789     9.5 s   eta   0.6 min
+  [43/50] pos 42  ok      f1  -0.2185 (debug  -0.6108)  f2  0.2275  f3  0.2924     5.6 s   eta   0.5 min
+  [44/50] pos 43  ok      f1  -0.2958 (debug  -1.4164)  f2  0.2197  f3  0.2826     2.5 s   eta   0.4 min
+  [45/50] pos 44  ok      f1  -0.0336 (debug  -0.3945)  f2  0.0171  f3  0.1078     1.6 s   eta   0.4 min
+  [46/50] pos 45  ok      f1  -0.8657 (debug  -1.2933)  f2  0.7953  f3  0.8184     2.1 s   eta   0.3 min
+  [47/50] pos 46  ok      f1  -2.3026 (debug  -1.9535)  f2  2.8360  f3  2.8419     5.6 s   eta   0.2 min
+  [48/50] pos 47  ok      f1  -0.9497 (debug  -0.9703)  f2  0.9246  f3  0.8980     2.9 s   eta   0.1 min
+  [49/50] pos 48  ok      f1  -2.3026 (debug  -1.8647)  f2  2.6013  f3  2.5425     5.5 s   eta   0.1 min
+  [50/50] pos 49  ok      f1  -1.0269 (debug  -1.0168)  f2  0.9576  f3  0.9606     2.0 s
+
+--- timing ----------------------------------------------------------------------------------------
+  per strategy   mean     4.2 s   median     3.7 s   min    1.2   max    9.5
+  SEC build      5.8 s (once)
+  projected for all 50 members: 3.6 min = 0.06 h
+
+--- ranking shift vs debug subsets ----------------------------------------------------------------
+  f1: 47/50 positions changed, max rank move 49, corr(debug, full) = +0.6773
+  f2: 48/50 positions changed, max rank move 49, corr(debug, full) = -0.0978
+  f3: 48/50 positions changed, max rank move 42, corr(debug, full) = -0.0518
+
+  re-sorted at full fidelity: 4 front(s), sizes [39, 8, 1, 1]
+  10 of 49 members are NO LONGER non-dominated once measured on the full data.
+  Reported rather than filtered: the debug-subset front is an approximation, and this is the size of the error.
+
+  wrote results\nsga2\full_loss_kl_cheap64\front_full_fidelity.csv

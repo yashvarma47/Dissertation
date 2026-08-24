@@ -1,0 +1,23 @@
+{
+  "front": "results\\nsga2\\full_loss_kl\\pareto_front.csv",
+  "evaluated": 50,
+  "front_size": 50,
+  "sec_build_seconds": 5.8,
+  "runtime_seconds": {
+    "mean": 4.19,
+    "median": 3.71,
+    "min": 1.24,
+    "max": 9.49,
+    "total": 209.6
+  },
+  "config": "evaluation/sec_cheap64.yaml",
+  "objective_mode": "loss_kl",
+  "forget_loss_cap": 2.302585092994046,
+  "batch_cap": 8,
+  "eval_sizes": {
+    "forget_eval": 64,
+    "retain_eval": 256,
+    "test_eval": 256,
+    "mia_nonmember": 256
+  }
+}

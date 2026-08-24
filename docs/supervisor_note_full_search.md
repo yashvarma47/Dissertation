@@ -161,6 +161,167 @@ reference.
 
 ---
 
+## 9. Response to the cost-reduction techniques
+
+These arrived before the full-fidelity results above were available. I agree
+with all three and want to adopt them; the notes below are about **sequencing
+and parameters**, not about whether to use them.
+
+### What the runtime profile says about where to aim
+
+Fitted across all 4368 uncached successful evaluations:
+
+```
+runtime = 1.035 s per action + 2.296 s fixed
+mean 7.662 s at a mean of 5.19 actions
+
+  ~5.37 s  operators     70%
+  ~2.30 s  measurement   30%
+```
+
+Two consequences.
+
+**Instance selection is the strongest of the three techniques**, because
+shrinking the forget and retain sets reduces the operator cost *and* the
+measurement cost together. It is the only one of the three that attacks both.
+
+**Operator-side acceleration alone has a 3.34x ceiling** on the search as
+configured -- that is what the run would cost if operator time went to exactly
+zero (9.31 h -> 2.79 h). This bounds what LoRA-XS can contribute on its own,
+and is worth knowing before investing implementation effort in it.
+
+### On screening fidelity -- the one thing I would like to measure first
+
+The proposed cheap stage is 64 forget / 256 retain, and the medium stage
+256 / 1024. Both are at or below the fidelity this search already ran at
+(512 / 1024), and we now have direct evidence about how that fidelity behaves:
+
+* Ranking is largely preserved: `corr(debug, full) ~ +0.91` on all three
+  objectives across the 50 front members. **This supports the multi-fidelity
+  design** -- a retain-the-top-30% stage tolerates that much noise.
+* But absolute values move enough to matter: mean |f1 shift| 0.195, maximum
+  0.909, and **3 of 50 members that appeared non-dominated were not**.
+* And the selectivity ratio does **not** survive at all: for the ten highest-S
+  strategies, debug-to-full correlation was negative on every objective. A
+  ratio of two small differences is not a screenable quantity. **Whatever the
+  cheap stage screens on, it should not be S.**
+
+**I have now measured this.** All 50 front members were re-evaluated at
+64 forget / 256 retain and compared against their full-fidelity values.
+
+| | 512 / 1024 (the search) | **64 / 256 (cheap stage)** |
+|---|---|---|
+| Spearman rank, f1 | +0.896 | **+0.648** |
+| Spearman rank, f2 | +0.918 | **+0.721** |
+| Spearman rank, f3 | +0.904 | **+0.658** |
+| Pearson, f1 | +0.908 | +0.655 |
+| Pearson, f2 | +0.927 | **-0.082** |
+| Pearson, f3 | +0.910 | **-0.043** |
+| cost per strategy | 7.7 s | **4.2 s** |
+
+**Rank correlation is what matters for screening, and it holds up.** Spearman
+stays at +0.65 to +0.72 -- degraded from +0.90 but clearly positive and usable
+for a retain-the-best-30% stage. The Pearson figures for f2 and f3 collapse to
+approximately zero, but that is a non-linearity, not a loss of ordering: a few
+strategies take extreme values at 64 samples and dominate the linear
+correlation while leaving the ranking largely intact. Screening decisions
+should be read from the Spearman row.
+
+Practical consequence, measured directly:
+
+```
+top-30% retention on f1 : cheap keeps 10/15 of the truly best (67%)
+top-30% retention on f2 : cheap keeps 11/15 of the truly best (73%)
+top-30% retention on f3 : cheap keeps 10/15 of the truly best (67%)
+```
+
+So a 64/256 cheap stage that retains 30% would discard roughly a quarter to a
+third of the genuinely best candidates at each generation. That is a real cost
+but not a disqualifying one, since the population is regenerated each
+generation and good genotypes recur.
+
+**One systematic bias worth correcting for.** Cap saturation is inflated at the
+cheap fidelity:
+
+```
+f1 at ln(C):   512/1024 -> 2/50      64/256 -> 9/50      full -> 3/50
+```
+
+Measuring forget loss on 64 samples pushes 4.5x more strategies to the ln(C)
+ceiling than really belong there. Since saturated strategies tie on f1 and are
+then separated only by f2 and f3, the cheap stage will mis-rank that group in a
+consistent direction rather than randomly. This argues either for a slightly
+larger cheap forget set (128 rather than 64) or for treating cap-saturated
+candidates as automatically promoted to the medium stage rather than screened
+on f1.
+
+Cost is as hoped: **4.2 s per strategy against 63 s at full fidelity**, a 15x
+reduction, and 3.6 minutes for all 50.
+
+### A correctness point about refreshing the instance subsets
+
+The proposal refreshes the selected instances per batch while holding them
+fixed within a batch. With the elitist (mu + lambda) selection this search
+uses, surviving parents carry their objectives forward from earlier
+generations. If the subset changes between generations, those parents were
+scored on a **different measuring instrument** from their children, and
+dominance comparisons between them are no longer sound. The objective cache,
+keyed by canonical strategy, would also return values measured on the old
+subset.
+
+Both fixes are cheap, but the choice should be deliberate: either fix the
+subsets for a whole run, or re-evaluate the entire population every generation
+(which costs the current 13.5% cache hit rate). I have not changed anything
+here.
+
+A second, smaller question about the selection criterion: choosing instances by
+"ability to distinguish between candidate strategies" is circular at the start
+of a run, when no candidates have been evaluated yet. It would help to know
+whether the intent is to seed it from a pilot population, or to use a
+strategy-independent proxy such as per-instance loss variance under the
+original model.
+
+### On LoRA-XS and our architecture
+
+The division of labour proposed -- adapters for gradient operators, direct
+parameter edits continuing to act on the real weights -- resolves cleanly, and
+it removes the main objection I had to using adapters here. Five of our ten
+selectable operators are direct parameter writes (`L1_SHRINK`, `EWC_PB`,
+`WNOISE`, `WFISHER`, `SALUN`), and under this design they are unaffected.
+
+One architectural obstacle needs flagging:
+
+```
+ResNet-18: 11,173,962 parameters
+  Conv2d      11,159,232   99.87%   (20 modules)
+  BatchNorm2d      9,600    0.09%
+  Linear           5,130    0.05%   (1 module: fc)
+```
+
+LoRA-XS derives its adapter from an SVD of a **2-D weight matrix**. A Conv2d
+kernel is 4-D, so as published LoRA-XS attaches only to `fc` -- **1 of our 6
+layer groups, and 0.05% of parameters**. Applying it to the convolutional
+groups requires choosing how to matricise the kernel (the usual choice being
+`(out, in x kh x kw)`) and implementing the adapter, which is a genuine piece
+of work rather than a configuration option.
+
+Plain LoRA supports Conv2d in PEFT and would keep all six layer groups
+reachable. Either is workable; the choice affects how much of the chromosome
+remains expressible, so I would like direction on it.
+
+Two smaller notes:
+
+* **Mixed precision.** The GPU is a GTX 1650 (TU117, `sm_75`), which has **no
+  tensor cores**. BF16/FP16 will reduce memory but deliver only modest speedup
+  here, and memory has not been a constraint -- the full-fidelity pass over
+  45 000 retain images ran comfortably within 4.29 GB.
+* **Merge policy.** If a chromosome mixes an adapter-based gradient operator
+  with a direct parameter edit on the same layer group, the direct edit needs a
+  defined view: base weights, or base plus merged adapter? The two give
+  different results, and our atomicity rule requires it to be stated.
+
+---
+
 ## Full-fidelity re-evaluation — and it changes several conclusions
 
 All 50 front members were re-evaluated on the full data (forget 5000, retain
@@ -278,17 +439,19 @@ f3 0.1898 .. 2.4011. Cap saturation 3/50 (debug 2/50).
 
 ## The question for you
 
-Based on these results — and on the full-fidelity numbers to follow — should we:
+Based on the full-fidelity results, should we:
 
 1. **Keep the current objectives and write up as-is.** The trade-off front is
-   the deliverable and we have it: 50 non-dominated strategies with the
-   forgetting-versus-utility conflict quantified across 5050 measured
-   strategies. The operator-selectivity ceiling is a genuine negative result.
+   the deliverable and we have it: 47 non-dominated strategies at full fidelity,
+   with the forgetting-versus-utility conflict quantified across 5050 measured
+   strategies (`corr(f1,f2) = -0.9995`). The operator-selectivity ceiling is a
+   genuine negative result.
 
-2. **Refine the objectives.** f2 and f3 are near-duplicates (+0.98), so the
-   third objective is buying little. An alternative third axis — or a
-   selectivity-based objective that directly rewards the S > 1 region the search
-   currently wanders past — would change what the search optimises for.
+2. **Refine the objectives.** f2 and f3 are near-duplicates — **+0.9945 at
+   full fidelity**, worse than the +0.98 seen on the debug subsets — so the
+   third objective is buying almost nothing. An alternative third axis would
+   change what the search optimises for. A *selectivity-based* axis is the one
+   option I would now argue against; see below.
 
 3. **Extend or change the operator library.** The selectivity ceiling is an
    operator limitation, not a search limitation. At full fidelity no strategy
@@ -311,3 +474,22 @@ already been tested and met at full fidelity. That makes the operator library
 the first step rather than the fourth.
 
 The objectives are yours to set, and I have not changed them.
+
+## What I am asking for specifically
+
+1. **Sequencing.** Operator library first (option 3), then the cost-reduction
+   pipeline applied to the improved library? Or the LoRA-XS pipeline first, on
+   the understanding that it accelerates a search whose ceiling we have already
+   measured?
+
+2. **The cheap-stage budget.** I measured 64/256 (section 9): Spearman rank
+   correlation +0.65 to +0.72 against full fidelity, 67-73% retention of the
+   truly best 30%, 4.2 s per strategy. Usable. Would you prefer 128/512 for the
+   cheap stage to recover some of that loss, given that cap saturation is
+   inflated 4.5x at 64 samples?
+
+3. **LoRA-XS or plain LoRA**, given that LoRA-XS as published reaches only the
+   `fc` group on ResNet-18 and Conv2d support would have to be written.
+
+Nothing has been implemented: no LoRA, no objective changes, no RMIA reference
+models, no operator changes, and no new search runs.
