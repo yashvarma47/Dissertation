@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "generation": 100,
+  "population_size": 50,
+  "evaluations_recorded": 5050,
+  "cache_entries": 4370,
+  "counters": {
+    "generation": 101,
+    "evaluated": 4370,
+    "cache_hits": 680,
+    "failures": 2
+  },
+  "fingerprint": {
+    "objective_mode": "loss_kl",
+    "forget_loss_cap": 2.302585092994046,
+    "reference_checkpoint": "results/checkpoints/cifar10_resnet18_seed42_retain_dr_best.pt",
+    "population_size": 50,
+    "generations": 100,
+    "seed": 42,
+    "crossover_probability": 0.9,
+    "mutation_probability": null,
+    "p_active": 0.5,
+    "normalise_objectives": true
+  },
+  "elapsed_seconds": 33505.3
+}

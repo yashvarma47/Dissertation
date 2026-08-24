@@ -1,0 +1,128 @@
+====================================================================================================
+MED-US NSGA-II PILOT RUN (Phase 7)
+====================================================================================================
+  Pilot, not the final experiment. 20 x 5 is large enough to show
+  trade-off structure but not to establish a converged Pareto front.
+
+  device                 cuda:0
+  checkpoint             cifar10_resnet18_seed42_best.pt
+  eval sizes             {'forget': 512, 'retain': 1024, 'test': 1024, 'mia_nonmember': 512}
+  batch_cap              8
+  original_test_acc      0.9502
+  layer groups (L)       6   genome 30
+  gradient operator ids  [0, 1, 3, 6, 7]
+  smoothing operator ids [1, 2, 4, 5, 6]
+  population / gens      50 / 100
+  seed                   42
+  objective_mode         loss_kl
+  reference_forget_acc   0.9492  (measured)
+
+--- running --------------------------------------------------------------------------------------
+  gen   0: fronts [17, 5, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1] best (-2.3026, 0.001, 0.3278)   eval 50  cached 0
+  gen   1: fronts [33, 9, 1, 1, 5, 1]      best (-2.3026, 0.001, 0.247)   eval 97  cached 3  eta 24.34h
+  gen   2: fronts [50]                     best (-2.3026, 0.0009, 0.2283)   eval 138  cached 12  eta 16.56h
+  gen   3: fronts [50]                     best (-2.3026, 0.0009, 0.1761)   eval 183  cached 17  eta 14.13h
+  gen   4: fronts [50]                     best (-2.3026, 0.0009, 0.1756)   eval 226  cached 24  eta 12.84h
+  gen   5: fronts [50]                     best (-2.3026, 0.0009, 0.1756)   eval 268  cached 32  eta 12.13h
+  gen   6: fronts [50]                     best (-2.3026, 0.0009, 0.1756)   eval 309  cached 41  eta 11.58h
+  gen   7: fronts [50]                     best (-2.3026, 0.0009, 0.1756)   eval 352  cached 48  eta 11.15h
+  gen   8: fronts [50]                     best (-2.3026, 0.0009, 0.1756)   eval 399  cached 51  eta 10.80h
+  gen   9: fronts [50]                     best (-2.3026, 0.0009, 0.1756)   eval 439  cached 61  eta 10.51h
+  gen  10: fronts [50]                     best (-2.3026, 0.0009, 0.1756)   eval 487  cached 63  eta 10.29h
+  gen  11: fronts [50]                     best (-2.3026, 0.0009, 0.174)   eval 527  cached 73  eta 10.01h
+  gen  12: fronts [50]                     best (-2.3026, 0.0009, 0.174)   eval 571  cached 79  eta  9.74h
+  gen  13: fronts [50]                     best (-2.3026, 0.0009, 0.1735)   eval 618  cached 82  eta  9.61h
+  gen  14: fronts [50]                     best (-2.3026, 0.0009, 0.1735)   eval 664  cached 86  eta  9.38h
+  gen  15: fronts [50]                     best (-2.3026, 0.0009, 0.1735)   eval 708  cached 92  eta  9.18h
+  gen  16: fronts [50]                     best (-2.3026, 0.0009, 0.1735)   eval 749  cached 101  eta  8.96h
+  gen  17: fronts [50]                     best (-2.3026, 0.0009, 0.1735)   eval 796  cached 104  eta  8.83h
+  gen  18: fronts [50]                     best (-2.3026, 0.0009, 0.1699)   eval 842  cached 108  eta  8.67h
+  gen  19: fronts [50]                     best (-2.3026, 0.0009, 0.1699)   eval 883  cached 117  eta  8.48h
+  gen  20: fronts [50]                     best (-2.3026, 0.0009, 0.1699)   eval 924  cached 126  eta  8.31h
+  gen  21: fronts [50]                     best (-2.3026, 0.0009, 0.1699)   eval 969  cached 131  eta  8.22h
+  gen  22: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1016  cached 134  eta  8.11h
+  gen  23: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1061  cached 139  eta  7.97h
+  gen  24: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1108  cached 142  eta  7.86h
+  gen  25: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1155  cached 145  eta  7.72h
+  gen  26: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1202  cached 148  eta  7.59h
+  gen  27: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1250  cached 150  eta  7.45h
+  gen  28: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1294  cached 156  eta  7.28h
+  gen  29: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1337  cached 163  eta  7.14h
+  gen  30: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1378  cached 172  eta  7.00h
+  gen  31: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1421  cached 179  eta  6.88h
+  gen  32: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1463  cached 187  eta  6.75h
+  gen  33: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1504  cached 196  eta  6.60h
+  gen  34: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1549  cached 201  eta  6.51h
+  gen  35: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1592  cached 208  eta  6.38h
+  gen  36: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1639  cached 211  eta  6.30h
+  gen  37: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1680  cached 220  eta  6.17h
+  gen  38: fronts [50]                     best (-2.3026, 0.0009, 0.1648)   eval 1722  cached 228  eta  6.06h
+  gen  39: fronts [50]                     best (-2.3026, 0.0009, 0.1632)   eval 1767  cached 233  eta  5.95h
+  gen  40: fronts [50]                     best (-2.3026, 0.0009, 0.1632)   eval 1811  cached 239  eta  5.85h
+  gen  41: fronts [50]                     best (-2.3026, 0.0009, 0.1632)   eval 1852  cached 248  eta  5.72h
+  gen  42: fronts [50]                     best (-2.3026, 0.0009, 0.1632)   eval 1895  cached 255  eta  5.63h
+  gen  43: fronts [50]                     best (-2.3026, 0.0009, 0.1632)   eval 1940  cached 260  eta  5.53h
+  gen  44: fronts [50]                     best (-2.3026, 0.0009, 0.1632)   eval 1984  cached 266  eta  5.43h
+  gen  45: fronts [50]                     best (-2.3026, 0.0009, 0.1618)   eval 2032  cached 268  eta  5.32h
+  gen  46: fronts [50]                     best (-2.3026, 0.0009, 0.1618)   eval 2080  cached 270  eta  5.24h
+  gen  47: fronts [50]                     best (-2.3026, 0.0009, 0.1618)   eval 2127  cached 273  eta  5.14h
+  gen  48: fronts [50]                     best (-2.3026, 0.0009, 0.1605)   eval 2170  cached 280  eta  5.04h
+  gen  49: fronts [50]                     best (-2.3026, 0.0009, 0.1605)   eval 2215  cached 285  eta  4.95h
+  gen  50: fronts [50]                     best (-2.3026, 0.0009, 0.1605)   eval 2258  cached 292  eta  4.84h
+  gen  51: fronts [50]                     best (-2.3026, 0.0009, 0.1605)   eval 2305  cached 295  eta  4.75h
+  gen  52: fronts [50]                     best (-2.3026, 0.0009, 0.1605)   eval 2355  cached 295  eta  4.66h
+  gen  53: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2392  cached 308  eta  4.55h
+  gen  54: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2436  cached 314  eta  4.45h
+  gen  55: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2482  cached 318  eta  4.35h
+  gen  56: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2524  cached 326  eta  4.24h
+  gen  57: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2570  cached 330  eta  4.15h
+  gen  58: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2610  cached 340  eta  4.05h
+  gen  59: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2657  cached 343  eta  3.95h
+  gen  60: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2700  cached 350  eta  3.86h
+  gen  61: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2742  cached 358  eta  3.76h
+  gen  62: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2786  cached 364  eta  3.66h
+  gen  63: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2831  cached 369  eta  3.57h
+  gen  64: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2876  cached 374  eta  3.47h
+  gen  65: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2917  cached 383  eta  3.37h
+  gen  66: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 2964  cached 386  eta  3.28h
+  gen  67: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 3004  cached 396  eta  3.19h
+  gen  68: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 3040  cached 410  eta  3.08h
+  gen  69: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 3082  cached 418  eta  2.98h
+====================================================================================================
+MED-US NSGA-II PILOT RUN (Phase 7)
+====================================================================================================
+  Pilot, not the final experiment. 20 x 5 is large enough to show
+  trade-off structure but not to establish a converged Pareto front.
+
+  device                 cuda:0
+  checkpoint             cifar10_resnet18_seed42_best.pt
+  eval sizes             {'forget': 512, 'retain': 1024, 'test': 1024, 'mia_nonmember': 512}
+  batch_cap              8
+  original_test_acc      0.9502
+  layer groups (L)       6   genome 30
+  gradient operator ids  [0, 1, 3, 6, 7]
+  smoothing operator ids [1, 2, 4, 5, 6]
+  population / gens      50 / 100
+  seed                   42
+  objective_mode         loss_kl
+  reference_forget_acc   0.9492  (measured)
+
+RESUMED from search_state.pkl
+    completed generations : 69
+    evaluations recorded  : 3500
+    cache entries         : 3082
+    elapsed so far        : 6.64 h
+
+--- running --------------------------------------------------------------------------------------
+  gen  70: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 3121  cached 429  eta  2.88h
+  gen  71: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 3160  cached 440  eta  2.78h
+  gen  72: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 3204  cached 446  eta  2.68h
+  gen  73: fronts [50]                     best (-2.3026, 0.0009, 0.1531)   eval 3246  cached 454  eta  2.58h
+  gen  74: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3289  cached 461  eta  2.48h
+  gen  75: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3336  cached 464  eta  2.39h
+  gen  76: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3375  cached 475  eta  2.29h
+  gen  77: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3420  cached 480  eta  2.19h
+  gen  78: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3463  cached 487  eta  2.10h
+  gen  79: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3504  cached 496  eta  2.00h
+  gen  80: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3547  cached 503  eta  1.90h
+  gen  81: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3584  cached 516  eta  1.80h

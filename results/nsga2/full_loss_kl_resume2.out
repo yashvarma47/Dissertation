@@ -1,0 +1,395 @@
+====================================================================================================
+MED-US NSGA-II PILOT RUN (Phase 7)
+====================================================================================================
+  Pilot, not the final experiment. 20 x 5 is large enough to show
+  trade-off structure but not to establish a converged Pareto front.
+
+  device                 cuda:0
+  checkpoint             cifar10_resnet18_seed42_best.pt
+  eval sizes             {'forget': 512, 'retain': 1024, 'test': 1024, 'mia_nonmember': 512}
+  batch_cap              8
+  original_test_acc      0.9502
+  layer groups (L)       6   genome 30
+  gradient operator ids  [0, 1, 3, 6, 7]
+  smoothing operator ids [1, 2, 4, 5, 6]
+  population / gens      50 / 100
+  seed                   42
+  objective_mode         loss_kl
+  reference_forget_acc   0.9492  (measured)
+
+RESUMED from search_state.pkl
+    completed generations : 81
+    evaluations recorded  : 4100
+    cache entries         : 3584
+    elapsed so far        : 7.69 h
+
+--- running --------------------------------------------------------------------------------------
+  gen  82: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3624  cached 526  eta  1.71h
+  gen  83: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3665  cached 535  eta  1.61h
+  gen  84: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3708  cached 542  eta  1.51h
+  gen  85: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3756  cached 544  eta  1.42h
+  gen  86: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3800  cached 550  eta  1.32h
+  gen  87: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3844  cached 556  eta  1.23h
+  gen  88: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3891  cached 559  eta  1.14h
+  gen  89: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3932  cached 568  eta  1.04h
+  gen  90: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 3971  cached 579  eta  0.94h
+  gen  91: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 4013  cached 587  eta  0.85h
+  gen  92: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 4054  cached 596  eta  0.75h
+  gen  93: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 4093  cached 607  eta  0.66h
+  gen  94: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 4134  cached 616  eta  0.56h
+  gen  95: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 4173  cached 627  eta  0.47h
+  gen  96: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 4212  cached 638  eta  0.37h
+  gen  97: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 4252  cached 648  eta  0.28h
+  gen  98: fronts [50]                     best (-2.3026, 0.0009, 0.1524)   eval 4289  cached 661  eta  0.19h
+  gen  99: fronts [50]                     best (-2.3026, 0.0008, 0.1524)   eval 4328  cached 672  eta  0.09h
+  gen 100: fronts [50]                     best (-2.3026, 0.0008, 0.1524)   eval 4370  cached 680  eta  0.00h
+
+--- Pareto front ---------------------------------------------------------------------------------
+  [ 0] obj1 -2.3026  obj2 2.1860  obj3 2.2052  n=6  RL_FORGET|SALUN|NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  [ 1] obj1 -0.0791  obj2 0.0731  obj3 0.1524  n=4  GA|L1_SHRINK|FT|EWC_PB
+  [ 2] obj1 -2.2822  obj2 2.2940  obj3 2.1848  n=3  BS|BS|L1_SHRINK
+  [ 3] obj1 -0.0008  obj2 0.0008  obj3 0.4161  n=5  SALUN|FT|SALUN|FT|WFISHER
+  [ 4] obj1 -2.3026  obj2 1.7344  obj3 2.3952  n=6  RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|SALUN|FT|EWC_PB
+  [ 5] obj1 -1.4839  obj2 1.4786  obj3 1.4208  n=6  NEGGRAD_PLUS|WFISHER|FT|L1_SHRINK|FT|EWC_PB
+  [ 6] obj1 -1.0984  obj2 1.1328  obj3 1.0499  n=2  BS|L1_SHRINK
+  [ 7] obj1 -1.1917  obj2 1.1915  obj3 1.1536  n=6  BS|EWC_PB|NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  [ 8] obj1 -1.8276  obj2 1.4487  obj3 1.6943  n=4  RL_FORGET|L1_SHRINK|FT|WFISHER
+  [ 9] obj1 -1.1751  obj2 1.0986  obj3 1.1810  n=7  BS|RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|SALUN|FT|WNOISE
+  [10] obj1 -1.5924  obj2 1.5135  obj3 1.5250  n=6  SALUN|FT|SALUN|L1_SHRINK|FT|WFISHER
+  [11] obj1 -1.7651  obj2 1.6912  obj3 1.6678  n=6  RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  [12] obj1 -0.7505  obj2 0.6508  obj3 0.7176  n=4  RL_FORGET|WNOISE|FT|EWC_PB
+  [13] obj1 -2.1449  obj2 2.1306  obj3 2.0654  n=6  NEGGRAD_PLUS|L1_SHRINK|FT|L1_SHRINK|FT|EWC_PB
+  [14] obj1 -1.6857  obj2 1.6601  obj3 1.6255  n=6  RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  [15] obj1 -1.0688  obj2 0.8011  obj3 0.9818  n=4  RL_FORGET|L1_SHRINK|FT|WFISHER
+  [16] obj1 -2.2152  obj2 2.1176  obj3 2.1238  n=6  RL_FORGET|WNOISE|NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  [17] obj1 -0.7073  obj2 0.7127  obj3 0.6902  n=3  L1_SHRINK|FT|EWC_PB
+  [18] obj1 -0.2601  obj2 0.1694  obj3 0.2948  n=5  BS|SALUN|RL_FORGET|FT|SALUN
+  [19] obj1 -0.5295  obj2 0.4536  obj3 0.5156  n=5  RL_FORGET|SALUN|WNOISE|FT|EWC_PB
+  [20] obj1 -1.6371  obj2 1.5616  obj3 1.5895  n=7  GA|EWC_PB|RL_FORGET|WNOISE|L1_SHRINK|FT|WNOISE
+  [21] obj1 -0.7867  obj2 0.7637  obj3 0.7630  n=5  GA|WNOISE|L1_SHRINK|FT|WNOISE
+  [22] obj1 -0.1664  obj2 0.0983  obj3 0.2614  n=4  RL_FORGET|SALUN|FT|EWC_PB
+  [23] obj1 -1.3257  obj2 1.2763  obj3 1.2701  n=4  RL_FORGET|L1_SHRINK|FT|EWC_PB
+  [24] obj1 -0.6561  obj2 0.7291  obj3 0.6368  n=5  BS|FT|L1_SHRINK|FT|WNOISE
+  [25] obj1 -0.4537  obj2 0.3574  obj3 0.4551  n=5  RL_FORGET|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  [26] obj1 -1.6035  obj2 1.6441  obj3 1.5405  n=3  BS|BS|L1_SHRINK
+  [27] obj1 -2.1148  obj2 2.1146  obj3 2.0388  n=7  BS|EWC_PB|NEGGRAD_PLUS|L1_SHRINK|L1_SHRINK|FT|EWC_PB
+  [28] obj1 -0.8408  obj2 0.8448  obj3 0.8178  n=4  FT|L1_SHRINK|FT|EWC_PB
+  [29] obj1 -2.2502  obj2 2.2502  obj3 2.1746  n=6  NEGGRAD_PLUS|L1_SHRINK|NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  [30] obj1 -0.9173  obj2 0.5430  obj3 0.8497  n=6  BS|SALUN|NEGGRAD_PLUS|SALUN|FT|EWC_PB
+  [31] obj1 -0.5841  obj2 0.4856  obj3 0.6165  n=6  GA|L1_SHRINK|NEGGRAD_PLUS|WNOISE|FT|EWC_PB
+  [32] obj1 -1.8641  obj2 1.8004  obj3 1.8034  n=7  BS|RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE
+  [33] obj1 -0.0940  obj2 0.0524  obj3 0.2445  n=5  RL_FORGET|SALUN|EWC_PB|FT|EWC_PB
+  [34] obj1 -0.0183  obj2 0.0154  obj3 0.2415  n=4  GA|L1_SHRINK|FT|EWC_PB
+  [35] obj1 -1.8972  obj2 1.9044  obj3 1.8329  n=6  FT|WNOISE|L1_SHRINK|L1_SHRINK|FT|EWC_PB
+  [36] obj1 -0.3466  obj2 0.2712  obj3 0.3352  n=5  BS|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  [37] obj1 -0.8908  obj2 0.8858  obj3 0.8417  n=6  L1_SHRINK|RL_FORGET|WNOISE|L1_SHRINK|FT|EWC_PB
+  [38] obj1 -0.1828  obj2 0.1314  obj3 0.2083  n=5  RL_FORGET|L1_SHRINK|SALUN|FT|EWC_PB
+  [39] obj1 -1.8690  obj2 1.8470  obj3 1.8054  n=7  NEGGRAD_PLUS|WFISHER|RL_FORGET|L1_SHRINK|L1_SHRINK|FT|WN
+  [40] obj1 -2.0307  obj2 1.8944  obj3 1.9635  n=6  RL_FORGET|WNOISE|NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE
+  [41] obj1 -1.9911  obj2 1.9659  obj3 1.9190  n=6  FT|L1_SHRINK|NEGGRAD_PLUS|L1_SHRINK|FT|L1_SHRINK
+  [42] obj1 -0.6108  obj2 0.5109  obj3 0.6316  n=6  EWC_PB|RL_FORGET|WNOISE|WNOISE|FT|WNOISE
+  [43] obj1 -1.4164  obj2 1.3722  obj3 1.3696  n=6  RL_FORGET|L1_SHRINK|BS|WNOISE|FT|EWC_PB
+  [44] obj1 -0.3945  obj2 0.2877  obj3 0.4214  n=5  RL_FORGET|RL_FORGET|L1_SHRINK|RL_FORGET|EWC_PB
+  [45] obj1 -1.2933  obj2 1.2368  obj3 1.2415  n=4  RL_FORGET|L1_SHRINK|FT|EWC_PB
+  [46] obj1 -1.9535  obj2 1.9946  obj3 1.8671  n=4  NEGGRAD_PLUS|WFISHER|BS|L1_SHRINK
+  [47] obj1 -0.9703  obj2 0.9713  obj3 0.9364  n=6  RL_FORGET|WNOISE|FT|L1_SHRINK|FT|EWC_PB
+  [48] obj1 -1.8647  obj2 1.9097  obj3 1.7863  n=4  NEGGRAD_PLUS|WFISHER|BS|L1_SHRINK
+  [49] obj1 -1.0168  obj2 1.0038  obj3 0.9678  n=5  GA|L1_SHRINK|L1_SHRINK|FT|EWC_PB
+
+--- balanced candidates --------------------------------------------------------------------------
+  obj1 -0.1940  obj2 0.1475  obj3 0.2171  front=False  RL_FORGET|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2073  obj2 0.1479  obj3 0.2178  front=False  RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.1948  obj2 0.1351  obj3 0.2252  front=False  RL_FORGET|L1_SHRINK|WNOISE
+  obj1 -0.2108  obj2 0.1613  obj3 0.2263  front=False  RL_FORGET|L1_SHRINK|SALUN|NEGGRAD_PLUS|WNOISE
+  obj1 -0.2045  obj2 0.1571  obj3 0.2264  front=False  BS|SALUN|RL_FORGET|L1_SHRINK|FT|WNOISE
+  obj1 -0.1892  obj2 0.1621  obj3 0.2357  front=False  BS|SALUN|FT|L1_SHRINK|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.2317  obj2 0.1637  obj3 0.2405  front=False  RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.1896  obj2 0.1349  obj3 0.2425  front=False  RL_FORGET|EWC_PB|WNOISE|FT|WFISHER
+  obj1 -0.1891  obj2 0.2206  obj3 0.2438  front=False  RL_FORGET|L1_SHRINK|FT|L1_SHRINK|BS
+  obj1 -0.2369  obj2 0.2237  obj3 0.2439  front=False  RL_FORGET|L1_SHRINK|FT|L1_SHRINK|FT|EWC_PB
+  obj1 -0.1914  obj2 0.1638  obj3 0.2443  front=False  GA|SALUN|FT|WNOISE|RL_FORGET|EWC_PB
+  obj1 -0.2373  obj2 0.1668  obj3 0.2452  front=False  RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2232  obj2 0.1744  obj3 0.2470  front=False  GA|L1_SHRINK
+  obj1 -0.2235  obj2 0.1779  obj3 0.2506  front=False  RL_FORGET|L1_SHRINK|FT|WNOISE
+  obj1 -0.2093  obj2 0.2320  obj3 0.2515  front=False  RL_FORGET|EWC_PB|FT|L1_SHRINK|SALUN|FT|EWC_PB
+  obj1 -0.1956  obj2 0.1363  obj3 0.2530  front=False  BS|RL_FORGET|FT
+  obj1 -0.1913  obj2 0.1731  obj3 0.2534  front=False  RL_FORGET|FT|WNOISE
+  obj1 -0.1987  obj2 0.1732  obj3 0.2550  front=False  RL_FORGET|WNOISE
+  obj1 -0.2492  obj2 0.1735  obj3 0.2553  front=False  RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2001  obj2 0.1753  obj3 0.2570  front=False  BS|EWC_PB|FT|WNOISE
+  obj1 -0.2394  obj2 0.2423  obj3 0.2576  front=False  RL_FORGET|L1_SHRINK|L1_SHRINK|FT
+  obj1 -0.2520  obj2 0.2202  obj3 0.2578  front=False  RL_FORGET|L1_SHRINK|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2010  obj2 0.1637  obj3 0.2597  front=False  RL_FORGET|BS|L1_SHRINK|FT
+  obj1 -0.2198  obj2 0.1869  obj3 0.2619  front=False  RL_FORGET|EWC_PB|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2240  obj2 0.1446  obj3 0.2639  front=False  RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2203  obj2 0.1428  obj3 0.2643  front=False  RL_FORGET|L1_SHRINK|EWC_PB|FT|EWC_PB
+  obj1 -0.1882  obj2 0.1795  obj3 0.2651  front=False  L1_SHRINK|BS|FT|EWC_PB|FT
+  obj1 -0.2444  obj2 0.1833  obj3 0.2651  front=False  RL_FORGET|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2676  obj2 0.2132  obj3 0.2662  front=False  RL_FORGET|L1_SHRINK|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2718  obj2 0.2274  obj3 0.2669  front=False  RL_FORGET|L1_SHRINK|WNOISE|FT|EWC_PB
+  obj1 -0.2274  obj2 0.1917  obj3 0.2673  front=False  GA|WNOISE|RL_FORGET|EWC_PB
+  obj1 -0.2038  obj2 0.1836  obj3 0.2692  front=False  WNOISE|BS|EWC_PB
+  obj1 -0.2220  obj2 0.1997  obj3 0.2697  front=False  WFISHER|FT|L1_SHRINK
+  obj1 -0.2792  obj2 0.2277  obj3 0.2702  front=False  FT|L1_SHRINK|NEGGRAD_PLUS|WNOISE|RL_FORGET|EWC_PB
+  obj1 -0.2359  obj2 0.1679  obj3 0.2705  front=False  RL_FORGET|L1_SHRINK|FT|SALUN
+  obj1 -0.1954  obj2 0.1759  obj3 0.2712  front=False  FT|WNOISE
+  obj1 -0.2174  obj2 0.2110  obj3 0.2712  front=False  RL_FORGET|L1_SHRINK|RL_FORGET|L1_SHRINK
+  obj1 -0.2795  obj2 0.2276  obj3 0.2712  front=False  FT|L1_SHRINK|NEGGRAD_PLUS|WNOISE|RL_FORGET|SALUN
+  obj1 -0.2442  obj2 0.1871  obj3 0.2715  front=False  FT|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2356  obj2 0.2285  obj3 0.2764  front=False  RL_FORGET|WFISHER|FT|EWC_PB|L1_SHRINK|RL_FORGET
+  obj1 -0.2735  obj2 0.2045  obj3 0.2772  front=False  BS|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2119  obj2 0.2670  obj3 0.2779  front=False  RL_FORGET|SALUN|NEGGRAD_PLUS|EWC_PB|FT|WNOISE
+  obj1 -0.2543  obj2 0.2398  obj3 0.2789  front=False  RL_FORGET|L1_SHRINK|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2280  obj2 0.2757  obj3 0.2791  front=False  BS|FT|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2184  obj2 0.1676  obj3 0.2798  front=False  RL_FORGET|SALUN|RL_FORGET|EWC_PB|FT|EWC_PB
+  obj1 -0.2061  obj2 0.0631  obj3 0.2810  front=False  NEGGRAD_PLUS|L1_SHRINK|NEGGRAD_PLUS|EWC_PB|RL_FORGET|EWC_PB
+  obj1 -0.1914  obj2 0.1758  obj3 0.2839  front=False  BS|NEGGRAD_PLUS|EWC_PB|FT|EWC_PB
+  obj1 -0.2542  obj2 0.2679  obj3 0.2846  front=False  FT|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2432  obj2 0.1706  obj3 0.2884  front=False  BS|RL_FORGET|FT|EWC_PB
+  obj1 -0.2329  obj2 0.2258  obj3 0.2888  front=False  RL_FORGET|GA|WNOISE|L1_SHRINK
+  obj1 -0.2082  obj2 0.2124  obj3 0.2907  front=False  NEGGRAD_PLUS|SALUN|FT|RL_FORGET|SALUN
+  obj1 -0.2577  obj2 0.2178  obj3 0.2908  front=False  FT|SALUN|NEGGRAD_PLUS|WNOISE|FT|EWC_PB
+  obj1 -0.2387  obj2 0.2673  obj3 0.2908  front=False  FT|SALUN|FT|EWC_PB
+  obj1 -0.2601  obj2 0.2086  obj3 0.2910  front=False  GA|L1_SHRINK
+  obj1 -0.2478  obj2 0.1843  obj3 0.2920  front=False  BS|SALUN|RL_FORGET|SALUN|FT|WNOISE|FT|EWC_PB
+  obj1 -0.2478  obj2 0.1843  obj3 0.2920  front=False  BS|SALUN|RL_FORGET|SALUN|FT|WNOISE|FT|EWC_PB
+  obj1 -0.2114  obj2 0.1759  obj3 0.2931  front=False  FT|L1_SHRINK|FT|WFISHER
+  obj1 -0.2601  obj2 0.1694  obj3 0.2948  front=True  BS|SALUN|RL_FORGET|FT|SALUN
+  obj1 -0.2374  obj2 0.1657  obj3 0.2957  front=False  BS|RL_FORGET|EWC_PB|FT|SALUN
+  obj1 -0.2337  obj2 0.1491  obj3 0.2958  front=False  RL_FORGET|L1_SHRINK|BS|EWC_PB
+  obj1 -0.2844  obj2 0.2697  obj3 0.2965  front=False  RL_FORGET|EWC_PB|GA|WNOISE|L1_SHRINK|FT
+  obj1 -0.1952  obj2 0.0990  obj3 0.2965  front=False  FT|RL_FORGET|NEGGRAD_PLUS|SALUN|FT|EWC_PB
+  obj1 -0.2626  obj2 0.1732  obj3 0.2973  front=False  RL_FORGET|SALUN|FT|EWC_PB
+  obj1 -0.2056  obj2 0.1213  obj3 0.2980  front=False  RL_FORGET
+  obj1 -0.2041  obj2 0.1204  obj3 0.2983  front=False  RL_FORGET|SALUN
+  obj1 -0.2906  obj2 0.2820  obj3 0.2993  front=False  RL_FORGET|EWC_PB|GA|L1_SHRINK|SALUN|FT|EWC_PB
+  obj1 -0.2460  obj2 0.3042  obj3 0.2998  front=False  FT|SALUN|FT|SALUN|NEGGRAD_PLUS|SALUN
+  obj1 -0.2596  obj2 0.1738  obj3 0.3022  front=False  RL_FORGET|L1_SHRINK|EWC_PB|FT|WNOISE
+  obj1 -0.2749  obj2 0.2928  obj3 0.3025  front=False  NEGGRAD_PLUS|L1_SHRINK|SALUN|FT|EWC_PB
+  obj1 -0.2813  obj2 0.1796  obj3 0.3030  front=False  BS|SALUN|RL_FORGET|SALUN|FT|EWC_PB
+  obj1 -0.2664  obj2 0.1904  obj3 0.3034  front=False  BS|RL_FORGET|SALUN|FT|SALUN
+  obj1 -0.3081  obj2 0.2823  obj3 0.3042  front=False  RL_FORGET|L1_SHRINK|FT|WNOISE|FT|EWC_PB
+  obj1 -0.2064  obj2 0.1756  obj3 0.3043  front=False  RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB|FT|WNOISE
+  obj1 -0.2672  obj2 0.1948  obj3 0.3055  front=False  BS|RL_FORGET|FT|EWC_PB
+  obj1 -0.2728  obj2 0.1896  obj3 0.3056  front=False  BS|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2711  obj2 0.2265  obj3 0.3095  front=False  GA|SALUN|NEGGRAD_PLUS|WNOISE
+  obj1 -0.3359  obj2 0.2655  obj3 0.3112  front=False  RL_FORGET|L1_SHRINK|WNOISE|FT|WFISHER
+  obj1 -0.1995  obj2 0.1326  obj3 0.3119  front=False  RL_FORGET|WNOISE|FT|WNOISE
+  obj1 -0.2924  obj2 0.2703  obj3 0.3136  front=False  BS|L1_SHRINK|BS|L1_SHRINK|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.3012  obj2 0.3049  obj3 0.3142  front=False  GA|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3076  obj2 0.2098  obj3 0.3145  front=False  RL_FORGET|L1_SHRINK|SALUN|FT|EWC_PB
+  obj1 -0.2255  obj2 0.2328  obj3 0.3156  front=False  BS|WNOISE|FT|EWC_PB
+  obj1 -0.2436  obj2 0.2316  obj3 0.3158  front=False  RL_FORGET|WFISHER|FT|WNOISE
+  obj1 -0.2271  obj2 0.1840  obj3 0.3159  front=False  BS|SALUN|FT|FT|SALUN
+  obj1 -0.2566  obj2 0.2520  obj3 0.3160  front=False  GA|EWC_PB|L1_SHRINK|FT|L1_SHRINK
+  obj1 -0.2383  obj2 0.2693  obj3 0.3161  front=False  FT|EWC_PB|SALUN|FT|EWC_PB
+  obj1 -0.2724  obj2 0.2349  obj3 0.3177  front=False  RL_FORGET|SALUN|WNOISE
+  obj1 -0.2370  obj2 0.1434  obj3 0.3185  front=False  RL_FORGET|EWC_PB|NEGGRAD_PLUS|WFISHER
+  obj1 -0.2301  obj2 0.2337  obj3 0.3195  front=False  GA|EWC_PB|BS|WNOISE|FT|EWC_PB
+  obj1 -0.3003  obj2 0.2392  obj3 0.3208  front=False  NEGGRAD_PLUS|EWC_PB|RL_FORGET|EWC_PB|WNOISE|FT|WFISHER
+  obj1 -0.2469  obj2 0.1374  obj3 0.3222  front=False  RL_FORGET|SALUN|RL_FORGET|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.2127  obj2 0.1865  obj3 0.3222  front=False  RL_FORGET|L1_SHRINK|BS|SALUN|FT|WNOISE
+  obj1 -0.3073  obj2 0.2158  obj3 0.3234  front=False  RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2711  obj2 0.1931  obj3 0.3236  front=False  RL_FORGET|FT|L1_SHRINK
+  obj1 -0.2943  obj2 0.3139  obj3 0.3238  front=False  GA|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2849  obj2 0.1827  obj3 0.3240  front=False  RL_FORGET|L1_SHRINK
+  obj1 -0.2575  obj2 0.2450  obj3 0.3241  front=False  SALUN|BS|L1_SHRINK|FT|WNOISE
+  obj1 -0.2923  obj2 0.2425  obj3 0.3260  front=False  GA|EWC_PB|RL_FORGET|WNOISE|SALUN|FT|WNOISE
+  obj1 -0.3104  obj2 0.3122  obj3 0.3285  front=False  L1_SHRINK|FT|EWC_PB
+  obj1 -0.2074  obj2 0.1804  obj3 0.3296  front=False  BS|NEGGRAD_PLUS|WNOISE|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.3039  obj2 0.2639  obj3 0.3303  front=False  RL_FORGET|EWC_PB|WNOISE|FT|EWC_PB
+  obj1 -0.2735  obj2 0.2564  obj3 0.3311  front=False  BS|EWC_PB|FT|SALUN|RL_FORGET|L1_SHRINK
+  obj1 -0.2409  obj2 0.1534  obj3 0.3320  front=False  SALUN|RL_FORGET|WNOISE
+  obj1 -0.3143  obj2 0.3363  obj3 0.3332  front=False  GA|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2930  obj2 0.2835  obj3 0.3343  front=False  RL_FORGET|RL_FORGET|L1_SHRINK
+  obj1 -0.3195  obj2 0.2236  obj3 0.3352  front=False  RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3466  obj2 0.2712  obj3 0.3352  front=True  BS|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2167  obj2 0.1348  obj3 0.3354  front=False  BS|RL_FORGET|EWC_PB|FT|SALUN
+  obj1 -0.2580  obj2 0.1968  obj3 0.3386  front=False  FT|WFISHER|BS|EWC_PB|FT|SALUN|NEGGRAD_PLUS|SALUN
+  obj1 -0.3235  obj2 0.2778  obj3 0.3391  front=False  RL_FORGET|EWC_PB|WNOISE|FT|EWC_PB
+  obj1 -0.2038  obj2 0.2083  obj3 0.3402  front=False  RL_FORGET|L1_SHRINK
+  obj1 -0.1967  obj2 0.1760  obj3 0.3438  front=False  BS|SALUN|BS|FT|WNOISE
+  obj1 -0.2322  obj2 0.1789  obj3 0.3448  front=False  GA|EWC_PB|NEGGRAD_PLUS|WNOISE|FT|EWC_PB
+  obj1 -0.3357  obj2 0.2750  obj3 0.3454  front=False  BS|EWC_PB|RL_FORGET|SALUN|FT|L1_SHRINK|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.3574  obj2 0.2775  obj3 0.3459  front=False  BS|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3190  obj2 0.2327  obj3 0.3466  front=False  RL_FORGET|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2560  obj2 0.2515  obj3 0.3474  front=False  NEGGRAD_PLUS|SALUN|FT|EWC_PB|FT|L1_SHRINK
+  obj1 -0.3181  obj2 0.2795  obj3 0.3485  front=False  NEGGRAD_PLUS|RL_FORGET|SALUN|WNOISE|FT|EWC_PB
+  obj1 -0.3600  obj2 0.3275  obj3 0.3489  front=False  BS|FT|L1_SHRINK|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.3301  obj2 0.3278  obj3 0.3493  front=False  FT|EWC_PB|FT|WNOISE|FT|EWC_PB
+  obj1 -0.2501  obj2 0.2685  obj3 0.3498  front=False  BS|L1_SHRINK|EWC_PB|FT|EWC_PB|FT|WNOISE
+  obj1 -0.3739  obj2 0.2869  obj3 0.3527  front=False  RL_FORGET|L1_SHRINK|WNOISE
+  obj1 -0.3125  obj2 0.2049  obj3 0.3532  front=False  RL_FORGET|SALUN|EWC_PB|FT|EWC_PB
+  obj1 -0.2008  obj2 0.1921  obj3 0.3533  front=False  RL_FORGET|WNOISE|RL_FORGET|EWC_PB|FT|EWC_PB
+  obj1 -0.3467  obj2 0.3460  obj3 0.3548  front=False  GA|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3332  obj2 0.2748  obj3 0.3556  front=False  RL_FORGET|L1_SHRINK
+  obj1 -0.3096  obj2 0.3694  obj3 0.3556  front=False  NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2652  obj2 0.2449  obj3 0.3558  front=False  RL_FORGET|NEGGRAD_PLUS|SALUN|RL_FORGET|L1_SHRINK|FT|WNOISE
+  obj1 -0.3243  obj2 0.2119  obj3 0.3574  front=False  RL_FORGET|SALUN|FT|EWC_PB
+  obj1 -0.3224  obj2 0.3216  obj3 0.3602  front=False  BS|L1_SHRINK|RL_FORGET|WNOISE|FT|EWC_PB
+  obj1 -0.3809  obj2 0.3023  obj3 0.3611  front=False  BS|RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.2885  obj2 0.2794  obj3 0.3617  front=False  NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE
+  obj1 -0.2755  obj2 0.2679  obj3 0.3617  front=False  RL_FORGET|EWC_PB|FT|L1_SHRINK
+  obj1 -0.2097  obj2 0.1474  obj3 0.3618  front=False  BS|NEGGRAD_PLUS|EWC_PB|RL_FORGET|EWC_PB
+  obj1 -0.3696  obj2 0.2959  obj3 0.3655  front=False  BS|RL_FORGET|L1_SHRINK|FT|SALUN
+  obj1 -0.3474  obj2 0.2219  obj3 0.3660  front=False  BS|SALUN|RL_FORGET|SALUN|FT|EWC_PB
+  obj1 -0.3661  obj2 0.3712  obj3 0.3668  front=False  BS|L1_SHRINK|FT|SALUN|FT|RL_FORGET|EWC_PB
+  obj1 -0.3070  obj2 0.1843  obj3 0.3670  front=False  RL_FORGET|EWC_PB|EWC_PB|NEGGRAD_PLUS|WFISHER
+  obj1 -0.3211  obj2 0.2714  obj3 0.3686  front=False  WNOISE|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.3143  obj2 0.3108  obj3 0.3690  front=False  NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE
+  obj1 -0.3845  obj2 0.3088  obj3 0.3705  front=False  BS|RL_FORGET|L1_SHRINK|FT|WNOISE
+  obj1 -0.2851  obj2 0.2776  obj3 0.3709  front=False  RL_FORGET|L1_SHRINK
+  obj1 -0.2114  obj2 0.1404  obj3 0.3712  front=False  BS|NEGGRAD_PLUS|EWC_PB|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.3363  obj2 0.3531  obj3 0.3731  front=False  NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE
+  obj1 -0.3009  obj2 0.2622  obj3 0.3748  front=False  GA|L1_SHRINK|RL_FORGET|EWC_PB
+  obj1 -0.3496  obj2 0.3124  obj3 0.3756  front=False  L1_SHRINK|RL_FORGET|FT|EWC_PB|FT|WNOISE
+  obj1 -0.3595  obj2 0.3639  obj3 0.3761  front=False  BS|L1_SHRINK|RL_FORGET|FT|WNOISE|FT|EWC_PB
+  obj1 -0.2005  obj2 0.1509  obj3 0.3813  front=False  RL_FORGET|L1_SHRINK|EWC_PB|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.3472  obj2 0.2549  obj3 0.3814  front=False  SALUN|RL_FORGET|L1_SHRINK
+  obj1 -0.2702  obj2 0.1864  obj3 0.3820  front=False  BS|L1_SHRINK|BS|SALUN|FT|SALUN
+  obj1 -0.3695  obj2 0.3017  obj3 0.3829  front=False  GA|EWC_PB|NEGGRAD_PLUS|EWC_PB|GA|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3318  obj2 0.2679  obj3 0.3830  front=False  GA|L1_SHRINK|RL_FORGET|EWC_PB
+  obj1 -0.3848  obj2 0.4080  obj3 0.3834  front=False  L1_SHRINK|WNOISE|FT|EWC_PB
+  obj1 -0.3749  obj2 0.2729  obj3 0.3835  front=False  NEGGRAD_PLUS|SALUN|RL_FORGET|NEGGRAD_PLUS|WNOISE|FT
+  obj1 -0.3338  obj2 0.3294  obj3 0.3867  front=False  BS|BS|L1_SHRINK|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.3565  obj2 0.2812  obj3 0.3874  front=False  RL_FORGET|WNOISE|FT|EWC_PB
+  obj1 -0.3905  obj2 0.3157  obj3 0.3874  front=False  BS|RL_FORGET|L1_SHRINK|FT|SALUN
+  obj1 -0.2542  obj2 0.2351  obj3 0.3881  front=False  RL_FORGET|L1_SHRINK|BS|WNOISE
+  obj1 -0.3569  obj2 0.3617  obj3 0.3931  front=False  NEGGRAD_PLUS|L1_SHRINK|SALUN|NEGGRAD_PLUS|WNOISE
+  obj1 -0.3604  obj2 0.2854  obj3 0.3936  front=False  RL_FORGET|WNOISE|FT|SALUN
+  obj1 -0.3629  obj2 0.3804  obj3 0.3941  front=False  RL_FORGET|L1_SHRINK|FT|SALUN|RL_FORGET|WNOISE
+  obj1 -0.2383  obj2 0.0518  obj3 0.3951  front=False  GA|SALUN|RL_FORGET|EWC_PB|NEGGRAD_PLUS|EWC_PB|RL_FORGET|WNOISE
+  obj1 -0.3601  obj2 0.3525  obj3 0.3953  front=False  RL_FORGET|L1_SHRINK|BS|WNOISE|FT|EWC_PB
+  obj1 -0.4082  obj2 0.3094  obj3 0.3960  front=False  BS|SALUN|RL_FORGET|EWC_PB|NEGGRAD_PLUS|L1_SHRINK|FT
+  obj1 -0.3721  obj2 0.1138  obj3 0.3965  front=False  FT|SALUN|RL_FORGET|EWC_PB|NEGGRAD_PLUS|FT|EWC_PB
+  obj1 -0.3550  obj2 0.1799  obj3 0.3972  front=False  RL_FORGET|NEGGRAD_PLUS|EWC_PB|FT|EWC_PB
+  obj1 -0.4044  obj2 0.3294  obj3 0.3977  front=False  BS|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3935  obj2 0.4434  obj3 0.3981  front=False  RL_FORGET|L1_SHRINK|FT|FT|WNOISE|FT|SALUN
+  obj1 -0.2720  obj2 0.2281  obj3 0.4015  front=False  BS|RL_FORGET|WNOISE|NEGGRAD_PLUS|EWC_PB|RL_FORGET|EWC_PB
+  obj1 -0.3039  obj2 0.2719  obj3 0.4017  front=False  RL_FORGET|L1_SHRINK|FT|WFISHER
+  obj1 -0.2818  obj2 0.2794  obj3 0.4028  front=False  GA|L1_SHRINK|RL_FORGET|SALUN|FT|EWC_PB
+  obj1 -0.2494  obj2 0.2262  obj3 0.4042  front=False  RL_FORGET|WFISHER|GA|L1_SHRINK
+  obj1 -0.2790  obj2 0.2680  obj3 0.4066  front=False  RL_FORGET|L1_SHRINK|BS|EWC_PB|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.3404  obj2 0.2137  obj3 0.4072  front=False  RL_FORGET|SALUN|NEGGRAD_PLUS|SALUN|FT|EWC_PB
+  obj1 -0.2827  obj2 0.2731  obj3 0.4078  front=False  BS|L1_SHRINK|EWC_PB|FT|WNOISE
+  obj1 -0.1964  obj2 0.1830  obj3 0.4092  front=False  RL_FORGET|EWC_PB|RL_FORGET|SALUN|RL_FORGET
+  obj1 -0.4055  obj2 0.3428  obj3 0.4105  front=False  RL_FORGET|EWC_PB|WNOISE
+  obj1 -0.3973  obj2 0.3249  obj3 0.4112  front=False  RL_FORGET|L1_SHRINK|RL_FORGET|L1_SHRINK|FT|SALUN|FT|WNOISE
+  obj1 -0.3794  obj2 0.3158  obj3 0.4131  front=False  L1_SHRINK|RL_FORGET|SALUN|FT|L1_SHRINK|RL_FORGET|EWC_PB
+  obj1 -0.4084  obj2 0.4200  obj3 0.4132  front=False  L1_SHRINK|RL_FORGET|WNOISE
+  obj1 -0.3456  obj2 0.3668  obj3 0.4143  front=False  FT|SALUN|SALUN|FT|EWC_PB
+  obj1 -0.3983  obj2 0.2810  obj3 0.4144  front=False  RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|RL_FORGET|EWC_PB
+  obj1 -0.4333  obj2 0.4186  obj3 0.4154  front=False  RL_FORGET|L1_SHRINK|FT|WNOISE|FT|EWC_PB
+  obj1 -0.3633  obj2 0.2024  obj3 0.4164  front=False  RL_FORGET|EWC_PB|NEGGRAD_PLUS|SALUN|FT|EWC_PB
+  obj1 -0.4116  obj2 0.2807  obj3 0.4164  front=False  RL_FORGET|L1_SHRINK
+  obj1 -0.4116  obj2 0.2807  obj3 0.4164  front=False  RL_FORGET|L1_SHRINK|EWC_PB
+  obj1 -0.2881  obj2 0.1936  obj3 0.4171  front=False  NEGGRAD_PLUS|EWC_PB|NEGGRAD_PLUS|SALUN|FT|EWC_PB
+  obj1 -0.2219  obj2 0.0761  obj3 0.4181  front=False  RL_FORGET|EWC_PB|NEGGRAD_PLUS|SALUN|FT|WNOISE
+  obj1 -0.4137  obj2 0.4239  obj3 0.4184  front=False  NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2994  obj2 0.2583  obj3 0.4186  front=False  RL_FORGET|SALUN|FT|EWC_PB
+  obj1 -0.3896  obj2 0.2568  obj3 0.4206  front=False  RL_FORGET|RL_FORGET|EWC_PB
+  obj1 -0.3385  obj2 0.3964  obj3 0.4206  front=False  RL_FORGET|EWC_PB|L1_SHRINK|FT|SALUN|FT|EWC_PB
+  obj1 -0.3848  obj2 0.3202  obj3 0.4212  front=False  RL_FORGET|RL_FORGET|SALUN|WNOISE|FT|EWC_PB
+  obj1 -0.4266  obj2 0.4387  obj3 0.4213  front=False  RL_FORGET|L1_SHRINK|FT|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3945  obj2 0.2877  obj3 0.4214  front=True  RL_FORGET|RL_FORGET|L1_SHRINK|RL_FORGET|EWC_PB
+  obj1 -0.2200  obj2 0.1866  obj3 0.4223  front=False  FT|SALUN|BS|EWC_PB|RL_FORGET
+  obj1 -0.4050  obj2 0.2597  obj3 0.4227  front=False  BS|SALUN|RL_FORGET
+  obj1 -0.3901  obj2 0.2834  obj3 0.4247  front=False  BS|RL_FORGET|SALUN|FT|EWC_PB
+  obj1 -0.4108  obj2 0.2911  obj3 0.4248  front=False  RL_FORGET|WNOISE
+  obj1 -0.3300  obj2 0.1113  obj3 0.4253  front=False  RL_FORGET|EWC_PB|NEGGRAD_PLUS|SALUN|FT|EWC_PB
+  obj1 -0.3948  obj2 0.2588  obj3 0.4265  front=False  RL_FORGET
+  obj1 -0.2035  obj2 0.1793  obj3 0.4268  front=False  BS|SALUN|RL_FORGET|WNOISE|FT|WNOISE
+  obj1 -0.4220  obj2 0.3482  obj3 0.4273  front=False  RL_FORGET|SALUN|RL_FORGET|SALUN|FT|WNOISE|RL_FORGET|EWC_PB
+  obj1 -0.3044  obj2 0.2916  obj3 0.4276  front=False  RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2918  obj2 0.2583  obj3 0.4282  front=False  BS|SALUN|RL_FORGET|L1_SHRINK|WNOISE
+  obj1 -0.4242  obj2 0.4465  obj3 0.4283  front=False  FT|FT|L1_SHRINK|RL_FORGET
+  obj1 -0.3891  obj2 0.3977  obj3 0.4292  front=False  RL_FORGET|SALUN|BS|L1_SHRINK|BS|EWC_PB
+  obj1 -0.3517  obj2 0.3255  obj3 0.4314  front=False  BS|BS|WNOISE|FT|WNOISE
+  obj1 -0.4323  obj2 0.3728  obj3 0.4319  front=False  BS|RL_FORGET|SALUN|WNOISE|FT|EWC_PB
+  obj1 -0.2686  obj2 0.2427  obj3 0.4319  front=False  RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|WNOISE
+  obj1 -0.3850  obj2 0.2524  obj3 0.4322  front=False  RL_FORGET|NEGGRAD_PLUS|SALUN|FT|EWC_PB
+  obj1 -0.3961  obj2 0.3969  obj3 0.4325  front=False  RL_FORGET|SALUN|FT|L1_SHRINK|FT|WNOISE
+  obj1 -0.3691  obj2 0.3462  obj3 0.4325  front=False  RL_FORGET|L1_SHRINK|FT|L1_SHRINK
+  obj1 -0.2059  obj2 0.3583  obj3 0.4354  front=False  FT|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3551  obj2 0.3917  obj3 0.4380  front=False  NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3678  obj2 0.2875  obj3 0.4384  front=False  BS|SALUN|SALUN|FT|EWC_PB
+  obj1 -0.3720  obj2 0.3211  obj3 0.4396  front=False  WNOISE|WNOISE
+  obj1 -0.3777  obj2 0.3737  obj3 0.4404  front=False  RL_FORGET|WFISHER|FT|EWC_PB|SALUN|RL_FORGET|EWC_PB
+  obj1 -0.4681  obj2 0.4228  obj3 0.4421  front=False  RL_FORGET|L1_SHRINK|WNOISE|FT|EWC_PB
+  obj1 -0.3300  obj2 0.3043  obj3 0.4434  front=False  RL_FORGET|L1_SHRINK|FT|WNOISE
+  obj1 -0.4438  obj2 0.3386  obj3 0.4449  front=False  BS|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2519  obj2 0.2196  obj3 0.4453  front=False  GA|L1_SHRINK|EWC_PB|SALUN
+  obj1 -0.4473  obj2 0.3882  obj3 0.4468  front=False  RL_FORGET|SALUN|WNOISE|FT|EWC_PB
+  obj1 -0.4018  obj2 0.4908  obj3 0.4474  front=False  NEGGRAD_PLUS|L1_SHRINK|FT|SALUN
+  obj1 -0.4289  obj2 0.3607  obj3 0.4494  front=False  RL_FORGET|RL_FORGET|SALUN|FT|WNOISE|RL_FORGET|EWC_PB
+  obj1 -0.4226  obj2 0.4200  obj3 0.4499  front=False  BS|SALUN|FT|EWC_PB
+  obj1 -0.4537  obj2 0.3574  obj3 0.4551  front=True  RL_FORGET|RL_FORGET|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3554  obj2 0.3297  obj3 0.4560  front=False  EWC_PB|WFISHER|BS|L1_SHRINK
+  obj1 -0.4634  obj2 0.4752  obj3 0.4576  front=False  RL_FORGET|L1_SHRINK|RL_FORGET|L1_SHRINK
+  obj1 -0.3426  obj2 0.1104  obj3 0.4580  front=False  GA|SALUN|BS|SALUN|FT|NEGGRAD_PLUS|EWC_PB|FT|WNOISE
+  obj1 -0.1984  obj2 0.1904  obj3 0.4613  front=False  BS|SALUN|FT|EWC_PB
+  obj1 -0.4921  obj2 0.4970  obj3 0.4614  front=False  RL_FORGET|L1_SHRINK|WNOISE|FT|L1_SHRINK|FT|SALUN
+  obj1 -0.4729  obj2 0.4645  obj3 0.4625  front=False  BS|NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB
+  obj1 -0.3245  obj2 0.3512  obj3 0.4634  front=False  RL_FORGET|SALUN|NEGGRAD_PLUS|SALUN|FT|EWC_PB
+  obj1 -0.3945  obj2 0.4080  obj3 0.4647  front=False  FT|SALUN|RL_FORGET|SALUN
+  obj1 -0.4778  obj2 0.3244  obj3 0.4649  front=False  RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.4764  obj2 0.3760  obj3 0.4652  front=False  RL_FORGET|SALUN|WNOISE|FT|EWC_PB
+  obj1 -0.3957  obj2 0.4116  obj3 0.4659  front=False  FT|RL_FORGET|SALUN
+  obj1 -0.4192  obj2 0.4530  obj3 0.4664  front=False  WFISHER|SALUN|FT|EWC_PB
+  obj1 -0.4223  obj2 0.2909  obj3 0.4685  front=False  RL_FORGET|RL_FORGET|WNOISE
+  obj1 -0.2510  obj2 0.2585  obj3 0.4692  front=False  RL_FORGET|WFISHER|FT|SALUN|RL_FORGET
+  obj1 -0.3991  obj2 0.4118  obj3 0.4702  front=False  FT|SALUN|RL_FORGET|SALUN
+  obj1 -0.2019  obj2 0.2046  obj3 0.4704  front=False  RL_FORGET|EWC_PB|NEGGRAD_PLUS|WNOISE|FT|SALUN
+  obj1 -0.4024  obj2 0.4137  obj3 0.4735  front=False  FT|SALUN|SALUN|RL_FORGET
+  obj1 -0.4699  obj2 0.3302  obj3 0.4739  front=False  RL_FORGET|L1_SHRINK|RL_FORGET|WNOISE
+  obj1 -0.2459  obj2 0.2421  obj3 0.4757  front=False  RL_FORGET|SALUN|EWC_PB|RL_FORGET|FT|EWC_PB
+  obj1 -0.3327  obj2 0.2822  obj3 0.4777  front=False  RL_FORGET|EWC_PB|RL_FORGET|SALUN|RL_FORGET|EWC_PB
+  obj1 -0.4629  obj2 0.3874  obj3 0.4797  front=False  BS|RL_FORGET|SALUN|FT|WNOISE|FT|SALUN
+  obj1 -0.4112  obj2 0.3911  obj3 0.4810  front=False  FT|L1_SHRINK|FT|EWC_PB
+  obj1 -0.2649  obj2 0.2533  obj3 0.4812  front=False  RL_FORGET|SALUN|FT|EWC_PB
+  obj1 -0.4388  obj2 0.4663  obj3 0.4820  front=False  RL_FORGET|L1_SHRINK|FT|L1_SHRINK
+  obj1 -0.4047  obj2 0.4005  obj3 0.4822  front=False  RL_FORGET|L1_SHRINK|RL_FORGET|WNOISE
+  obj1 -0.2552  obj2 0.2538  obj3 0.4826  front=False  RL_FORGET|EWC_PB|RL_FORGET|SALUN|BS|SALUN|EWC_PB
+  obj1 -0.5008  obj2 0.3406  obj3 0.4852  front=False  RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.4562  obj2 0.3699  obj3 0.4887  front=False  GA|L1_SHRINK|NEGGRAD_PLUS|EWC_PB|FT|WNOISE
+  obj1 -0.2236  obj2 0.2179  obj3 0.4891  front=False  EWC_PB|RL_FORGET|SALUN|NEGGRAD_PLUS|EWC_PB
+  obj1 -0.5208  obj2 0.4644  obj3 0.4902  front=False  RL_FORGET|RL_FORGET|L1_SHRINK|WNOISE|FT|EWC_PB
+  obj1 -0.4933  obj2 0.4046  obj3 0.4911  front=False  RL_FORGET|NEGGRAD_PLUS|L1_SHRINK|FT
+  obj1 -0.2818  obj2 0.3826  obj3 0.4914  front=False  NEGGRAD_PLUS|WNOISE|FT|EWC_PB
+  obj1 -0.4190  obj2 0.4280  obj3 0.4935  front=False  FT|SALUN
+  obj1 -0.2312  obj2 0.2220  obj3 0.4938  front=False  BS|SALUN|FT|EWC_PB
+  obj1 -0.4085  obj2 0.2042  obj3 0.4965  front=False  SALUN|RL_FORGET|NEGGRAD_PLUS|SALUN|FT|SALUN
+  obj1 -0.4838  obj2 0.4994  obj3 0.4985  front=False  FT|EWC_PB|FT|WNOISE|FT|EWC_PB
+  obj1 -0.3316  obj2 0.3034  obj3 0.4987  front=False  RL_FORGET|L1_SHRINK|RL_FORGET|WNOISE|FT|WNOISE
+  near-miss (forgets well, utility 0.3-0.5): 0
+  near-miss (keeps utility, forget 0.5-0.8): 0
+
+--- operator usage -------------------------------------------------------------------------------
+  gradient  {'FT': 4362, 'RL_FORGET': 3825, 'NEGGRAD_PLUS': 1911, 'BS': 1787, 'GA': 855}
+  smoothing {'L1_SHRINK': 4229, 'EWC_PB': 3747, 'SALUN': 2568, 'WNOISE': 1631, 'WFISHER': 664}
+  never selected: {'gradient': [], 'smoothing': []}
+
+--- checks ---------------------------------------------------------------------------------------
+  PASS  4. gene-to-ID mapping unchanged               g=[0, 1, 3, 6, 7] s=[1, 2, 4, 5, 6]
+  PASS  3a. no non-selectable operator reachable      blocked ['RL', 'BE', 'AMUN', 'L1_SPARSE', 'FF']
+  FAIL  1. NSGA-II ran without failures               4368/4370 ok
+  PASS  2. no NaN objective values                    nan=0
+  PASS  3b. no non-selectable method executed         used 10 operators
+  PASS  5. all objectives finite                      5050 slots
+  PASS  6. runtime logged per individual              4370 timed
+  PASS  7. cache hit rate reported                    680/5050 = 13.5%
+  PASS  8. Pareto front saved                         50 rows
+  PASS  9. generation history saved                   5050 rows
+  PASS  10. checkpoint unchanged                      67dde6058de6ab83
+
+====================================================================================================
+  slots / evaluated / cached   5050 / 4370 / 680 (13.5%)
+  successes / failures / NaN   4368 / 2 / 0
+  runtime per individual       mean 7.661s  min 2.865s  max 19.939s
+  wall clock                   558.4 min
+  Pareto front / fronts        50 / 1  [50]
+  outputs                      results\nsga2\full_loss_kl
+  CHECKPOINT UNCHANGED         True
+
+RESULT: FAIL
+Pilot complete. Full NSGA-II experiment NOT started.

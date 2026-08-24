@@ -1,0 +1,4372 @@
+{
+  "phase": "7 - NSGA-II pilot",
+  "note": "Pilot run. Larger than the smoke test and large enough to show trade-off structure, but not a converged Pareto front.",
+  "config": {
+    "config_file": "search/nsga2_full.yaml",
+    "dataset": "cifar10",
+    "model": "resnet18",
+    "checkpoint": "cifar10_resnet18_seed42_best.pt",
+    "population_size": 50,
+    "generations": 100,
+    "seed": 42,
+    "crossover_probability": 0.9,
+    "mutation_probability": 0.03333333333333333,
+    "p_active": 0.5,
+    "cache_objectives": true,
+    "objective_mode": "loss_kl",
+    "reference_forget_acc": 0.94921875,
+    "batch_cap": 8,
+    "eval_sizes": {
+      "forget": 512,
+      "retain": 1024,
+      "test": 1024,
+      "mia_nonmember": 512
+    },
+    "n_groups": 6,
+    "n_genes": 30,
+    "gradient_operator_ids": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "smoothing_operator_ids": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "blocked_operators": {
+      "gradient": [
+        "RL",
+        "BE",
+        "AMUN"
+      ],
+      "smoothing": [
+        "L1_SPARSE",
+        "FF"
+      ]
+    }
+  },
+  "counts": {
+    "total_individual_slots": 5050,
+    "individuals_evaluated": 4370,
+    "cache_hits": 680,
+    "cache_hit_rate": 0.1347,
+    "unique_strategies": 4370,
+    "successes": 4368,
+    "failures": 2,
+    "nan_objectives": 0,
+    "generations_run": 100
+  },
+  "pareto": {
+    "pareto_front_size": 50,
+    "population_size": 50,
+    "n_fronts_final": 1,
+    "final_front_sizes": [
+      50
+    ],
+    "fronts_per_generation": [
+      {
+        "generation": 0,
+        "n_fronts": 26,
+        "front_sizes": [
+          17,
+          5,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "generation": 1,
+        "n_fronts": 6,
+        "front_sizes": [
+          33,
+          9,
+          1,
+          1,
+          5,
+          1
+        ]
+      },
+      {
+        "generation": 2,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 3,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 4,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 5,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 6,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 7,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 8,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 9,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 10,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 11,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 12,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 13,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 14,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 15,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 16,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 17,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 18,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 19,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 20,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 21,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 22,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 23,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 24,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 25,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 26,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 27,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 28,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 29,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 30,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 31,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 32,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 33,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 34,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 35,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 36,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 37,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 38,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 39,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 40,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 41,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 42,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 43,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 44,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 45,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 46,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 47,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 48,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 49,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 50,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 51,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 52,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 53,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 54,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 55,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 56,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 57,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 58,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 59,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 60,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 61,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 62,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 63,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 64,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 65,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 66,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 67,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 68,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 69,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 70,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 71,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 72,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 73,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 74,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 75,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 76,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 77,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 78,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 79,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 80,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 81,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 82,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 83,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 84,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 85,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 86,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 87,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 88,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 89,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 90,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 91,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 92,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 93,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 94,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 95,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 96,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 97,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 98,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 99,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      },
+      {
+        "generation": 100,
+        "n_fronts": 1,
+        "front_sizes": [
+          50
+        ]
+      }
+    ],
+    "objectives": {
+      "obj1_forget_acc": {
+        "best": -2.302585,
+        "worst": -0.000763,
+        "median": -1.183415
+      },
+      "obj2_utility_loss": {
+        "best": 0.000847,
+        "worst": 2.293986,
+        "median": 1.162163
+      },
+      "obj3_privacy_leakage": {
+        "best": 0.152419,
+        "worst": 2.395199,
+        "median": 1.16729
+      }
+    },
+    "rank_is_informative": false,
+    "smoke_test_n_fronts": 1
+  },
+  "candidates": {
+    "thresholds": {
+      "f1_max": -0.1873,
+      "f2_max": 0.5,
+      "f3_max": 0.5
+    },
+    "unique_strategies_screened": 4368,
+    "balanced": [
+      {
+        "label": "balanced",
+        "canonical_key": "26991e4b7ef497fe",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.194032,
+        "obj2_utility_loss": 0.147453,
+        "obj3_privacy_leakage": 0.217114,
+        "n_actions": 5,
+        "operators": "RL_FORGET|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 3 2 4 3 1 3 2 0 3 3 4 3 2 2 4 3 5 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f252d8bdc4f78d0c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.207292,
+        "obj2_utility_loss": 0.147858,
+        "obj3_privacy_leakage": 0.217843,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 4 1 4 3 3 4 2 2 3 3 4 0 1 3 4 1 3 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "ef795f3935facbac",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.194771,
+        "obj2_utility_loss": 0.135111,
+        "obj3_privacy_leakage": 0.225153,
+        "n_actions": 3,
+        "operators": "RL_FORGET|L1_SHRINK|WNOISE",
+        "active_groups": "layer3|layer4",
+        "chromosome": "0 0 0 1 1 0 4 1 4 4 1 1 0 4 3 3 2 4 4 1 0 2 0 3 0 3 5 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "dae73769e747a733",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.210787,
+        "obj2_utility_loss": 0.161344,
+        "obj3_privacy_leakage": 0.226293,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|SALUN|NEGGRAD_PLUS|WNOISE",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 4 0 4 2 3 4 3 3 3 0 2 2 2 0 4 0 3 3 3 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f89db0ba894a3978",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.204531,
+        "obj2_utility_loss": 0.157067,
+        "obj3_privacy_leakage": 0.226401,
+        "n_actions": 6,
+        "operators": "BS|SALUN|RL_FORGET|L1_SHRINK|FT|WNOISE",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 4 0 4 2 1 0 3 3 3 4 2 1 0 3 4 0 3 2 4 2 1 0 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "8eb74188c465efd2",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.189187,
+        "obj2_utility_loss": 0.162133,
+        "obj3_privacy_leakage": 0.235693,
+        "n_actions": 6,
+        "operators": "BS|SALUN|FT|L1_SHRINK|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 3 2 4 1 3 0 3 3 0 3 4 1 1 1 1 3 5 2 3 2 0 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "22710db4ded486a4",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.231726,
+        "obj2_utility_loss": 0.163724,
+        "obj3_privacy_leakage": 0.240545,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 4 2 4 1 1 0 3 2 3 3 4 0 1 5 4 5 2 0 3 3 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "493d13d947afc41a",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.189555,
+        "obj2_utility_loss": 0.134884,
+        "obj3_privacy_leakage": 0.242467,
+        "n_actions": 5,
+        "operators": "RL_FORGET|EWC_PB|WNOISE|FT|WFISHER",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 1 4 3 1 0 4 2 4 2 1 0 1 5 4 0 3 0 3 3 1 3 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e839ed5cb28861e3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.189124,
+        "obj2_utility_loss": 0.220562,
+        "obj3_privacy_leakage": 0.24377,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|FT|L1_SHRINK|BS",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 0 0 1 1 2 3 0 4 3 3 4 3 0 1 1 3 2 3 4 3 1 1 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "c1a171137e941d49",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.236907,
+        "obj2_utility_loss": 0.223665,
+        "obj3_privacy_leakage": 0.243935,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|FT|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 3 1 4 1 1 0 2 2 3 3 4 3 1 5 4 1 1 4 3 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "8cb5deb398f4371c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.191423,
+        "obj2_utility_loss": 0.163799,
+        "obj3_privacy_leakage": 0.244267,
+        "n_actions": 6,
+        "operators": "GA|SALUN|FT|WNOISE|RL_FORGET|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 3 2 0 1 4 0 1 0 0 2 4 0 2 5 3 2 2 0 5 3 1 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "52ced1e8e5612197",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.237274,
+        "obj2_utility_loss": 0.166769,
+        "obj3_privacy_leakage": 0.245182,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 4 0 4 4 1 3 3 2 3 2 4 0 1 2 4 5 2 0 3 3 1 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f62a523c80a9edf5",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.223222,
+        "obj2_utility_loss": 0.174357,
+        "obj3_privacy_leakage": 0.246954,
+        "n_actions": 2,
+        "operators": "GA|L1_SHRINK",
+        "active_groups": "layer4",
+        "chromosome": "0 0 0 0 1 0 2 0 4 4 0 1 0 4 3 3 3 0 4 1 2 4 3 3 0 1 2 3 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "67922ed495e76431",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.223491,
+        "obj2_utility_loss": 0.177895,
+        "obj3_privacy_leakage": 0.250582,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|WNOISE",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 2 3 4 4 3 1 4 2 2 3 3 2 1 1 0 4 0 3 0 3 3 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "c0df4ab92d72220b",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.209339,
+        "obj2_utility_loss": 0.231998,
+        "obj3_privacy_leakage": 0.251464,
+        "n_actions": 7,
+        "operators": "RL_FORGET|EWC_PB|FT|L1_SHRINK|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 3 4 1 1 1 4 1 2 3 0 4 2 1 3 3 0 3 2 2 3 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "63ac1e8d523255f8",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.19565,
+        "obj2_utility_loss": 0.136294,
+        "obj3_privacy_leakage": 0.252975,
+        "n_actions": 3,
+        "operators": "BS|RL_FORGET|FT",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 1 0 4 3 1 3 3 2 3 2 4 1 1 5 5 0 5 0 4 5 0 1 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "95c75e184feb8425",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.191307,
+        "obj2_utility_loss": 0.173101,
+        "obj3_privacy_leakage": 0.253372,
+        "n_actions": 3,
+        "operators": "RL_FORGET|FT|WNOISE",
+        "active_groups": "stem|layer4",
+        "chromosome": "1 0 0 0 1 0 4 3 3 0 1 3 1 2 4 2 2 4 2 4 0 5 2 3 0 2 3 0 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a51827f660ce354f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.198685,
+        "obj2_utility_loss": 0.173238,
+        "obj3_privacy_leakage": 0.255035,
+        "n_actions": 2,
+        "operators": "RL_FORGET|WNOISE",
+        "active_groups": "stem|layer4",
+        "chromosome": "1 0 0 0 1 0 4 1 0 4 2 4 2 1 3 4 2 0 4 3 2 4 0 5 0 0 3 3 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "3e58c5c6e81112f0",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.24921,
+        "obj2_utility_loss": 0.173533,
+        "obj3_privacy_leakage": 0.255296,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 1 1 4 3 1 3 2 3 3 3 4 3 1 5 4 1 2 0 1 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "c02379a6a84aea50",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.200073,
+        "obj2_utility_loss": 0.175294,
+        "obj3_privacy_leakage": 0.257015,
+        "n_actions": 4,
+        "operators": "BS|EWC_PB|FT|WNOISE",
+        "active_groups": "stem|layer4",
+        "chromosome": "1 0 0 0 1 0 2 0 0 3 1 1 4 0 3 3 2 4 2 1 3 5 1 4 2 3 2 1 4 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "60264ce4b3d49322",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.239446,
+        "obj2_utility_loss": 0.242316,
+        "obj3_privacy_leakage": 0.257613,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|L1_SHRINK|FT",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 4 0 2 1 1 3 4 3 3 3 4 2 1 3 0 0 2 3 2 2 1 2 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "cd4f6e2aea8f6530",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.252013,
+        "obj2_utility_loss": 0.220154,
+        "obj3_privacy_leakage": 0.257792,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 4 0 4 2 1 3 4 3 3 3 4 0 1 5 2 0 3 2 2 1 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f97e2e7b78a3ebab",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.200953,
+        "obj2_utility_loss": 0.163746,
+        "obj3_privacy_leakage": 0.259742,
+        "n_actions": 4,
+        "operators": "RL_FORGET|BS|L1_SHRINK|FT",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 4 0 2 1 1 0 3 2 3 4 4 3 2 5 1 5 5 0 3 5 1 4 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "9a214bb119140eb5",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.219773,
+        "obj2_utility_loss": 0.186921,
+        "obj3_privacy_leakage": 0.261925,
+        "n_actions": 5,
+        "operators": "RL_FORGET|EWC_PB|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 0 4 4 3 1 4 2 0 4 3 4 0 1 0 3 0 2 2 3 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f052f395b380db3e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.224011,
+        "obj2_utility_loss": 0.144558,
+        "obj3_privacy_leakage": 0.2639,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 3 1 4 3 1 0 2 2 3 3 4 0 2 3 3 1 1 0 3 3 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "25fde3d41e438f85",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.220261,
+        "obj2_utility_loss": 0.142819,
+        "obj3_privacy_leakage": 0.264267,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|EWC_PB|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 1 4 4 4 3 1 0 2 2 3 4 4 0 1 4 3 0 1 0 2 3 1 3 2"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5466ad54586c8b78",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.188174,
+        "obj2_utility_loss": 0.179499,
+        "obj3_privacy_leakage": 0.265093,
+        "n_actions": 5,
+        "operators": "L1_SHRINK|BS|FT|EWC_PB|FT",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 4 1 2 1 1 3 4 3 3 4 3 0 1 1 4 3 3 3 3 2 0 2 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d564f4bd4e703595",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.244436,
+        "obj2_utility_loss": 0.183348,
+        "obj3_privacy_leakage": 0.265141,
+        "n_actions": 5,
+        "operators": "RL_FORGET|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 4 4 4 1 1 4 2 2 3 3 4 3 1 0 4 5 2 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "c52f07dc3bd8a8c6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.267641,
+        "obj2_utility_loss": 0.2132,
+        "obj3_privacy_leakage": 0.26618,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 2 4 2 1 3 1 2 3 3 4 2 1 0 4 0 3 0 4 3 1 1 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "75d839733e27a334",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.271801,
+        "obj2_utility_loss": 0.227436,
+        "obj3_privacy_leakage": 0.266868,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 1 4 3 1 0 4 2 3 2 4 0 1 5 4 0 3 0 3 3 1 3 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "249beff23dbce68a",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.227424,
+        "obj2_utility_loss": 0.191726,
+        "obj3_privacy_leakage": 0.267301,
+        "n_actions": 4,
+        "operators": "GA|WNOISE|RL_FORGET|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 3 4 1 0 4 0 1 2 4 2 4 2 1 5 3 2 5 0 0 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "64767391b28284d5",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.203811,
+        "obj2_utility_loss": 0.183614,
+        "obj3_privacy_leakage": 0.269239,
+        "n_actions": 3,
+        "operators": "WNOISE|BS|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 2 3 4 3 0 2 3 4 2 4 2 4 0 1 5 4 0 2 2 4 2 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f92474b813cb64de",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.221975,
+        "obj2_utility_loss": 0.199672,
+        "obj3_privacy_leakage": 0.269724,
+        "n_actions": 3,
+        "operators": "WFISHER|FT|L1_SHRINK",
+        "active_groups": "layer3|layer4",
+        "chromosome": "0 0 0 1 1 0 4 3 0 4 1 2 0 1 0 1 3 0 1 0 2 0 3 0 3 5 3 3 1 2"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "8998c801ccb437af",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.27922,
+        "obj2_utility_loss": 0.227733,
+        "obj3_privacy_leakage": 0.270213,
+        "n_actions": 6,
+        "operators": "FT|L1_SHRINK|NEGGRAD_PLUS|WNOISE|RL_FORGET|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 1 2 1 3 4 1 1 1 3 2 4 0 1 5 2 1 2 0 2 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "78f691e8522c8a2e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.235861,
+        "obj2_utility_loss": 0.167864,
+        "obj3_privacy_leakage": 0.270493,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|SALUN",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 2 3 4 4 3 1 0 4 2 3 3 0 0 1 5 4 2 3 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "bdba5f95e70eb943",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.195375,
+        "obj2_utility_loss": 0.175889,
+        "obj3_privacy_leakage": 0.271152,
+        "n_actions": 2,
+        "operators": "FT|WNOISE",
+        "active_groups": "layer4",
+        "chromosome": "0 0 0 0 1 0 4 0 3 0 1 0 0 0 0 4 2 4 2 3 1 3 3 5 0 3 2 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "27598f189d869d47",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.217439,
+        "obj2_utility_loss": 0.211003,
+        "obj3_privacy_leakage": 0.271228,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|RL_FORGET|L1_SHRINK",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 3 3 0 4 4 3 0 4 2 2 3 2 4 5 3 0 3 3 3 2 1 0 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f180b9dc1fd15ed3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.279486,
+        "obj2_utility_loss": 0.22757,
+        "obj3_privacy_leakage": 0.271233,
+        "n_actions": 6,
+        "operators": "FT|L1_SHRINK|NEGGRAD_PLUS|WNOISE|RL_FORGET|SALUN",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 1 2 1 3 4 1 1 1 3 2 0 0 1 5 2 1 2 0 2 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "2a27f413c63a79e6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.244246,
+        "obj2_utility_loss": 0.187071,
+        "obj3_privacy_leakage": 0.271538,
+        "n_actions": 6,
+        "operators": "FT|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer2|layer3|fc",
+        "chromosome": "0 0 1 1 0 1 2 3 1 4 1 1 4 1 0 3 2 4 3 2 3 4 5 3 3 3 3 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0dc1c5e13b4744b0",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.235621,
+        "obj2_utility_loss": 0.228516,
+        "obj3_privacy_leakage": 0.27637,
+        "n_actions": 6,
+        "operators": "RL_FORGET|WFISHER|FT|EWC_PB|L1_SHRINK|RL_FORGET",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 3 2 1 1 4 1 3 3 4 3 4 2 0 3 1 0 2 2 4 5 1 2 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "563e660d650d2880",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.273547,
+        "obj2_utility_loss": 0.2045,
+        "obj3_privacy_leakage": 0.277242,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 4 0 4 1 1 0 3 2 3 3 4 3 3 3 3 3 3 0 3 3 1 5 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e10cab8b97461187",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.211856,
+        "obj2_utility_loss": 0.266981,
+        "obj3_privacy_leakage": 0.27793,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|NEGGRAD_PLUS|EWC_PB|FT|WNOISE",
+        "active_groups": "layer2|layer4|fc",
+        "chromosome": "0 0 1 0 1 1 2 1 4 4 3 1 1 0 0 4 4 2 0 4 4 3 3 1 5 2 3 3 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5240edea1f820c48",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.254312,
+        "obj2_utility_loss": 0.239774,
+        "obj3_privacy_leakage": 0.278859,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 0 4 4 4 1 0 1 3 3 3 4 0 2 1 1 1 3 0 4 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "3f73d80db496861e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.227955,
+        "obj2_utility_loss": 0.275736,
+        "obj3_privacy_leakage": 0.279087,
+        "n_actions": 5,
+        "operators": "BS|FT|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 1 1 3 1 0 3 0 3 3 4 3 2 5 3 1 3 0 3 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "85681f02ce742840",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.218363,
+        "obj2_utility_loss": 0.167558,
+        "obj3_privacy_leakage": 0.279805,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|RL_FORGET|EWC_PB|FT|EWC_PB",
+        "active_groups": "layer2|layer3|fc",
+        "chromosome": "0 0 1 1 0 1 2 1 4 4 1 1 0 0 0 4 3 4 0 1 5 2 2 3 0 3 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "449db673fed9d687",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.206053,
+        "obj2_utility_loss": 0.06314,
+        "obj3_privacy_leakage": 0.280987,
+        "n_actions": 6,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|NEGGRAD_PLUS|EWC_PB|RL_FORGET|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 2 0 3 3 4 0 1 3 3 4 4 2 2 1 2 1 5 0 3 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "610fd361b205a73e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.19138,
+        "obj2_utility_loss": 0.175759,
+        "obj3_privacy_leakage": 0.283861,
+        "n_actions": 5,
+        "operators": "BS|NEGGRAD_PLUS|EWC_PB|FT|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 3 2 4 3 1 3 1 0 3 4 4 3 0 2 4 3 5 0 1 3 3 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "8506955197c0c2b6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.254229,
+        "obj2_utility_loss": 0.26787,
+        "obj3_privacy_leakage": 0.28462,
+        "n_actions": 4,
+        "operators": "FT|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 4 2 1 3 1 4 1 2 3 0 4 0 1 1 3 1 3 0 4 1 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7803f7ab36abd455",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.243179,
+        "obj2_utility_loss": 0.1706,
+        "obj3_privacy_leakage": 0.288371,
+        "n_actions": 4,
+        "operators": "BS|RL_FORGET|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 1 0 4 1 1 3 3 2 3 2 4 2 1 5 5 0 5 0 4 3 0 1 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a5dc024eb80956de",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.232914,
+        "obj2_utility_loss": 0.225846,
+        "obj3_privacy_leakage": 0.288804,
+        "n_actions": 4,
+        "operators": "RL_FORGET|GA|WNOISE|L1_SHRINK",
+        "active_groups": "stem|layer2|layer4",
+        "chromosome": "1 0 1 0 1 0 4 1 0 4 4 1 0 0 2 3 3 2 1 2 2 4 0 5 0 3 2 0 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "b88bfece3f6de05c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.208219,
+        "obj2_utility_loss": 0.212353,
+        "obj3_privacy_leakage": 0.290665,
+        "n_actions": 5,
+        "operators": "NEGGRAD_PLUS|SALUN|FT|RL_FORGET|SALUN",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 3 3 2 1 0 4 0 3 4 4 3 0 3 1 1 3 0 5 5 0 2 0 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "45c16e26c68efa8b",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.257748,
+        "obj2_utility_loss": 0.217786,
+        "obj3_privacy_leakage": 0.290824,
+        "n_actions": 6,
+        "operators": "FT|SALUN|NEGGRAD_PLUS|WNOISE|FT|EWC_PB",
+        "active_groups": "layer2|layer4|fc",
+        "chromosome": "0 0 1 0 1 1 4 1 1 3 3 1 1 2 0 4 2 4 1 1 5 5 1 1 5 2 3 0 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e6b706f72a70e5ae",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.238673,
+        "obj2_utility_loss": 0.267288,
+        "obj3_privacy_leakage": 0.290824,
+        "n_actions": 4,
+        "operators": "FT|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 2 0 3 1 3 1 3 0 2 0 0 4 0 2 1 3 1 3 4 4 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "959af794faf83961",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.260055,
+        "obj2_utility_loss": 0.208617,
+        "obj3_privacy_leakage": 0.290975,
+        "n_actions": 2,
+        "operators": "GA|L1_SHRINK",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 4 2 0 1 1 0 3 1 3 0 2 1 1 1 4 2 0 3 4 5 2 1 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e06a675cc83d2985",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.247797,
+        "obj2_utility_loss": 0.18427,
+        "obj3_privacy_leakage": 0.292032,
+        "n_actions": 8,
+        "operators": "BS|SALUN|RL_FORGET|SALUN|FT|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 3 3 4 1 1 0 1 2 0 2 4 2 1 5 4 2 1 3 4 2 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "8503b6cfba0064bb",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.247797,
+        "obj2_utility_loss": 0.18427,
+        "obj3_privacy_leakage": 0.292032,
+        "n_actions": 8,
+        "operators": "BS|SALUN|RL_FORGET|SALUN|FT|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 3 3 4 1 1 0 1 2 0 2 4 2 1 5 4 2 1 1 4 2 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "c89e7f8adb1f3cdb",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.211442,
+        "obj2_utility_loss": 0.175948,
+        "obj3_privacy_leakage": 0.293111,
+        "n_actions": 4,
+        "operators": "FT|L1_SHRINK|FT|WFISHER",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 1 4 3 1 1 0 4 2 0 3 1 1 1 5 4 1 3 0 1 2 1 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "74f857bd36597706",
+        "on_final_front": true,
+        "obj1_forget_acc": -0.260129,
+        "obj2_utility_loss": 0.169355,
+        "obj3_privacy_leakage": 0.294756,
+        "n_actions": 5,
+        "operators": "BS|SALUN|RL_FORGET|FT|SALUN",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 1 4 3 1 0 1 2 4 0 0 3 1 5 4 2 3 1 1 3 0 2 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "1e3f7bc0a96c97dd",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.237421,
+        "obj2_utility_loss": 0.16574,
+        "obj3_privacy_leakage": 0.295667,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|EWC_PB|FT|SALUN",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 4 4 3 1 0 4 2 4 3 0 3 1 5 4 2 3 0 3 2 1 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5b541a5f06906a87",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.233721,
+        "obj2_utility_loss": 0.149124,
+        "obj3_privacy_leakage": 0.295798,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|BS|EWC_PB",
+        "active_groups": "layer3|layer4",
+        "chromosome": "0 0 0 1 1 0 4 3 4 4 2 1 4 1 3 3 4 4 0 1 3 4 1 3 0 4 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "91f8adeba72fd90e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.284426,
+        "obj2_utility_loss": 0.269651,
+        "obj3_privacy_leakage": 0.296511,
+        "n_actions": 6,
+        "operators": "RL_FORGET|EWC_PB|GA|WNOISE|L1_SHRINK|FT",
+        "active_groups": "stem|layer2|layer4|fc",
+        "chromosome": "1 0 1 0 1 1 4 3 0 2 1 1 4 1 2 3 3 4 2 2 3 0 0 2 2 0 2 1 2 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "b7ef94e428c38354",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.195192,
+        "obj2_utility_loss": 0.098956,
+        "obj3_privacy_leakage": 0.296536,
+        "n_actions": 6,
+        "operators": "FT|RL_FORGET|NEGGRAD_PLUS|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 1 4 1 4 3 1 0 2 2 4 0 4 3 1 3 4 1 3 0 5 3 0 5 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a9ad438cf4f3bea3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.262568,
+        "obj2_utility_loss": 0.173209,
+        "obj3_privacy_leakage": 0.297325,
+        "n_actions": 4,
+        "operators": "RL_FORGET|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 3 4 1 1 0 3 0 2 0 4 0 2 1 5 0 2 0 2 3 0 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7ba664642e48cbbd",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.205561,
+        "obj2_utility_loss": 0.121255,
+        "obj3_privacy_leakage": 0.297953,
+        "n_actions": 1,
+        "operators": "RL_FORGET",
+        "active_groups": "layer3",
+        "chromosome": "0 0 0 1 0 0 4 4 1 4 3 1 1 1 2 0 1 4 0 1 5 4 2 5 0 3 5 0 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "3d22056fffb01b98",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.20414,
+        "obj2_utility_loss": 0.120444,
+        "obj3_privacy_leakage": 0.298301,
+        "n_actions": 2,
+        "operators": "RL_FORGET|SALUN",
+        "active_groups": "layer3",
+        "chromosome": "0 0 0 1 0 0 2 2 4 4 3 2 0 2 2 0 2 2 0 2 1 4 1 5 2 5 3 1 0 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0f1ef186a06e7b03",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.290597,
+        "obj2_utility_loss": 0.282015,
+        "obj3_privacy_leakage": 0.299259,
+        "n_actions": 7,
+        "operators": "RL_FORGET|EWC_PB|GA|L1_SHRINK|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 4 2 0 1 1 4 4 0 3 0 4 2 1 1 4 0 3 2 3 2 3 2 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "47209a8b906a7103",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.246038,
+        "obj2_utility_loss": 0.304211,
+        "obj3_privacy_leakage": 0.299769,
+        "n_actions": 6,
+        "operators": "FT|SALUN|FT|SALUN|NEGGRAD_PLUS|SALUN",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 1 2 0 1 1 3 3 3 4 0 0 0 3 1 3 3 4 3 5 2 1 1 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f56960df55b45f7c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.259574,
+        "obj2_utility_loss": 0.173822,
+        "obj3_privacy_leakage": 0.30217,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|EWC_PB|FT|WNOISE",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 4 1 4 3 1 0 4 2 3 4 2 3 1 3 3 0 1 0 2 3 1 3 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5a5958f77f23b8d0",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.274937,
+        "obj2_utility_loss": 0.292751,
+        "obj3_privacy_leakage": 0.302496,
+        "n_actions": 5,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 4 0 3 1 1 4 4 3 3 0 4 1 2 0 2 0 3 2 4 1 3 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "dc7c3af15f4ed8cf",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.281286,
+        "obj2_utility_loss": 0.179578,
+        "obj3_privacy_leakage": 0.303045,
+        "n_actions": 6,
+        "operators": "BS|SALUN|RL_FORGET|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 0 4 2 1 0 4 2 0 3 4 3 1 1 4 5 2 3 4 3 1 1 2"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7982c06e78ca235f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.266368,
+        "obj2_utility_loss": 0.190389,
+        "obj3_privacy_leakage": 0.303402,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|SALUN|FT|SALUN",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 1 4 3 1 0 3 2 0 3 0 3 2 5 4 1 3 0 3 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "b4a9766e6b6b980f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.308111,
+        "obj2_utility_loss": 0.282346,
+        "obj3_privacy_leakage": 0.304198,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|FT|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 3 1 4 1 1 1 1 1 3 2 4 0 3 2 2 1 1 1 4 1 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "632e9169515a8030",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.206386,
+        "obj2_utility_loss": 0.175637,
+        "obj3_privacy_leakage": 0.304326,
+        "n_actions": 8,
+        "operators": "RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB|FT|WNOISE",
+        "active_groups": "layer2|layer3|layer4|fc",
+        "chromosome": "0 0 1 1 1 1 2 4 4 4 1 1 1 1 0 3 4 2 3 1 5 3 1 2 5 2 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "debf7a29206a0a68",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.267205,
+        "obj2_utility_loss": 0.194761,
+        "obj3_privacy_leakage": 0.305484,
+        "n_actions": 4,
+        "operators": "BS|RL_FORGET|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 2 4 0 1 4 2 3 2 3 4 3 3 2 4 3 5 0 3 3 0 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "939e15463c6033d5",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.272782,
+        "obj2_utility_loss": 0.189597,
+        "obj3_privacy_leakage": 0.305644,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 4 4 4 3 1 1 2 2 3 4 4 2 1 4 3 1 1 0 3 3 1 4 2"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "3ce68d00dfac700d",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.271105,
+        "obj2_utility_loss": 0.226468,
+        "obj3_privacy_leakage": 0.309508,
+        "n_actions": 4,
+        "operators": "GA|SALUN|NEGGRAD_PLUS|WNOISE",
+        "active_groups": "stem|layer3|layer4",
+        "chromosome": "1 0 0 1 1 0 2 1 1 0 3 1 4 2 2 0 2 1 0 2 3 4 1 2 0 2 2 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "9e7ac56e1181ffc4",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.335938,
+        "obj2_utility_loss": 0.265516,
+        "obj3_privacy_leakage": 0.311202,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|WNOISE|FT|WFISHER",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 1 4 3 1 0 4 2 3 2 1 0 3 5 4 0 3 0 1 3 1 3 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a28436cb52680f8b",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.199502,
+        "obj2_utility_loss": 0.132592,
+        "obj3_privacy_leakage": 0.31186,
+        "n_actions": 4,
+        "operators": "RL_FORGET|WNOISE|FT|WNOISE",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 2 3 1 4 3 1 0 4 0 2 3 2 0 1 5 3 2 1 0 2 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f75a594e6ff67e29",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.292438,
+        "obj2_utility_loss": 0.270302,
+        "obj3_privacy_leakage": 0.313596,
+        "n_actions": 6,
+        "operators": "BS|L1_SHRINK|BS|L1_SHRINK|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 0 4 3 2 3 3 4 3 3 3 4 2 1 3 4 2 3 2 4 2 1 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "883f4bbdaa74167a",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.301204,
+        "obj2_utility_loss": 0.304896,
+        "obj3_privacy_leakage": 0.314225,
+        "n_actions": 4,
+        "operators": "GA|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 4 2 0 1 1 4 3 1 3 0 4 1 1 1 4 2 3 3 3 3 3 1 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d0c3ef33eaa0cb31",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.307649,
+        "obj2_utility_loss": 0.209825,
+        "obj3_privacy_leakage": 0.314525,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 1 4 3 1 0 1 2 3 0 4 3 1 4 4 0 1 0 0 3 1 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f291bf7b3a507f0a",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.225493,
+        "obj2_utility_loss": 0.232848,
+        "obj3_privacy_leakage": 0.315556,
+        "n_actions": 4,
+        "operators": "BS|WNOISE|FT|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 0 3 4 0 2 1 4 2 0 0 2 4 3 4 5 4 2 3 0 1 2 3 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "539e739e6d417a9f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.243571,
+        "obj2_utility_loss": 0.231552,
+        "obj3_privacy_leakage": 0.315814,
+        "n_actions": 4,
+        "operators": "RL_FORGET|WFISHER|FT|WNOISE",
+        "active_groups": "stem|layer4",
+        "chromosome": "1 0 0 0 1 0 4 3 4 0 1 1 1 4 4 3 2 4 3 2 2 4 2 3 1 4 3 0 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "152b306e43476b0d",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.227107,
+        "obj2_utility_loss": 0.184032,
+        "obj3_privacy_leakage": 0.31593,
+        "n_actions": 5,
+        "operators": "BS|SALUN|FT|FT|SALUN",
+        "active_groups": "layer2|layer4|fc",
+        "chromosome": "0 0 1 0 1 1 4 4 2 4 1 1 4 2 0 1 3 0 0 2 3 0 3 2 3 3 3 3 0 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "2600e51f8ad89493",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.256621,
+        "obj2_utility_loss": 0.252009,
+        "obj3_privacy_leakage": 0.315998,
+        "n_actions": 5,
+        "operators": "GA|EWC_PB|L1_SHRINK|FT|L1_SHRINK",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 3 3 0 3 1 3 2 3 4 3 3 2 1 1 1 0 2 0 3 1 1 1 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "569022e8a1c8bced",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.238252,
+        "obj2_utility_loss": 0.269277,
+        "obj3_privacy_leakage": 0.316051,
+        "n_actions": 5,
+        "operators": "FT|EWC_PB|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 3 1 1 1 1 0 1 0 4 0 4 0 2 3 3 0 2 0 4 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d7e0d8c61ab984b7",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.272367,
+        "obj2_utility_loss": 0.23495,
+        "obj3_privacy_leakage": 0.317674,
+        "n_actions": 3,
+        "operators": "RL_FORGET|SALUN|WNOISE",
+        "active_groups": "layer2|layer4",
+        "chromosome": "0 0 1 0 1 0 4 3 4 0 3 1 0 2 0 2 2 4 4 0 2 3 0 2 0 2 2 0 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "273fcef16b56e7c6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.236981,
+        "obj2_utility_loss": 0.143378,
+        "obj3_privacy_leakage": 0.318505,
+        "n_actions": 4,
+        "operators": "RL_FORGET|EWC_PB|NEGGRAD_PLUS|WFISHER",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 4 4 4 0 3 4 2 3 4 3 1 0 1 5 4 0 3 0 3 0 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "b05cd78b8949a407",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.23012,
+        "obj2_utility_loss": 0.233727,
+        "obj3_privacy_leakage": 0.319524,
+        "n_actions": 6,
+        "operators": "GA|EWC_PB|BS|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 0 3 3 0 2 1 4 4 0 3 2 4 2 4 5 4 2 3 1 2 2 0 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "88d3df7a92da9e0f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.300288,
+        "obj2_utility_loss": 0.239172,
+        "obj3_privacy_leakage": 0.320831,
+        "n_actions": 7,
+        "operators": "NEGGRAD_PLUS|EWC_PB|RL_FORGET|EWC_PB|WNOISE|FT|WFISHER",
+        "active_groups": "layer1|layer3|layer4|fc",
+        "chromosome": "0 1 0 1 1 1 2 3 2 4 3 1 0 4 2 4 2 1 4 1 5 4 0 3 5 1 3 3 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e4ba1b01f228e5a7",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.24692,
+        "obj2_utility_loss": 0.137381,
+        "obj3_privacy_leakage": 0.322174,
+        "n_actions": 5,
+        "operators": "RL_FORGET|SALUN|RL_FORGET|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer1|layer3|fc",
+        "chromosome": "1 1 0 1 0 1 4 4 0 4 4 3 0 0 2 3 3 4 3 0 2 4 5 2 0 3 3 0 4 2"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "17b8f0428d87c134",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.212667,
+        "obj2_utility_loss": 0.186466,
+        "obj3_privacy_leakage": 0.322177,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|BS|SALUN|FT|WNOISE",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 1 4 4 2 1 3 1 0 3 0 2 4 1 4 2 2 5 5 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5ede09a6a4932d7b",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.307329,
+        "obj2_utility_loss": 0.215759,
+        "obj3_privacy_leakage": 0.323437,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 3 1 4 1 1 0 1 2 3 0 4 3 2 5 4 2 1 5 1 3 1 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "000509ecb1e97a47",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.271126,
+        "obj2_utility_loss": 0.193131,
+        "obj3_privacy_leakage": 0.323564,
+        "n_actions": 3,
+        "operators": "RL_FORGET|FT|L1_SHRINK",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 3 1 4 3 1 0 4 2 3 3 3 0 1 5 4 0 1 0 3 2 0 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "fa6ce038808ff385",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.294314,
+        "obj2_utility_loss": 0.313887,
+        "obj3_privacy_leakage": 0.323795,
+        "n_actions": 4,
+        "operators": "GA|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 3 2 0 1 1 4 1 1 3 0 4 1 1 0 1 0 3 2 3 3 3 1 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "069b0c440287ce0d",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.284863,
+        "obj2_utility_loss": 0.18271,
+        "obj3_privacy_leakage": 0.324011,
+        "n_actions": 2,
+        "operators": "RL_FORGET|L1_SHRINK",
+        "active_groups": "layer3",
+        "chromosome": "0 0 0 1 0 0 4 4 4 4 3 4 0 2 1 3 2 2 3 1 3 3 0 2 0 4 2 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e5994bcd8d70ac51",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.257472,
+        "obj2_utility_loss": 0.244984,
+        "obj3_privacy_leakage": 0.324072,
+        "n_actions": 5,
+        "operators": "SALUN|BS|L1_SHRINK|FT|WNOISE",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 0 4 3 2 1 0 0 3 2 3 2 0 1 5 4 2 1 5 4 3 3 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7b07f6a7fe96a03c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.292277,
+        "obj2_utility_loss": 0.242451,
+        "obj3_privacy_leakage": 0.326022,
+        "n_actions": 7,
+        "operators": "GA|EWC_PB|RL_FORGET|WNOISE|SALUN|FT|WNOISE",
+        "active_groups": "stem|layer1|layer3|layer4|fc",
+        "chromosome": "1 1 0 1 1 1 1 0 1 4 3 1 0 4 3 2 0 2 0 1 5 3 0 3 0 4 2 3 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "c934d5039efd19ea",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.310364,
+        "obj2_utility_loss": 0.312245,
+        "obj3_privacy_leakage": 0.328504,
+        "n_actions": 3,
+        "operators": "L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 2 4 4 4 3 1 0 2 2 3 3 4 2 2 4 3 0 2 0 2 3 3 3 2"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7167fe19ee5aca6d",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.207446,
+        "obj2_utility_loss": 0.180449,
+        "obj3_privacy_leakage": 0.329552,
+        "n_actions": 5,
+        "operators": "BS|NEGGRAD_PLUS|WNOISE|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 1 0 0 3 3 4 3 0 3 2 4 1 3 1 4 3 3 0 3 5 1 5 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "6c8fdaa4ffaa680b",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.303895,
+        "obj2_utility_loss": 0.263925,
+        "obj3_privacy_leakage": 0.330315,
+        "n_actions": 5,
+        "operators": "RL_FORGET|EWC_PB|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 1 4 1 1 0 1 1 4 2 4 0 2 3 4 0 5 2 0 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "585b7c75229505d3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.273472,
+        "obj2_utility_loss": 0.25643,
+        "obj3_privacy_leakage": 0.331121,
+        "n_actions": 6,
+        "operators": "BS|EWC_PB|FT|SALUN|RL_FORGET|L1_SHRINK",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 0 3 0 1 4 4 3 4 4 0 3 3 0 1 4 3 5 4 3 4 0 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "3a63b8c66b21cddb",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.240853,
+        "obj2_utility_loss": 0.153356,
+        "obj3_privacy_leakage": 0.331964,
+        "n_actions": 3,
+        "operators": "SALUN|RL_FORGET|WNOISE",
+        "active_groups": "stem|layer3",
+        "chromosome": "1 0 0 1 0 0 4 3 0 4 3 4 0 2 1 2 3 2 0 2 2 4 2 3 2 5 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "21c5c6a9ef71c2cd",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.314255,
+        "obj2_utility_loss": 0.336342,
+        "obj3_privacy_leakage": 0.333173,
+        "n_actions": 4,
+        "operators": "GA|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 4 1 0 3 1 3 2 2 3 3 4 3 1 3 1 5 2 0 5 3 3 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "1ea0d3700f7f33a4",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.293028,
+        "obj2_utility_loss": 0.283491,
+        "obj3_privacy_leakage": 0.334311,
+        "n_actions": 3,
+        "operators": "RL_FORGET|RL_FORGET|L1_SHRINK",
+        "active_groups": "stem|layer4",
+        "chromosome": "1 0 0 0 1 0 4 0 1 4 4 4 0 0 3 4 3 2 4 1 1 1 1 5 0 4 2 0 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "eaece43f58eb9243",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.319526,
+        "obj2_utility_loss": 0.223574,
+        "obj3_privacy_leakage": 0.335151,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 3 1 4 1 1 0 1 2 3 0 4 3 2 5 4 2 1 1 1 3 1 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "54598d8d9f8cd45a",
+        "on_final_front": true,
+        "obj1_forget_acc": -0.346576,
+        "obj2_utility_loss": 0.271152,
+        "obj3_privacy_leakage": 0.335219,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 1 4 3 1 0 1 2 3 0 4 3 1 5 4 2 3 0 1 3 1 3 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "72c64b694d0d4be3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.216656,
+        "obj2_utility_loss": 0.134834,
+        "obj3_privacy_leakage": 0.335403,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|EWC_PB|FT|SALUN",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 1 4 3 1 0 3 2 4 3 0 3 2 2 2 1 3 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "142816f953da88a3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.257988,
+        "obj2_utility_loss": 0.196832,
+        "obj3_privacy_leakage": 0.338622,
+        "n_actions": 8,
+        "operators": "FT|WFISHER|BS|EWC_PB|FT|SALUN|NEGGRAD_PLUS|SALUN",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 1 3 0 2 1 3 1 3 4 4 0 0 1 4 3 1 2 3 5 2 1 1 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d227dccd84752c34",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.323512,
+        "obj2_utility_loss": 0.277845,
+        "obj3_privacy_leakage": 0.339117,
+        "n_actions": 5,
+        "operators": "RL_FORGET|EWC_PB|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 4 4 0 1 4 1 0 4 2 4 0 2 3 4 0 3 2 4 5 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7cf1eac7f245da58",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.203773,
+        "obj2_utility_loss": 0.208311,
+        "obj3_privacy_leakage": 0.34016,
+        "n_actions": 2,
+        "operators": "RL_FORGET|L1_SHRINK",
+        "active_groups": "layer4",
+        "chromosome": "0 0 0 0 1 0 2 1 0 0 4 4 3 1 1 4 3 4 1 0 2 1 2 4 2 1 5 1 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0fc355823e047f15",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.19667,
+        "obj2_utility_loss": 0.175976,
+        "obj3_privacy_leakage": 0.343773,
+        "n_actions": 5,
+        "operators": "BS|SALUN|BS|FT|WNOISE",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 2 2 2 2 1 0 4 0 2 4 2 3 0 3 1 3 3 2 4 0 1 0 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "48601cc8689b1b8c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.232186,
+        "obj2_utility_loss": 0.178862,
+        "obj3_privacy_leakage": 0.344843,
+        "n_actions": 6,
+        "operators": "GA|EWC_PB|NEGGRAD_PLUS|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 0 0 0 3 1 0 3 3 4 2 4 2 2 3 4 3 3 0 2 3 1 5 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "71bdcfe0e9605bd6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.335682,
+        "obj2_utility_loss": 0.275042,
+        "obj3_privacy_leakage": 0.345374,
+        "n_actions": 8,
+        "operators": "BS|EWC_PB|RL_FORGET|SALUN|FT|L1_SHRINK|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 3 2 4 1 3 4 1 3 0 3 4 2 1 1 1 3 5 2 3 2 1 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "712a66ac344cb732",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.35742,
+        "obj2_utility_loss": 0.2775,
+        "obj3_privacy_leakage": 0.345858,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 4 4 4 3 1 4 2 2 3 3 4 3 3 3 4 3 3 0 3 3 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "16957081c16ceb7f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.318999,
+        "obj2_utility_loss": 0.232651,
+        "obj3_privacy_leakage": 0.346577,
+        "n_actions": 5,
+        "operators": "RL_FORGET|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 3 1 4 1 1 0 1 2 3 1 4 3 1 5 4 5 1 0 1 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "497c4dccf324d7e1",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.25604,
+        "obj2_utility_loss": 0.251537,
+        "obj3_privacy_leakage": 0.347377,
+        "n_actions": 6,
+        "operators": "NEGGRAD_PLUS|SALUN|FT|EWC_PB|FT|L1_SHRINK",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 3 4 0 0 1 1 0 4 0 3 4 3 2 1 1 4 3 3 4 2 2 1 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "661e9a97a6f31838",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.318079,
+        "obj2_utility_loss": 0.279526,
+        "obj3_privacy_leakage": 0.348515,
+        "n_actions": 6,
+        "operators": "NEGGRAD_PLUS|RL_FORGET|SALUN|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 3 3 1 4 2 1 0 1 3 0 2 4 5 2 5 4 0 5 0 1 3 1 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "c69e8e3a054381f5",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.360041,
+        "obj2_utility_loss": 0.327513,
+        "obj3_privacy_leakage": 0.348897,
+        "n_actions": 5,
+        "operators": "BS|FT|L1_SHRINK|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 1 0 4 1 3 3 3 3 3 3 4 3 1 3 4 3 2 0 3 3 3 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7ea8b8384aecf158",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.330117,
+        "obj2_utility_loss": 0.327778,
+        "obj3_privacy_leakage": 0.349267,
+        "n_actions": 6,
+        "operators": "FT|EWC_PB|FT|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 2 4 1 1 1 0 1 1 4 2 4 2 1 5 3 2 2 0 2 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "aaffd6f8ded359f5",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.250106,
+        "obj2_utility_loss": 0.268461,
+        "obj3_privacy_leakage": 0.349777,
+        "n_actions": 7,
+        "operators": "BS|L1_SHRINK|EWC_PB|FT|EWC_PB|FT|WNOISE",
+        "active_groups": "stem|layer1|layer4|fc",
+        "chromosome": "1 1 0 0 1 1 2 3 4 0 1 1 3 4 4 3 4 2 3 0 2 3 2 4 3 4 2 5 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "b3776ea45866ac39",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.373882,
+        "obj2_utility_loss": 0.286857,
+        "obj3_privacy_leakage": 0.352704,
+        "n_actions": 3,
+        "operators": "RL_FORGET|L1_SHRINK|WNOISE",
+        "active_groups": "stem|layer3|layer4",
+        "chromosome": "1 0 0 1 1 0 4 4 1 4 3 1 0 2 2 3 2 4 0 2 5 3 0 2 0 5 2 1 3 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "39d2bbfb327df5fd",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.312475,
+        "obj2_utility_loss": 0.204895,
+        "obj3_privacy_leakage": 0.353212,
+        "n_actions": 5,
+        "operators": "RL_FORGET|SALUN|EWC_PB|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 3 1 4 3 1 0 2 2 0 4 4 0 1 5 5 0 1 4 4 4 1 3 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "14e2df5861bc80e5",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.200848,
+        "obj2_utility_loss": 0.192088,
+        "obj3_privacy_leakage": 0.353294,
+        "n_actions": 6,
+        "operators": "RL_FORGET|WNOISE|RL_FORGET|EWC_PB|FT|EWC_PB",
+        "active_groups": "layer2|layer4|fc",
+        "chromosome": "0 0 1 0 1 1 2 3 4 1 4 1 0 1 2 0 4 4 0 2 5 5 1 3 0 1 2 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "1e0ca385e5008ca7",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.346672,
+        "obj2_utility_loss": 0.345951,
+        "obj3_privacy_leakage": 0.354786,
+        "n_actions": 4,
+        "operators": "GA|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 3 2 0 2 1 4 2 1 3 3 4 4 4 1 4 0 3 2 3 3 3 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "792a7c239e4b6796",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.333213,
+        "obj2_utility_loss": 0.274823,
+        "obj3_privacy_leakage": 0.355625,
+        "n_actions": 2,
+        "operators": "RL_FORGET|L1_SHRINK",
+        "active_groups": "layer3|layer4",
+        "chromosome": "0 0 0 1 1 0 4 3 1 4 3 4 0 1 3 3 3 4 3 3 5 3 0 5 5 3 3 0 2 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "04ac271794e4f59a",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.309594,
+        "obj2_utility_loss": 0.36943,
+        "obj3_privacy_leakage": 0.355635,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 3 4 0 3 1 0 3 3 4 3 4 1 1 5 3 3 2 2 4 2 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "ab8125ed6db6bc13",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.265184,
+        "obj2_utility_loss": 0.244878,
+        "obj3_privacy_leakage": 0.355812,
+        "n_actions": 7,
+        "operators": "RL_FORGET|NEGGRAD_PLUS|SALUN|RL_FORGET|L1_SHRINK|FT|WNOISE",
+        "active_groups": "stem|layer1|layer4|fc",
+        "chromosome": "1 1 0 0 1 1 4 3 2 0 4 1 0 0 3 3 3 2 4 1 1 0 1 5 0 3 2 4 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "9f0235ffcf87aab8",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.32428,
+        "obj2_utility_loss": 0.211855,
+        "obj3_privacy_leakage": 0.357371,
+        "n_actions": 4,
+        "operators": "RL_FORGET|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 0 1 4 3 1 0 4 2 0 0 4 2 1 5 5 0 1 1 2 3 0 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "12995281ca4fc4f5",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.32243,
+        "obj2_utility_loss": 0.321561,
+        "obj3_privacy_leakage": 0.360224,
+        "n_actions": 6,
+        "operators": "BS|L1_SHRINK|RL_FORGET|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 0 2 3 4 1 3 1 3 0 2 4 1 1 2 4 1 3 2 3 2 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "1bdeb30cccae0363",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.380947,
+        "obj2_utility_loss": 0.302284,
+        "obj3_privacy_leakage": 0.361135,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 4 4 4 3 3 4 2 2 3 3 4 3 1 0 4 0 3 0 3 3 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "961c6ff38b2d489b",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.288477,
+        "obj2_utility_loss": 0.279402,
+        "obj3_privacy_leakage": 0.361674,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 0 4 3 3 1 0 4 3 2 3 2 0 1 5 4 3 3 5 4 2 3 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "064478b7cc412ecc",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.275519,
+        "obj2_utility_loss": 0.267874,
+        "obj3_privacy_leakage": 0.361684,
+        "n_actions": 4,
+        "operators": "RL_FORGET|EWC_PB|FT|L1_SHRINK",
+        "active_groups": "stem|fc",
+        "chromosome": "1 0 0 0 0 1 4 4 0 0 2 1 4 0 1 3 3 3 3 1 3 1 3 2 4 3 3 1 1 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "83b10170b6fca06c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.209653,
+        "obj2_utility_loss": 0.14745,
+        "obj3_privacy_leakage": 0.361778,
+        "n_actions": 5,
+        "operators": "BS|NEGGRAD_PLUS|EWC_PB|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 3 2 4 3 4 3 1 2 4 4 4 2 3 5 3 3 5 0 0 3 0 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a6e8920b032072eb",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.369599,
+        "obj2_utility_loss": 0.295862,
+        "obj3_privacy_leakage": 0.365539,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|L1_SHRINK|FT|SALUN",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 1 4 3 1 0 3 2 3 3 0 3 2 5 4 1 3 0 3 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "57666c9cff4af748",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.347394,
+        "obj2_utility_loss": 0.221927,
+        "obj3_privacy_leakage": 0.365997,
+        "n_actions": 6,
+        "operators": "BS|SALUN|RL_FORGET|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 3 1 4 3 1 0 2 3 4 0 4 3 2 5 4 0 1 4 4 3 0 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5831a4f0901167d7",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.366111,
+        "obj2_utility_loss": 0.37116,
+        "obj3_privacy_leakage": 0.366783,
+        "n_actions": 7,
+        "operators": "BS|L1_SHRINK|FT|SALUN|FT|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 3 0 1 1 4 3 3 4 0 0 4 3 2 1 1 3 3 4 3 2 1 0 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "6dca57236a71d462",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.306983,
+        "obj2_utility_loss": 0.184261,
+        "obj3_privacy_leakage": 0.367049,
+        "n_actions": 5,
+        "operators": "RL_FORGET|EWC_PB|EWC_PB|NEGGRAD_PLUS|WFISHER",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 0 4 4 0 3 3 4 2 4 4 1 0 1 5 4 0 3 0 4 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "2a6cac411fc75a38",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.321064,
+        "obj2_utility_loss": 0.271399,
+        "obj3_privacy_leakage": 0.368614,
+        "n_actions": 3,
+        "operators": "WNOISE|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 2 1 0 4 2 3 3 4 2 3 2 4 2 1 0 4 0 2 0 3 3 1 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "871a08333242e9f6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.31428,
+        "obj2_utility_loss": 0.310846,
+        "obj3_privacy_leakage": 0.368993,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 3 4 3 3 1 0 1 3 4 3 2 0 1 5 3 3 2 5 2 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "b6c78b10231650be",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.384526,
+        "obj2_utility_loss": 0.308776,
+        "obj3_privacy_leakage": 0.370462,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|L1_SHRINK|FT|WNOISE",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 4 4 4 3 1 0 2 1 3 3 2 3 1 3 4 3 3 0 3 3 1 5 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "2bf91a49bd4fc4af",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.285102,
+        "obj2_utility_loss": 0.277585,
+        "obj3_privacy_leakage": 0.370908,
+        "n_actions": 2,
+        "operators": "RL_FORGET|L1_SHRINK",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 2 4 0 0 2 4 0 2 1 3 4 3 2 0 1 4 0 3 2 2 2 1 0 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0a62d9e9e5104cc1",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.211392,
+        "obj2_utility_loss": 0.140357,
+        "obj3_privacy_leakage": 0.371197,
+        "n_actions": 5,
+        "operators": "BS|NEGGRAD_PLUS|EWC_PB|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 2 2 4 3 3 0 4 3 3 4 4 2 1 3 4 3 5 0 3 3 1 3 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e89a7c14356d2958",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.336274,
+        "obj2_utility_loss": 0.353052,
+        "obj3_privacy_leakage": 0.373144,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|WNOISE",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 4 0 3 3 1 0 4 1 3 3 2 0 1 5 1 1 3 0 4 3 3 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0a2f322471424045",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.300873,
+        "obj2_utility_loss": 0.262239,
+        "obj3_privacy_leakage": 0.374816,
+        "n_actions": 4,
+        "operators": "GA|L1_SHRINK|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 0 0 0 4 1 1 3 1 3 3 0 4 3 1 4 1 5 0 3 3 2 0 1 2"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "477aad22e40944d1",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.349556,
+        "obj2_utility_loss": 0.312418,
+        "obj3_privacy_leakage": 0.375629,
+        "n_actions": 6,
+        "operators": "L1_SHRINK|RL_FORGET|FT|EWC_PB|FT|WNOISE",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 4 1 4 1 1 3 1 2 3 4 2 0 1 1 5 3 3 3 3 2 0 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "500f48682769b0ad",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.359475,
+        "obj2_utility_loss": 0.36385,
+        "obj3_privacy_leakage": 0.376072,
+        "n_actions": 7,
+        "operators": "BS|L1_SHRINK|RL_FORGET|FT|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 0 0 4 1 1 3 2 3 1 2 4 2 1 1 5 3 4 4 3 2 0 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0dde93127d731a16",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.20048,
+        "obj2_utility_loss": 0.150872,
+        "obj3_privacy_leakage": 0.381258,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|EWC_PB|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer2|fc",
+        "chromosome": "1 0 1 0 0 1 4 4 4 4 1 3 3 2 4 0 3 4 3 2 0 3 0 5 3 2 5 4 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0265d6522c063486",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.347249,
+        "obj2_utility_loss": 0.254915,
+        "obj3_privacy_leakage": 0.38136,
+        "n_actions": 3,
+        "operators": "SALUN|RL_FORGET|L1_SHRINK",
+        "active_groups": "stem|layer3",
+        "chromosome": "1 0 0 1 0 0 2 3 1 4 1 2 0 4 2 3 3 1 0 2 1 4 1 3 2 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d45b57c4b74c390a",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.270217,
+        "obj2_utility_loss": 0.186376,
+        "obj3_privacy_leakage": 0.381992,
+        "n_actions": 6,
+        "operators": "BS|L1_SHRINK|BS|SALUN|FT|SALUN",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 1 1 2 2 1 3 3 0 3 0 0 3 0 1 5 2 2 2 2 2 1 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a3f56f101fe64730",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.369501,
+        "obj2_utility_loss": 0.30169,
+        "obj3_privacy_leakage": 0.382949,
+        "n_actions": 8,
+        "operators": "GA|EWC_PB|NEGGRAD_PLUS|EWC_PB|GA|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer1|layer3|layer4|fc",
+        "chromosome": "0 1 0 1 1 1 4 0 4 3 0 1 0 4 3 4 3 4 2 1 5 3 2 1 0 4 2 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e2b6e63415571853",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.331802,
+        "obj2_utility_loss": 0.267924,
+        "obj3_privacy_leakage": 0.38295,
+        "n_actions": 4,
+        "operators": "GA|L1_SHRINK|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3",
+        "chromosome": "1 0 0 1 0 0 0 3 1 4 3 4 3 2 3 4 2 4 4 1 5 5 2 5 2 4 3 3 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "6dc191366bcfb214",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.384823,
+        "obj2_utility_loss": 0.408021,
+        "obj3_privacy_leakage": 0.383445,
+        "n_actions": 4,
+        "operators": "L1_SHRINK|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 4 3 3 1 1 3 2 3 4 2 4 0 2 3 5 0 3 4 4 3 0 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "831f54c4e27d7cb8",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.374942,
+        "obj2_utility_loss": 0.272943,
+        "obj3_privacy_leakage": 0.383473,
+        "n_actions": 6,
+        "operators": "NEGGRAD_PLUS|SALUN|RL_FORGET|NEGGRAD_PLUS|WNOISE|FT",
+        "active_groups": "stem|layer2|layer3|layer4|fc",
+        "chromosome": "1 0 1 1 1 1 2 0 3 4 3 1 3 1 0 4 2 2 0 2 5 3 1 3 0 4 3 0 2 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "13c75ebcbe1643ba",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.333839,
+        "obj2_utility_loss": 0.3294,
+        "obj3_privacy_leakage": 0.386712,
+        "n_actions": 5,
+        "operators": "BS|BS|L1_SHRINK|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 0 0 4 2 3 0 2 3 3 3 4 1 2 3 4 3 3 0 4 2 3 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "270b6583f8e4a996",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.35653,
+        "obj2_utility_loss": 0.281174,
+        "obj3_privacy_leakage": 0.387397,
+        "n_actions": 4,
+        "operators": "RL_FORGET|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 2 3 1 4 3 1 0 1 2 2 0 4 3 1 5 4 0 3 0 1 3 3 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "3d4ab0d6ad8ba21c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.390479,
+        "obj2_utility_loss": 0.315668,
+        "obj3_privacy_leakage": 0.387423,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|L1_SHRINK|FT|SALUN",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 4 1 4 3 1 0 3 2 3 0 0 3 1 3 4 1 5 0 1 3 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "36ec82960901b53a",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.254208,
+        "obj2_utility_loss": 0.23515,
+        "obj3_privacy_leakage": 0.388123,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|BS|WNOISE",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 2 0 0 2 4 2 3 4 2 3 3 2 0 0 3 5 2 2 2 3 3 3 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "22482113a303cb2e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.356927,
+        "obj2_utility_loss": 0.361676,
+        "obj3_privacy_leakage": 0.393105,
+        "n_actions": 5,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|SALUN|NEGGRAD_PLUS|WNOISE",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 0 3 0 3 2 3 4 1 3 3 0 2 1 2 1 2 0 3 3 3 5 3 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "ab70ee0cc32b4aa8",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.360379,
+        "obj2_utility_loss": 0.285374,
+        "obj3_privacy_leakage": 0.393577,
+        "n_actions": 4,
+        "operators": "RL_FORGET|WNOISE|FT|SALUN",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 2 4 2 4 3 1 0 3 1 2 0 0 1 1 1 4 2 3 4 2 3 3 1 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "dfcea2dfff455a64",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.362942,
+        "obj2_utility_loss": 0.380385,
+        "obj3_privacy_leakage": 0.394078,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|FT|SALUN|RL_FORGET|WNOISE",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 0 3 3 1 4 3 0 0 2 0 2 2 2 2 5 3 5 4 4 0 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "06403aea55f253b9",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.238255,
+        "obj2_utility_loss": 0.051816,
+        "obj3_privacy_leakage": 0.395058,
+        "n_actions": 8,
+        "operators": "GA|SALUN|RL_FORGET|EWC_PB|NEGGRAD_PLUS|EWC_PB|RL_FORGET|WNOISE",
+        "active_groups": "layer2|layer3|layer4|fc",
+        "chromosome": "0 0 1 1 1 1 4 4 0 4 3 4 0 0 0 4 4 2 0 4 4 4 1 5 0 2 3 1 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "fc1ee76dde9fd2cb",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.360127,
+        "obj2_utility_loss": 0.35248,
+        "obj3_privacy_leakage": 0.395288,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|BS|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 3 0 0 2 1 3 3 1 4 2 4 2 2 3 5 1 5 3 4 2 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "560507cef04ae501",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.408215,
+        "obj2_utility_loss": 0.309374,
+        "obj3_privacy_leakage": 0.396015,
+        "n_actions": 7,
+        "operators": "BS|SALUN|RL_FORGET|EWC_PB|NEGGRAD_PLUS|L1_SHRINK|FT",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 3 4 4 3 1 0 2 3 4 3 4 2 1 5 3 1 3 5 4 3 1 2 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0090f0bfcfd9cecd",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.372074,
+        "obj2_utility_loss": 0.113758,
+        "obj3_privacy_leakage": 0.396526,
+        "n_actions": 7,
+        "operators": "FT|SALUN|RL_FORGET|EWC_PB|NEGGRAD_PLUS|FT|EWC_PB",
+        "active_groups": "layer2|layer3|layer4|fc",
+        "chromosome": "0 0 1 1 1 1 2 3 1 4 3 1 0 4 0 4 2 4 0 4 5 4 1 3 5 3 3 1 0 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "4fb431298efd3bf2",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.355,
+        "obj2_utility_loss": 0.179875,
+        "obj3_privacy_leakage": 0.397237,
+        "n_actions": 5,
+        "operators": "RL_FORGET|NEGGRAD_PLUS|EWC_PB|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 4 4 4 3 1 1 2 0 4 4 4 0 4 4 3 1 3 4 3 3 0 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d98f1e840a70dcaf",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.404393,
+        "obj2_utility_loss": 0.329416,
+        "obj3_privacy_leakage": 0.39775,
+        "n_actions": 6,
+        "operators": "BS|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 2 0 4 3 1 0 2 1 3 0 4 3 1 3 1 5 1 4 3 3 2 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "33a45f7d6a5dd523",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.393463,
+        "obj2_utility_loss": 0.443389,
+        "obj3_privacy_leakage": 0.398055,
+        "n_actions": 7,
+        "operators": "RL_FORGET|L1_SHRINK|FT|FT|WNOISE|FT|SALUN",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 3 3 1 1 1 3 0 0 0 2 0 2 4 5 3 2 3 1 2 5 0 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0af90b2bf3794cc9",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.271955,
+        "obj2_utility_loss": 0.228134,
+        "obj3_privacy_leakage": 0.401501,
+        "n_actions": 7,
+        "operators": "BS|RL_FORGET|WNOISE|NEGGRAD_PLUS|EWC_PB|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 2 2 4 3 4 0 1 3 2 4 4 2 2 1 2 3 5 0 3 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "ac11adcca11d4ecb",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.30387,
+        "obj2_utility_loss": 0.271931,
+        "obj3_privacy_leakage": 0.401722,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|WFISHER",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 4 4 4 1 1 3 2 3 3 3 1 1 1 3 4 0 5 0 3 2 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "1072d534066f4546",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.281762,
+        "obj2_utility_loss": 0.279411,
+        "obj3_privacy_leakage": 0.402769,
+        "n_actions": 6,
+        "operators": "GA|L1_SHRINK|RL_FORGET|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 0 4 1 3 4 1 3 2 2 1 0 4 2 1 2 1 1 5 4 3 2 0 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "b7f2fa5eebae370f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.249362,
+        "obj2_utility_loss": 0.226212,
+        "obj3_privacy_leakage": 0.404219,
+        "n_actions": 4,
+        "operators": "RL_FORGET|WFISHER|GA|L1_SHRINK",
+        "active_groups": "stem|fc",
+        "chromosome": "1 0 0 0 0 1 4 3 3 0 4 0 1 0 0 3 2 3 1 0 0 0 2 5 2 3 5 0 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d246917f2f4f37e6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.279043,
+        "obj2_utility_loss": 0.268007,
+        "obj3_privacy_leakage": 0.406611,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|BS|EWC_PB|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 4 0 0 2 3 3 1 1 1 4 4 2 2 2 5 1 3 4 2 2 0 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "47b6b8e883ee1d7c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.340377,
+        "obj2_utility_loss": 0.213728,
+        "obj3_privacy_leakage": 0.407191,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|NEGGRAD_PLUS|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 4 2 4 3 1 3 2 0 0 0 4 0 1 5 4 1 3 0 3 3 1 5 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f039316f63e7630e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.282717,
+        "obj2_utility_loss": 0.273105,
+        "obj3_privacy_leakage": 0.407826,
+        "n_actions": 5,
+        "operators": "BS|L1_SHRINK|EWC_PB|FT|WNOISE",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 3 1 3 2 1 3 4 0 3 4 2 3 1 2 5 0 4 3 4 0 4 1 2"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "29e4522903e56450",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.196387,
+        "obj2_utility_loss": 0.182995,
+        "obj3_privacy_leakage": 0.40923,
+        "n_actions": 5,
+        "operators": "RL_FORGET|EWC_PB|RL_FORGET|SALUN|RL_FORGET",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 4 4 4 4 0 1 0 4 0 4 4 2 5 2 1 5 2 4 3 1 2 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "15a1e5bac05b2aa7",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.405466,
+        "obj2_utility_loss": 0.342819,
+        "obj3_privacy_leakage": 0.410452,
+        "n_actions": 3,
+        "operators": "RL_FORGET|EWC_PB|WNOISE",
+        "active_groups": "layer3|layer4",
+        "chromosome": "0 0 0 1 1 0 4 1 1 4 3 1 4 1 0 4 2 1 0 2 3 2 0 3 0 4 5 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d6ae3c6bc2e89d5d",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.39735,
+        "obj2_utility_loss": 0.324867,
+        "obj3_privacy_leakage": 0.411166,
+        "n_actions": 8,
+        "operators": "RL_FORGET|L1_SHRINK|RL_FORGET|L1_SHRINK|FT|SALUN|FT|WNOISE",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 4 0 4 1 1 3 1 2 3 0 2 2 1 1 5 3 3 3 2 2 1 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "33667610778f1565",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.379429,
+        "obj2_utility_loss": 0.315847,
+        "obj3_privacy_leakage": 0.41313,
+        "n_actions": 7,
+        "operators": "L1_SHRINK|RL_FORGET|SALUN|FT|L1_SHRINK|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 1 0 4 1 4 3 2 2 0 3 4 0 1 0 4 1 3 3 2 3 1 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "1c2d91180d6bcc12",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.408404,
+        "obj2_utility_loss": 0.419953,
+        "obj3_privacy_leakage": 0.413175,
+        "n_actions": 3,
+        "operators": "L1_SHRINK|RL_FORGET|WNOISE",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 1 1 1 3 4 1 1 1 2 3 2 0 3 2 4 0 1 0 3 3 1 3 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "36c9441efac0ba30",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.345612,
+        "obj2_utility_loss": 0.36684,
+        "obj3_privacy_leakage": 0.414273,
+        "n_actions": 5,
+        "operators": "FT|SALUN|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 4 1 1 4 1 0 2 1 0 0 4 3 1 5 3 0 1 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a911ff4dfb8e78e0",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.398251,
+        "obj2_utility_loss": 0.280968,
+        "obj3_privacy_leakage": 0.414371,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 3 1 4 1 4 0 3 2 3 3 4 3 1 5 4 5 2 4 0 3 1 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "3cdf585f0c5c9880",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.433339,
+        "obj2_utility_loss": 0.418559,
+        "obj3_privacy_leakage": 0.415426,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|FT|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 4 3 0 1 1 3 3 4 3 2 4 2 4 5 3 2 3 3 3 2 0 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d1324a1cc4bba809",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.363325,
+        "obj2_utility_loss": 0.202375,
+        "obj3_privacy_leakage": 0.416369,
+        "n_actions": 6,
+        "operators": "RL_FORGET|EWC_PB|NEGGRAD_PLUS|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 1 4 3 1 0 4 1 4 0 4 3 1 5 3 2 2 0 3 3 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d4d6d7b1fde0b35f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.411603,
+        "obj2_utility_loss": 0.280708,
+        "obj3_privacy_leakage": 0.416448,
+        "n_actions": 2,
+        "operators": "RL_FORGET|L1_SHRINK",
+        "active_groups": "layer3",
+        "chromosome": "0 0 0 1 0 0 2 0 4 4 3 4 0 4 0 3 4 4 2 1 5 4 1 2 0 4 3 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "fc731186f51a4b85",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.411603,
+        "obj2_utility_loss": 0.280708,
+        "obj3_privacy_leakage": 0.416448,
+        "n_actions": 3,
+        "operators": "RL_FORGET|L1_SHRINK|EWC_PB",
+        "active_groups": "layer3|layer4",
+        "chromosome": "0 0 0 1 1 0 2 3 4 4 3 1 0 4 0 3 4 4 4 1 5 4 0 3 0 5 3 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e7b5308acfec05d8",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.288136,
+        "obj2_utility_loss": 0.19359,
+        "obj3_privacy_leakage": 0.417062,
+        "n_actions": 6,
+        "operators": "NEGGRAD_PLUS|EWC_PB|NEGGRAD_PLUS|SALUN|FT|EWC_PB",
+        "active_groups": "layer1|layer4|fc",
+        "chromosome": "0 1 0 0 1 1 2 3 1 4 3 1 0 4 3 4 0 4 3 1 5 4 2 3 1 4 3 0 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "66c9e594332253ea",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.221882,
+        "obj2_utility_loss": 0.076064,
+        "obj3_privacy_leakage": 0.418131,
+        "n_actions": 6,
+        "operators": "RL_FORGET|EWC_PB|NEGGRAD_PLUS|SALUN|FT|WNOISE",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 4 1 4 3 1 1 0 1 4 0 2 0 1 3 3 1 1 4 2 3 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "69074dc20c1fa4b0",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.413663,
+        "obj2_utility_loss": 0.423904,
+        "obj3_privacy_leakage": 0.418367,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 1 1 0 3 1 0 1 3 2 3 4 0 1 5 3 1 4 5 4 4 3 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "db2ab424fe995b64",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.299439,
+        "obj2_utility_loss": 0.258329,
+        "obj3_privacy_leakage": 0.418566,
+        "n_actions": 4,
+        "operators": "RL_FORGET|SALUN|FT|EWC_PB",
+        "active_groups": "layer2|fc",
+        "chromosome": "0 0 1 0 0 1 2 3 4 4 3 1 4 0 0 3 3 4 0 2 5 2 3 2 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "b8374628f8a483e6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.389606,
+        "obj2_utility_loss": 0.256833,
+        "obj3_privacy_leakage": 0.420633,
+        "n_actions": 3,
+        "operators": "RL_FORGET|RL_FORGET|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 2 0 3 4 2 4 3 4 2 2 3 4 0 2 1 5 1 5 3 4 3 0 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "9c5542b3075b25ca",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.338532,
+        "obj2_utility_loss": 0.396398,
+        "obj3_privacy_leakage": 0.420635,
+        "n_actions": 7,
+        "operators": "RL_FORGET|EWC_PB|L1_SHRINK|FT|SALUN|FT|EWC_PB",
+        "active_groups": "layer1|layer3|layer4|fc",
+        "chromosome": "0 1 0 1 1 1 4 4 0 4 1 1 4 4 1 3 0 4 2 1 0 0 2 2 3 3 1 3 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "4650d0789bb86448",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.384835,
+        "obj2_utility_loss": 0.320182,
+        "obj3_privacy_leakage": 0.421219,
+        "n_actions": 6,
+        "operators": "RL_FORGET|RL_FORGET|SALUN|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 1 2 4 1 1 0 2 2 0 2 4 4 3 5 4 0 5 0 1 3 1 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "cf6f0000cd9e5a5c",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.42659,
+        "obj2_utility_loss": 0.438727,
+        "obj3_privacy_leakage": 0.421339,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|FT|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 3 0 4 1 1 0 3 2 3 3 4 3 2 3 0 5 2 0 3 3 1 1 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "dc3e57e8ebb0e548",
+        "on_final_front": true,
+        "obj1_forget_acc": -0.394527,
+        "obj2_utility_loss": 0.287718,
+        "obj3_privacy_leakage": 0.421434,
+        "n_actions": 5,
+        "operators": "RL_FORGET|RL_FORGET|L1_SHRINK|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 3 1 4 3 4 3 2 1 3 0 4 4 1 5 4 1 3 0 1 3 1 3 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "cdc6d1c9b01d0226",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.22005,
+        "obj2_utility_loss": 0.186557,
+        "obj3_privacy_leakage": 0.422256,
+        "n_actions": 5,
+        "operators": "FT|SALUN|BS|EWC_PB|RL_FORGET",
+        "active_groups": "stem|layer2|layer4",
+        "chromosome": "1 0 1 0 1 0 1 3 2 0 4 1 0 0 4 3 4 4 5 1 3 5 1 0 2 2 5 1 0 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "ef04ed636a0f8e6f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.405,
+        "obj2_utility_loss": 0.259696,
+        "obj3_privacy_leakage": 0.422701,
+        "n_actions": 3,
+        "operators": "BS|SALUN|RL_FORGET",
+        "active_groups": "stem|layer3",
+        "chromosome": "1 0 0 1 0 0 2 4 2 4 3 4 0 2 1 3 3 2 3 1 2 4 2 1 1 3 3 0 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7e6728af91b6ea13",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.390088,
+        "obj2_utility_loss": 0.28345,
+        "obj3_privacy_leakage": 0.424651,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 4 4 4 3 1 4 2 1 0 0 4 3 1 3 4 3 1 0 3 3 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "fd7a07ee2c1411f1",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.410778,
+        "obj2_utility_loss": 0.291138,
+        "obj3_privacy_leakage": 0.424796,
+        "n_actions": 2,
+        "operators": "RL_FORGET|WNOISE",
+        "active_groups": "layer3|layer4",
+        "chromosome": "0 0 0 1 1 0 4 0 3 4 1 2 3 0 4 1 2 0 2 2 2 5 0 2 4 4 3 0 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "9ee738f81a6c7c89",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.329954,
+        "obj2_utility_loss": 0.111252,
+        "obj3_privacy_leakage": 0.425331,
+        "n_actions": 6,
+        "operators": "RL_FORGET|EWC_PB|NEGGRAD_PLUS|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 2 1 4 3 1 0 2 3 4 0 4 0 1 5 4 1 3 0 4 3 1 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "1c7718ca1666c700",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.394846,
+        "obj2_utility_loss": 0.258801,
+        "obj3_privacy_leakage": 0.426455,
+        "n_actions": 1,
+        "operators": "RL_FORGET",
+        "active_groups": "layer3",
+        "chromosome": "0 0 0 1 0 0 4 0 3 4 4 1 3 3 2 1 2 3 5 1 2 5 0 4 3 3 3 0 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a3c358a7c6f985f3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.203499,
+        "obj2_utility_loss": 0.179304,
+        "obj3_privacy_leakage": 0.426812,
+        "n_actions": 6,
+        "operators": "BS|SALUN|RL_FORGET|WNOISE|FT|WNOISE",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 3 0 2 4 1 0 0 0 2 2 2 2 0 2 3 2 2 2 3 2 1 1 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "35fd30a8dada7909",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.422013,
+        "obj2_utility_loss": 0.348182,
+        "obj3_privacy_leakage": 0.427261,
+        "n_actions": 8,
+        "operators": "RL_FORGET|SALUN|RL_FORGET|SALUN|FT|WNOISE|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 3 1 4 1 4 0 1 2 0 2 4 2 2 5 4 1 1 4 0 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "ad86cb7a80c4068b",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.30437,
+        "obj2_utility_loss": 0.291559,
+        "obj3_privacy_leakage": 0.427617,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 3 0 0 4 1 0 1 2 3 3 4 3 1 3 3 3 2 3 2 3 1 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7decccf72b00ad6d",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.291781,
+        "obj2_utility_loss": 0.258274,
+        "obj3_privacy_leakage": 0.42822,
+        "n_actions": 5,
+        "operators": "BS|SALUN|RL_FORGET|L1_SHRINK|WNOISE",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 1 4 0 4 3 0 1 4 0 3 2 1 0 2 3 2 0 2 1 5 3 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "857a48938030bc51",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.424189,
+        "obj2_utility_loss": 0.446527,
+        "obj3_privacy_leakage": 0.428339,
+        "n_actions": 4,
+        "operators": "FT|FT|L1_SHRINK|RL_FORGET",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 0 2 1 1 4 4 1 0 0 3 4 2 2 0 2 2 3 0 4 1 0 3 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "782ea26ceb9ebb53",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.389116,
+        "obj2_utility_loss": 0.397683,
+        "obj3_privacy_leakage": 0.429214,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|BS|L1_SHRINK|BS|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 4 2 4 2 2 0 0 3 0 3 4 1 5 1 2 1 5 2 3 2 1 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "0e0d0be17b1545f7",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.351657,
+        "obj2_utility_loss": 0.325519,
+        "obj3_privacy_leakage": 0.431378,
+        "n_actions": 5,
+        "operators": "BS|BS|WNOISE|FT|WNOISE",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 1 4 4 2 1 3 4 3 3 2 2 2 1 2 4 2 5 0 4 2 3 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "f82231d68815d160",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.4323,
+        "obj2_utility_loss": 0.372838,
+        "obj3_privacy_leakage": 0.431942,
+        "n_actions": 6,
+        "operators": "BS|RL_FORGET|SALUN|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 3 1 4 1 1 0 4 3 0 2 4 2 5 5 3 0 1 0 2 3 3 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "49cc9c287d2d1e1d",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.268569,
+        "obj2_utility_loss": 0.242691,
+        "obj3_privacy_leakage": 0.431949,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|RL_FORGET|L1_SHRINK|FT|WNOISE",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 1 1 2 4 1 0 3 0 2 3 2 1 0 3 0 2 2 3 3 5 1 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "45c2cc88169ded75",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.384953,
+        "obj2_utility_loss": 0.252371,
+        "obj3_privacy_leakage": 0.432216,
+        "n_actions": 5,
+        "operators": "RL_FORGET|NEGGRAD_PLUS|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 1 4 3 1 0 1 1 4 0 4 3 3 3 4 1 3 0 2 3 0 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "861a30207a1841dd",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.396067,
+        "obj2_utility_loss": 0.396928,
+        "obj3_privacy_leakage": 0.432455,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|FT|L1_SHRINK|FT|WNOISE",
+        "active_groups": "layer2|layer3|fc",
+        "chromosome": "0 0 1 1 0 1 4 1 4 1 3 1 0 1 0 3 2 2 1 2 3 1 0 2 0 3 3 3 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d58de0a24f941b52",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.369078,
+        "obj2_utility_loss": 0.346235,
+        "obj3_privacy_leakage": 0.432484,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|L1_SHRINK",
+        "active_groups": "stem|fc",
+        "chromosome": "1 0 0 0 0 1 4 3 3 0 4 1 3 4 4 0 2 3 2 4 5 3 2 3 3 2 2 1 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e812e5bde298f2d2",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.205898,
+        "obj2_utility_loss": 0.358328,
+        "obj3_privacy_leakage": 0.435399,
+        "n_actions": 4,
+        "operators": "FT|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4",
+        "chromosome": "1 0 0 1 1 0 1 3 4 1 2 4 3 1 1 4 0 1 3 4 1 1 0 3 2 2 5 1 0 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e950b18491a1639e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.355137,
+        "obj2_utility_loss": 0.391671,
+        "obj3_privacy_leakage": 0.437968,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3",
+        "chromosome": "1 0 0 1 0 0 3 0 0 1 1 4 3 3 0 4 3 4 3 1 0 3 4 5 2 4 2 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "1221e7ca9ecde1ef",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.367834,
+        "obj2_utility_loss": 0.287526,
+        "obj3_privacy_leakage": 0.43837,
+        "n_actions": 5,
+        "operators": "BS|SALUN|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 1 0 2 1 1 1 3 0 0 0 4 2 0 1 2 0 5 3 4 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "416543b0177ddd27",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.371952,
+        "obj2_utility_loss": 0.321064,
+        "obj3_privacy_leakage": 0.439619,
+        "n_actions": 2,
+        "operators": "WNOISE|WNOISE",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 3 3 3 1 1 1 2 0 4 2 2 3 4 4 3 0 0 3 2 0 0 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "c2011e24e7cb617e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.377702,
+        "obj2_utility_loss": 0.373722,
+        "obj3_privacy_leakage": 0.44035,
+        "n_actions": 7,
+        "operators": "RL_FORGET|WFISHER|FT|EWC_PB|SALUN|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 3 2 1 1 4 1 3 1 4 0 4 3 0 0 1 0 4 2 4 5 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "89b243f42393c952",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.468098,
+        "obj2_utility_loss": 0.422808,
+        "obj3_privacy_leakage": 0.442063,
+        "n_actions": 5,
+        "operators": "RL_FORGET|L1_SHRINK|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 1 4 3 1 0 4 3 3 2 4 3 1 5 4 0 3 0 3 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5d78adc0792e2b54",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.329978,
+        "obj2_utility_loss": 0.304311,
+        "obj3_privacy_leakage": 0.443377,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|WNOISE",
+        "active_groups": "stem|fc",
+        "chromosome": "1 0 0 0 0 1 4 1 0 3 4 1 3 4 3 4 3 2 2 2 0 5 0 5 4 3 1 0 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "cf8c657ae5fe7ca0",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.4438,
+        "obj2_utility_loss": 0.338607,
+        "obj3_privacy_leakage": 0.444879,
+        "n_actions": 5,
+        "operators": "BS|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 2 3 1 4 3 1 0 1 2 3 0 4 3 2 4 3 1 1 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "46e9562fc83a2bc8",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.251858,
+        "obj2_utility_loss": 0.219561,
+        "obj3_privacy_leakage": 0.445287,
+        "n_actions": 4,
+        "operators": "GA|L1_SHRINK|EWC_PB|SALUN",
+        "active_groups": "layer2|layer4|fc",
+        "chromosome": "0 0 1 0 1 1 1 4 0 0 4 3 4 2 3 3 4 0 1 3 1 2 0 0 5 2 1 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "40cb0b5b6f4c07b6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.447344,
+        "obj2_utility_loss": 0.388184,
+        "obj3_privacy_leakage": 0.446793,
+        "n_actions": 5,
+        "operators": "RL_FORGET|SALUN|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 1 2 4 3 1 0 2 1 0 2 4 0 3 5 4 0 2 0 3 3 1 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "ee62063bc9da2199",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.401779,
+        "obj2_utility_loss": 0.490793,
+        "obj3_privacy_leakage": 0.447445,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|SALUN",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 2 3 4 0 3 1 0 2 3 4 3 0 2 1 5 4 3 3 0 4 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "dd8d605e324f91ea",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.428876,
+        "obj2_utility_loss": 0.360674,
+        "obj3_privacy_leakage": 0.449417,
+        "n_actions": 7,
+        "operators": "RL_FORGET|RL_FORGET|SALUN|FT|WNOISE|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 3 1 4 1 4 0 2 1 0 2 4 2 1 5 4 1 1 0 0 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "886f3365bca6fb3a",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.422603,
+        "obj2_utility_loss": 0.419958,
+        "obj3_privacy_leakage": 0.44988,
+        "n_actions": 4,
+        "operators": "BS|SALUN|FT|EWC_PB",
+        "active_groups": "stem|layer2|fc",
+        "chromosome": "1 0 1 0 0 1 2 4 2 4 3 1 3 1 0 0 0 4 0 1 3 3 1 3 0 5 3 1 5 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5b35559dd36db944",
+        "on_final_front": true,
+        "obj1_forget_acc": -0.453668,
+        "obj2_utility_loss": 0.357444,
+        "obj3_privacy_leakage": 0.455097,
+        "n_actions": 5,
+        "operators": "RL_FORGET|RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 4 3 1 4 2 1 1 2 1 3 0 4 3 1 5 5 1 1 0 2 3 1 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "76afbbdc2665b024",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.355432,
+        "obj2_utility_loss": 0.329654,
+        "obj3_privacy_leakage": 0.455955,
+        "n_actions": 4,
+        "operators": "EWC_PB|WFISHER|BS|L1_SHRINK",
+        "active_groups": "stem|layer3|layer4",
+        "chromosome": "1 0 0 1 1 0 4 1 2 4 2 2 4 0 4 1 3 0 0 2 5 0 3 5 3 2 2 1 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d62815ca410628cd",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.463355,
+        "obj2_utility_loss": 0.475179,
+        "obj3_privacy_leakage": 0.457557,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|RL_FORGET|L1_SHRINK",
+        "active_groups": "stem|layer4",
+        "chromosome": "1 0 0 0 1 0 4 0 3 3 4 1 3 2 3 0 3 2 3 2 2 0 1 3 3 4 2 0 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "c6037ddde6062a73",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.342559,
+        "obj2_utility_loss": 0.110354,
+        "obj3_privacy_leakage": 0.458031,
+        "n_actions": 9,
+        "operators": "GA|SALUN|BS|SALUN|FT|NEGGRAD_PLUS|EWC_PB|FT|WNOISE",
+        "active_groups": "stem|layer2|layer3|layer4|fc",
+        "chromosome": "1 0 1 1 1 1 0 3 2 1 3 1 0 1 0 0 4 2 2 2 5 1 1 3 2 3 5 0 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "39598d159fb1803f",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.19837,
+        "obj2_utility_loss": 0.190419,
+        "obj3_privacy_leakage": 0.461254,
+        "n_actions": 4,
+        "operators": "BS|SALUN|FT|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 4 0 4 2 1 0 3 1 0 0 4 3 2 0 4 3 2 0 3 3 3 1 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "513619f632063b76",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.492098,
+        "obj2_utility_loss": 0.496966,
+        "obj3_privacy_leakage": 0.4614,
+        "n_actions": 7,
+        "operators": "RL_FORGET|L1_SHRINK|WNOISE|FT|L1_SHRINK|FT|SALUN",
+        "active_groups": "stem|layer2|layer4|fc",
+        "chromosome": "1 0 1 0 1 1 4 4 0 0 1 1 3 1 2 0 3 0 3 2 0 1 3 2 3 3 2 3 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "949393ea335660a6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.47287,
+        "obj2_utility_loss": 0.464458,
+        "obj3_privacy_leakage": 0.462473,
+        "n_actions": 5,
+        "operators": "BS|NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 2 3 0 0 3 1 3 3 3 3 3 4 3 4 3 4 3 3 0 4 2 1 2 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "edc6e79bda339e18",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.324502,
+        "obj2_utility_loss": 0.351164,
+        "obj3_privacy_leakage": 0.463383,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|NEGGRAD_PLUS|SALUN|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 4 3 2 4 3 1 0 1 0 0 0 4 0 3 3 3 3 2 0 3 5 1 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "cd746c4a25d042d6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.394453,
+        "obj2_utility_loss": 0.408015,
+        "obj3_privacy_leakage": 0.464707,
+        "n_actions": 4,
+        "operators": "FT|SALUN|RL_FORGET|SALUN",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 0 0 0 1 1 4 0 3 0 0 3 0 0 1 0 3 4 5 0 0 5 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5c22efa41e4d39ea",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.4778,
+        "obj2_utility_loss": 0.324417,
+        "obj3_privacy_leakage": 0.464902,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 1 0 4 3 3 3 2 2 3 3 4 3 1 0 4 0 2 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "7b9bcce73f9a5504",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.476387,
+        "obj2_utility_loss": 0.37598,
+        "obj3_privacy_leakage": 0.465192,
+        "n_actions": 5,
+        "operators": "RL_FORGET|SALUN|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 1 3 1 4 1 1 0 2 1 0 2 4 0 1 5 5 0 1 0 2 3 1 3 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "757ecc6d92286d76",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.395657,
+        "obj2_utility_loss": 0.411615,
+        "obj3_privacy_leakage": 0.46591,
+        "n_actions": 3,
+        "operators": "FT|RL_FORGET|SALUN",
+        "active_groups": "stem|layer3|fc",
+        "chromosome": "1 0 0 1 0 1 3 0 0 1 0 4 0 3 0 0 3 0 0 1 1 3 4 5 0 0 2 0 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "397afd80f69cbaf2",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.41924,
+        "obj2_utility_loss": 0.45298,
+        "obj3_privacy_leakage": 0.466446,
+        "n_actions": 4,
+        "operators": "WFISHER|SALUN|FT|EWC_PB",
+        "active_groups": "layer1|layer4|fc",
+        "chromosome": "0 1 0 0 1 1 3 3 4 0 1 1 0 1 0 0 0 4 1 0 1 4 0 3 4 2 5 1 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "46d9c77ee20e1f6e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.422347,
+        "obj2_utility_loss": 0.290934,
+        "obj3_privacy_leakage": 0.468456,
+        "n_actions": 3,
+        "operators": "RL_FORGET|RL_FORGET|WNOISE",
+        "active_groups": "stem|layer3",
+        "chromosome": "1 0 0 1 0 0 4 4 1 4 1 1 0 2 1 2 3 2 2 0 2 5 2 3 0 3 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a981a90994bd78f3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.25101,
+        "obj2_utility_loss": 0.258473,
+        "obj3_privacy_leakage": 0.469158,
+        "n_actions": 5,
+        "operators": "RL_FORGET|WFISHER|FT|SALUN|RL_FORGET",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 4 3 0 1 4 1 4 1 3 0 4 2 1 1 0 2 2 3 2 2 0 2 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "9bb90e5d255de569",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.399052,
+        "obj2_utility_loss": 0.411772,
+        "obj3_privacy_leakage": 0.470169,
+        "n_actions": 4,
+        "operators": "FT|SALUN|RL_FORGET|SALUN",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 3 2 0 1 2 4 3 3 1 0 3 0 3 1 1 3 4 4 5 4 5 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "222b9dc796b886c3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.201948,
+        "obj2_utility_loss": 0.204644,
+        "obj3_privacy_leakage": 0.470393,
+        "n_actions": 6,
+        "operators": "RL_FORGET|EWC_PB|NEGGRAD_PLUS|WNOISE|FT|SALUN",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 1 4 3 1 0 2 1 4 2 0 0 1 5 4 3 3 0 3 3 3 3 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "a83682c758f3ca16",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.402399,
+        "obj2_utility_loss": 0.413683,
+        "obj3_privacy_leakage": 0.473498,
+        "n_actions": 4,
+        "operators": "FT|SALUN|SALUN|RL_FORGET",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 3 1 4 4 1 2 4 0 0 0 3 0 1 3 0 3 5 4 5 1 5 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "d6bddf45a028fb95",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.469879,
+        "obj2_utility_loss": 0.330185,
+        "obj3_privacy_leakage": 0.473856,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|RL_FORGET|WNOISE",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 4 4 0 4 3 4 0 4 1 3 3 2 3 1 3 4 5 3 0 3 3 1 5 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "54f68b4476f49de3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.245866,
+        "obj2_utility_loss": 0.242052,
+        "obj3_privacy_leakage": 0.475698,
+        "n_actions": 6,
+        "operators": "RL_FORGET|SALUN|EWC_PB|RL_FORGET|FT|EWC_PB",
+        "active_groups": "stem|layer1|layer2|layer4|fc",
+        "chromosome": "1 1 1 0 1 1 4 4 0 0 4 1 0 0 4 3 3 4 0 2 0 0 4 3 0 3 3 1 0 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "52d3cce35df92d38",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.332738,
+        "obj2_utility_loss": 0.282184,
+        "obj3_privacy_leakage": 0.477718,
+        "n_actions": 6,
+        "operators": "RL_FORGET|EWC_PB|RL_FORGET|SALUN|RL_FORGET|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 3 0 1 4 4 4 3 4 2 4 0 4 0 2 1 4 1 5 0 4 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "21f88d26ddb924e4",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.462937,
+        "obj2_utility_loss": 0.387384,
+        "obj3_privacy_leakage": 0.479651,
+        "n_actions": 7,
+        "operators": "BS|RL_FORGET|SALUN|FT|WNOISE|FT|SALUN",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 3 0 4 1 1 0 2 3 0 2 0 2 1 2 5 1 1 0 1 3 1 4 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "03933e4b2a2e9a50",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.411202,
+        "obj2_utility_loss": 0.391142,
+        "obj3_privacy_leakage": 0.481037,
+        "n_actions": 4,
+        "operators": "FT|L1_SHRINK|FT|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 2 4 0 4 1 1 0 4 0 4 3 4 0 2 3 1 5 2 3 3 5 1 1 1"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "79a35ff678c36097",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.26487,
+        "obj2_utility_loss": 0.253309,
+        "obj3_privacy_leakage": 0.481221,
+        "n_actions": 4,
+        "operators": "RL_FORGET|SALUN|FT|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 3 0 0 4 1 0 1 2 3 0 4 0 2 0 0 5 3 0 4 3 1 5 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "2fb03d2a21c6caf4",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.438768,
+        "obj2_utility_loss": 0.466292,
+        "obj3_privacy_leakage": 0.481963,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|FT|L1_SHRINK",
+        "active_groups": "stem|layer4",
+        "chromosome": "1 0 0 0 1 0 4 3 0 3 1 1 3 3 3 3 3 4 1 1 3 4 3 5 2 4 2 0 2 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "07343c5ede665ad1",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.404691,
+        "obj2_utility_loss": 0.400524,
+        "obj3_privacy_leakage": 0.482174,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|RL_FORGET|WNOISE",
+        "active_groups": "stem|layer4",
+        "chromosome": "1 0 0 0 1 0 4 0 0 0 4 3 3 0 1 3 2 4 3 1 2 0 1 3 4 4 2 0 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "710c0f91c1920874",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.255156,
+        "obj2_utility_loss": 0.253843,
+        "obj3_privacy_leakage": 0.482622,
+        "n_actions": 7,
+        "operators": "RL_FORGET|EWC_PB|RL_FORGET|SALUN|BS|SALUN|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 0 2 4 2 1 4 4 2 0 0 4 5 1 1 1 2 0 3 4 3 3 5 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "5a65f71a30028848",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.500796,
+        "obj2_utility_loss": 0.340575,
+        "obj3_privacy_leakage": 0.48515,
+        "n_actions": 4,
+        "operators": "RL_FORGET|L1_SHRINK|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "layer3|fc",
+        "chromosome": "0 0 0 1 0 1 2 4 0 4 2 3 4 3 1 3 0 4 3 1 0 4 0 2 3 3 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "41658f170e8b37c3",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.456232,
+        "obj2_utility_loss": 0.36988,
+        "obj3_privacy_leakage": 0.488737,
+        "n_actions": 6,
+        "operators": "GA|L1_SHRINK|NEGGRAD_PLUS|EWC_PB|FT|WNOISE",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 3 4 0 3 1 1 1 2 3 4 2 0 2 5 3 1 2 0 3 3 1 4 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e16fa41cd28a6284",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.223577,
+        "obj2_utility_loss": 0.217921,
+        "obj3_privacy_leakage": 0.489087,
+        "n_actions": 5,
+        "operators": "EWC_PB|RL_FORGET|SALUN|NEGGRAD_PLUS|EWC_PB",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 1 0 1 4 3 4 2 2 3 0 4 0 1 3 4 3 3 2 3 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "6adb6a4fb75590a6",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.520826,
+        "obj2_utility_loss": 0.464365,
+        "obj3_privacy_leakage": 0.49017,
+        "n_actions": 6,
+        "operators": "RL_FORGET|RL_FORGET|L1_SHRINK|WNOISE|FT|EWC_PB",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 4 3 2 4 3 1 3 2 0 3 2 4 3 0 2 3 0 2 0 1 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "350d2c7eaa1d3c4a",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.493325,
+        "obj2_utility_loss": 0.404644,
+        "obj3_privacy_leakage": 0.491088,
+        "n_actions": 4,
+        "operators": "RL_FORGET|NEGGRAD_PLUS|L1_SHRINK|FT",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 3 4 4 3 1 0 2 3 4 3 4 2 1 5 4 1 3 0 4 3 0 2 0"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "39d3cdf6a04b504e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.28177,
+        "obj2_utility_loss": 0.382588,
+        "obj3_privacy_leakage": 0.491394,
+        "n_actions": 4,
+        "operators": "NEGGRAD_PLUS|WNOISE|FT|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 0 2 3 3 1 0 1 2 4 2 4 0 1 5 4 3 3 5 1 3 1 2 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "b4161e78f2a41c3d",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.418973,
+        "obj2_utility_loss": 0.427968,
+        "obj3_privacy_leakage": 0.493531,
+        "n_actions": 2,
+        "operators": "FT|SALUN",
+        "active_groups": "layer3",
+        "chromosome": "0 0 0 1 0 0 3 2 0 1 4 3 3 0 1 0 0 3 2 4 4 3 4 4 5 4 2 1 1 3"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "470da610da79ab9e",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.231203,
+        "obj2_utility_loss": 0.222005,
+        "obj3_privacy_leakage": 0.493806,
+        "n_actions": 4,
+        "operators": "BS|SALUN|FT|EWC_PB",
+        "active_groups": "layer4|fc",
+        "chromosome": "0 0 0 0 1 1 4 3 2 4 2 1 4 4 2 0 0 4 1 2 5 1 3 2 0 4 3 3 1 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "fd697b88d08f8912",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.408528,
+        "obj2_utility_loss": 0.204166,
+        "obj3_privacy_leakage": 0.496524,
+        "n_actions": 6,
+        "operators": "SALUN|RL_FORGET|NEGGRAD_PLUS|SALUN|FT|SALUN",
+        "active_groups": "stem|layer3|layer4|fc",
+        "chromosome": "1 0 0 1 1 1 2 4 2 4 3 1 0 1 1 4 0 0 0 2 3 4 2 3 2 2 3 0 4 4"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "6bc4481768e93f6d",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.483761,
+        "obj2_utility_loss": 0.499409,
+        "obj3_privacy_leakage": 0.498488,
+        "n_actions": 6,
+        "operators": "FT|EWC_PB|FT|WNOISE|FT|EWC_PB",
+        "active_groups": "layer3|layer4|fc",
+        "chromosome": "0 0 0 1 1 1 2 2 1 1 1 1 0 1 0 4 2 4 2 1 5 3 2 1 0 0 3 1 4 5"
+      },
+      {
+        "label": "balanced",
+        "canonical_key": "e8054af4949a64bc",
+        "on_final_front": false,
+        "obj1_forget_acc": -0.331639,
+        "obj2_utility_loss": 0.303396,
+        "obj3_privacy_leakage": 0.498652,
+        "n_actions": 6,
+        "operators": "RL_FORGET|L1_SHRINK|RL_FORGET|WNOISE|FT|WNOISE",
+        "active_groups": "stem|layer4|fc",
+        "chromosome": "1 0 0 0 1 1 4 1 1 2 4 1 3 0 0 3 2 2 2 0 2 5 2 2 2 4 5 1 1 5"
+      }
+    ],
+    "near_miss_forget_costly": [],
+    "near_miss_utility_preserving": [],
+    "counts": {
+      "balanced": 264,
+      "near_miss_forget_costly": 0,
+      "near_miss_utility_preserving": 0
+    }
+  },
+  "operators": {
+    "gradient_frequency": {
+      "FT": 4362,
+      "RL_FORGET": 3825,
+      "NEGGRAD_PLUS": 1911,
+      "BS": 1787,
+      "GA": 855
+    },
+    "smoothing_frequency": {
+      "L1_SHRINK": 4229,
+      "EWC_PB": 3747,
+      "SALUN": 2568,
+      "WNOISE": 1631,
+      "WFISHER": 664
+    },
+    "never_selected": {
+      "gradient": [],
+      "smoothing": []
+    },
+    "all_operators_used": true,
+    "most_common_full_combinations": [
+      {
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB",
+        "count": 78
+      },
+      {
+        "operators": "RL_FORGET|SALUN|NEGGRAD_PLUS|L1_SHRINK|FT|EWC_PB",
+        "count": 52
+      },
+      {
+        "operators": "L1_SHRINK|FT|EWC_PB",
+        "count": 46
+      },
+      {
+        "operators": "FT|L1_SHRINK|FT|EWC_PB",
+        "count": 38
+      },
+      {
+        "operators": "RL_FORGET|L1_SHRINK|FT|EWC_PB",
+        "count": 37
+      },
+      {
+        "operators": "GA|L1_SHRINK|FT|EWC_PB",
+        "count": 35
+      },
+      {
+        "operators": "FT|L1_SHRINK",
+        "count": 31
+      },
+      {
+        "operators": "RL_FORGET|L1_SHRINK",
+        "count": 30
+      },
+      {
+        "operators": "FT|EWC_PB",
+        "count": 30
+      },
+      {
+        "operators": "BS|BS|L1_SHRINK",
+        "count": 27
+      }
+    ],
+    "most_common_pairs": [
+      {
+        "pair": "EWC_PB+FT",
+        "count": 2363
+      },
+      {
+        "pair": "FT+L1_SHRINK",
+        "count": 2291
+      },
+      {
+        "pair": "L1_SHRINK+RL_FORGET",
+        "count": 2007
+      },
+      {
+        "pair": "EWC_PB+L1_SHRINK",
+        "count": 1917
+      },
+      {
+        "pair": "FT+RL_FORGET",
+        "count": 1867
+      },
+      {
+        "pair": "EWC_PB+RL_FORGET",
+        "count": 1764
+      },
+      {
+        "pair": "FT+SALUN",
+        "count": 1515
+      },
+      {
+        "pair": "RL_FORGET+SALUN",
+        "count": 1372
+      },
+      {
+        "pair": "L1_SHRINK+NEGGRAD_PLUS",
+        "count": 1230
+      },
+      {
+        "pair": "EWC_PB+NEGGRAD_PLUS",
+        "count": 1217
+      }
+    ]
+  },
+  "actions": {
+    "distribution": {
+      "0": 15,
+      "1": 56,
+      "2": 268,
+      "3": 513,
+      "4": 1128,
+      "5": 956,
+      "6": 1171,
+      "7": 519,
+      "8": 343,
+      "9": 52,
+      "10": 24,
+      "11": 3
+    },
+    "by_action_count": {
+      "0": {
+        "count": 15,
+        "mean_utility_loss": 0.001,
+        "mean_forget_acc": -0.0009,
+        "mean_privacy_leakage": 0.4101,
+        "collapsed_fraction": 0.0
+      },
+      "1": {
+        "count": 56,
+        "mean_utility_loss": 1.237,
+        "mean_forget_acc": -0.5628,
+        "mean_privacy_leakage": 1.3675,
+        "collapsed_fraction": 0.304
+      },
+      "2": {
+        "count": 268,
+        "mean_utility_loss": 464.8973,
+        "mean_forget_acc": -0.6244,
+        "mean_privacy_leakage": 461.22,
+        "collapsed_fraction": 0.358
+      },
+      "3": {
+        "count": 513,
+        "mean_utility_loss": 3.1570425601089155e+19,
+        "mean_forget_acc": -0.9788,
+        "mean_privacy_leakage": 3.1340280350409794e+19,
+        "collapsed_fraction": 0.526
+      },
+      "4": {
+        "count": 1128,
+        "mean_utility_loss": 2.5156417540230238e+31,
+        "mean_forget_acc": -1.0524,
+        "mean_privacy_leakage": 2.6714757121024577e+31,
+        "collapsed_fraction": 0.578
+      },
+      "5": {
+        "count": 956,
+        "mean_utility_loss": 1.9895159040704564e+25,
+        "mean_forget_acc": -1.3593,
+        "mean_privacy_leakage": 1.8781264058059288e+25,
+        "collapsed_fraction": 0.69
+      },
+      "6": {
+        "count": 1171,
+        "mean_utility_loss": 1.8762179068918996e+29,
+        "mean_forget_acc": -1.5015,
+        "mean_privacy_leakage": 1.8847546653409737e+29,
+        "collapsed_fraction": 0.754
+      },
+      "7": {
+        "count": 519,
+        "mean_utility_loss": 1.0876693298248287e+29,
+        "mean_forget_acc": -1.7698,
+        "mean_privacy_leakage": 1.0813326229470691e+29,
+        "collapsed_fraction": 0.865
+      },
+      "8": {
+        "count": 343,
+        "mean_utility_loss": 8.584143193018656e+25,
+        "mean_forget_acc": -1.8371,
+        "mean_privacy_leakage": 8.385192921287388e+25,
+        "collapsed_fraction": 0.869
+      },
+      "9": {
+        "count": 52,
+        "mean_utility_loss": 7639.945,
+        "mean_forget_acc": -2.0249,
+        "mean_privacy_leakage": 7163.4251,
+        "collapsed_fraction": 0.923
+      },
+      "10": {
+        "count": 24,
+        "mean_utility_loss": 1.6048705255288236e+20,
+        "mean_forget_acc": -2.2142,
+        "mean_privacy_leakage": 1.578097842536974e+20,
+        "collapsed_fraction": 1.0
+      },
+      "11": {
+        "count": 3,
+        "mean_utility_loss": 7.3489,
+        "mean_forget_acc": -2.2747,
+        "mean_privacy_leakage": 7.5559,
+        "collapsed_fraction": 1.0
+      }
+    },
+    "pearson_r_actions_vs_utility_loss": -0.0088,
+    "high_action_strategies": {
+      "threshold": 4,
+      "n": 4196,
+      "mean_utility_loss": 6.828561154404601e+30,
+      "fraction_collapsed_utility_loss_over_0.8": 0.719
+    }
+  },
+  "runtime": {
+    "n": 4370,
+    "total": 33478.88,
+    "mean": 7.661,
+    "min": 2.865,
+    "max": 19.939,
+    "slowest_strategies": [
+      {
+        "runtime_seconds": 19.939,
+        "n_actions": 9,
+        "operators": "RL_FORGET|L1_SHRINK|FT|EWC_PB|BS|SALUN|NEGGRAD_PLUS|BS|SALUN",
+        "active_groups": "stem|layer1|layer2|layer4|fc"
+      },
+      {
+        "runtime_seconds": 18.905,
+        "n_actions": 8,
+        "operators": "NEGGRAD_PLUS|WFISHER|WFISHER|FT|FT|SALUN|FT|SALUN",
+        "active_groups": "layer1|layer2|layer3|layer4|fc"
+      },
+      {
+        "runtime_seconds": 18.352,
+        "n_actions": 10,
+        "operators": "BS|WFISHER|FT|WNOISE|BS|L1_SHRINK|BS|L1_SHRINK|RL_FORGET|EWC_PB",
+        "active_groups": "stem|layer2|layer3|layer4|fc"
+      },
+      {
+        "runtime_seconds": 18.227,
+        "n_actions": 11,
+        "operators": "NEGGRAD_PLUS|WFISHER|RL_FORGET|BS|EWC_PB|FT|WNOISE|BS|WNOISE|NEGGRAD_PLUS|WFISHER",
+        "active_groups": "stem|layer1|layer2|layer3|layer4|fc"
+      },
+      {
+        "runtime_seconds": 18.022,
+        "n_actions": 8,
+        "operators": "FT|EWC_PB|FT|SALUN|NEGGRAD_PLUS|SALUN|FT|EWC_PB",
+        "active_groups": "layer2|layer3|layer4|fc"
+      },
+      {
+        "runtime_seconds": 16.992,
+        "n_actions": 8,
+        "operators": "NEGGRAD_PLUS|L1_SHRINK|FT|SALUN|NEGGRAD_PLUS|EWC_PB|NEGGRAD_PLUS|WFISHER",
+        "active_groups": "stem|layer1|layer2|layer3|fc"
+      },
+      {
+        "runtime_seconds": 16.956,
+        "n_actions": 8,
+        "operators": "NEGGRAD_PLUS|WFISHER|FT|L1_SHRINK|FT|EWC_PB|RL_FORGET|SALUN",
+        "active_groups": "stem|layer3|layer4|fc"
+      },
+      {
+        "runtime_seconds": 16.923,
+        "n_actions": 8,
+        "operators": "BS|SALUN|FT|WFISHER|BS|L1_SHRINK|FT|WNOISE",
+        "active_groups": "stem|layer3|layer4|fc"
+      }
+    ],
+    "mean_runtime_when_operator_present": {
+      "WFISHER": 9.695,
+      "BS": 8.802,
+      "GA": 8.287,
+      "NEGGRAD_PLUS": 8.241,
+      "SALUN": 8.23,
+      "FT": 8.16,
+      "EWC_PB": 8.064,
+      "WNOISE": 7.796,
+      "RL_FORGET": 7.73,
+      "L1_SHRINK": 7.604
+    },
+    "projection": {
+      "note": "Uncached evaluations x mean runtime. The mean is unreliable on its own -- per-individual cost varies several-fold with the number of active groups and which operators are drawn -- so the worst case is given alongside.",
+      "pilot_uncached_evaluations": 4370,
+      "full_run_20x30_evaluations_before_caching": 620,
+      "full_run_estimate_at_mean_minutes": 79.2,
+      "full_run_estimate_at_max_minutes": 206.0
+    },
+    "wall_clock_total": 33505.68
+  },
+  "outputs": {
+    "pareto_front": "results\\nsga2\\full_loss_kl\\pareto_front.csv",
+    "evaluation_history": "results\\nsga2\\full_loss_kl\\evaluation_history.csv",
+    "generations": "results\\nsga2\\full_loss_kl\\generations.csv",
+    "final_population": "results\\nsga2\\full_loss_kl\\final_population.csv"
+  },
+  "checkpoint_sha256_before": "67dde6058de6ab831e367ff9173e4da15f8ccf3a03d6a224c7d634e296f53968",
+  "checkpoint_sha256_after": "67dde6058de6ab831e367ff9173e4da15f8ccf3a03d6a224c7d634e296f53968",
+  "checkpoint_unchanged": true,
+  "checks": [
+    {
+      "name": "4. gene-to-ID mapping unchanged",
+      "passed": true,
+      "detail": "g=[0, 1, 3, 6, 7] s=[1, 2, 4, 5, 6]"
+    },
+    {
+      "name": "3a. no non-selectable operator reachable",
+      "passed": true,
+      "detail": "blocked ['RL', 'BE', 'AMUN', 'L1_SPARSE', 'FF']"
+    },
+    {
+      "name": "1. NSGA-II ran without failures",
+      "passed": false,
+      "detail": "4368/4370 ok"
+    },
+    {
+      "name": "2. no NaN objective values",
+      "passed": true,
+      "detail": "nan=0"
+    },
+    {
+      "name": "3b. no non-selectable method executed",
+      "passed": true,
+      "detail": "used 10 operators"
+    },
+    {
+      "name": "5. all objectives finite",
+      "passed": true,
+      "detail": "5050 slots"
+    },
+    {
+      "name": "6. runtime logged per individual",
+      "passed": true,
+      "detail": "4370 timed"
+    },
+    {
+      "name": "7. cache hit rate reported",
+      "passed": true,
+      "detail": "680/5050 = 13.5%"
+    },
+    {
+      "name": "8. Pareto front saved",
+      "passed": true,
+      "detail": "50 rows"
+    },
+    {
+      "name": "9. generation history saved",
+      "passed": true,
+      "detail": "5050 rows"
+    },
+    {
+      "name": "10. checkpoint unchanged",
+      "passed": true,
+      "detail": "67dde6058de6ab83"
+    }
+  ]
+}
