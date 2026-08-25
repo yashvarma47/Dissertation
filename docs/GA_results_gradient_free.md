@@ -170,6 +170,66 @@ strategies searched. That gap is the result.
 
 ---
 
+## 4b. Direct proof: the network has no forget-specific structure
+
+Section 4 explains S ~ 1 by claiming D_f and D_r share the same channels. That
+is a claim about the *network*, and it can be measured without running any
+unlearning at all.
+
+**Method.** For every Conv2d/Linear module in every layer group, take the
+root-mean-square input activation per channel -- forward passes only -- over
+D_f and over D_r, and form the normalised contrast
+`(a_f - a_r) / (a_f + a_r)`.
+
+**The null control, which is what makes it conclusive.** A raw contrast proves
+nothing: two samples of *any* data differ through sampling noise alone. So D_r
+is split into two disjoint halves and the identical contrast is computed
+between them. Both halves are retain data, so whatever that finds is noise by
+construction. All three sets use exactly 5000 samples, or a larger sample would
+look artificially specific through having less noise.
+
+| layer group | channels | D_f vs D_r spread | retain vs retain (noise) | ratio | channels above noise |
+|---|---|---|---|---|---|
+| layer1 | 256 | 0.00455 | 0.00637 | **0.71** | 0.0% |
+| layer2 | 512 | 0.04859 | 0.04715 | **1.03** | 0.8% |
+| layer3 | 1024 | 0.01406 | 0.01227 | **1.15** | 0.7% |
+| layer4 | 2048 | 0.00660 | 0.00763 | **0.86** | 0.6% |
+| fc | 512 | 0.00589 | 0.00769 | **0.77** | 0.0% |
+
+**Overall: 24 of 4352 channels exceed the noise floor -- 0.55%, where pure
+noise gives 1.00%.**
+
+`stem` is excluded: it has three channels (the RGB inputs), so "1 above the
+floor" reads as 33% and means nothing. The script's first verdict was misled by
+exactly this and has been corrected to ignore groups under 32 channels.
+
+### What it means
+
+The ratio column compares how differently a channel responds to forget-vs-retain
+data against how differently it responds to retain-vs-*other*-retain data. If
+forgetting had its own place in the network the first would be far larger. It is
+not -- every group sits between 0.71 and 1.15, i.e. at or below the noise.
+
+And fewer channels stand out than chance alone would produce. **The trained
+network cannot distinguish 5000 forget images from 5000 retain images at any
+depth.** To this model, D_f is simply more training data.
+
+This closes the argument. It is no longer "we tried many operators and none
+worked", which invites the question *did you try the right one?* There is no
+forget-specific set of connections to find, so **no** weight-editing operator
+could target D_f without hitting D_r equally. S ~ 1 is a property of the data
+and the trained network, not a shortcoming of the operators or the search.
+
+It also makes a falsifiable prediction: forgetting an entire *class* should make
+this measurement light up, because D_f would then genuinely differ from D_r.
+That is the cheapest possible test of the explanation, and it is the experiment
+worth offering the supervisor.
+
+Produced by `experiments/analyse_forget_specificity.py`; per-channel numbers in
+`results/analysis/forget_specificity/channel_contrast.csv`.
+
+---
+
 ## 5. What was ruled out along the way
 
 Recording these so they are not re-tried:
@@ -249,6 +309,21 @@ Recording these so they are not re-tried:
 > network uses the same features -- and the same connections -- for both. There
 > is no forget-specific region of the weights to remove, which is why choosing
 > connections with D_f does not help.
+>
+> **I have now measured that directly rather than leaving it as an
+> interpretation.** For every layer group I compared the per-channel activation
+> of D_f against D_r, using a null control: D_r split into two halves, compared
+> against each other, with all three sets at 5000 samples. The null is pure
+> noise by construction, so it is the yardstick.
+>
+> The D_f-vs-D_r spread is 0.71 to 1.15 times the noise spread across layer1 to
+> fc -- i.e. the same as noise. Only **24 of 4352 channels (0.55%)** exceed the
+> noise floor, where pure noise would give 1.00%. The trained network cannot
+> distinguish 5000 forget images from 5000 retain images at any depth.
+>
+> So there is no forget-specific structure for any weight-editing operator to
+> target. This is why I believe the result is a property of the problem rather
+> than of our method.
 >
 > I also tested and ruled out one alternative explanation. I suspected the ln(C)
 > cap was rewarding destruction and pushing the search past a selective

@@ -1,0 +1,74 @@
+[
+  {
+    "group": "stem",
+    "channels": 3,
+    "real_sd": 0.0006355339601358629,
+    "null_sd": 0.00021404949629671524,
+    "ratio_sd": 2.9690981344561833,
+    "real_max_abs": 0.0032073038164526224,
+    "null_max_abs": 0.0020655961707234383,
+    "null_p99": 0.0020591366500593723,
+    "channels_beyond_noise": 1,
+    "pct_beyond_noise": 33.333333333333336
+  },
+  {
+    "group": "layer1",
+    "channels": 256,
+    "real_sd": 0.004554411467099961,
+    "null_sd": 0.006370335187166713,
+    "ratio_sd": 0.7149406323665667,
+    "real_max_abs": 0.02543211355805397,
+    "null_max_abs": 0.031242309138178825,
+    "null_p99": 0.0273960516788065,
+    "channels_beyond_noise": 0,
+    "pct_beyond_noise": 0.0
+  },
+  {
+    "group": "layer2",
+    "channels": 512,
+    "real_sd": 0.04859135785825709,
+    "null_sd": 0.047153659999471936,
+    "ratio_sd": 1.030489634501357,
+    "real_max_abs": 1.0,
+    "null_max_abs": 1.0,
+    "null_p99": 0.016316921450197693,
+    "channels_beyond_noise": 4,
+    "pct_beyond_noise": 0.78125
+  },
+  {
+    "group": "layer3",
+    "channels": 1024,
+    "real_sd": 0.014057479145053436,
+    "null_sd": 0.01226930307752173,
+    "ratio_sd": 1.1457438989185764,
+    "real_max_abs": 0.39912667870521545,
+    "null_max_abs": 0.3489193618297577,
+    "null_p99": 0.01798911625519394,
+    "channels_beyond_noise": 7,
+    "pct_beyond_noise": 0.68359375
+  },
+  {
+    "group": "layer4",
+    "channels": 2048,
+    "real_sd": 0.006595908411833112,
+    "null_sd": 0.0076254592109700385,
+    "ratio_sd": 0.8649850755668842,
+    "real_max_abs": 0.031674858182668686,
+    "null_max_abs": 0.029115980491042137,
+    "null_p99": 0.020824668090790505,
+    "channels_beyond_noise": 13,
+    "pct_beyond_noise": 0.634765625
+  },
+  {
+    "group": "fc",
+    "channels": 512,
+    "real_sd": 0.005888306387662145,
+    "null_sd": 0.007688152454217012,
+    "ratio_sd": 0.7658935515036986,
+    "real_max_abs": 0.015959421172738075,
+    "null_max_abs": 0.01884988509118557,
+    "null_p99": 0.01780223887413739,
+    "channels_beyond_noise": 0,
+    "pct_beyond_noise": 0.0
+  }
+]

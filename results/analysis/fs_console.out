@@ -1,0 +1,40 @@
+====================================================================================================
+IS THERE ANY FORGET-SPECIFIC STRUCTURE IN THE NETWORK?
+====================================================================================================
+  device cuda:0   5000 samples per set
+  three sets, all the same size:
+    D_f            the forget set
+    D_r half A     retain data
+    D_r half B     different retain data  <- the null control
+
+----------------------------------------------------------------------------------------------------
+RESULTS PER LAYER GROUP
+----------------------------------------------------------------------------------------------------
+  group     channels  spread real  spread null   ratio  above noise
+  stem             3      0.00064      0.00021    2.97      1 (33.3%)
+  layer1         256      0.00455      0.00637    0.71      0 (0.0%)
+  layer2         512      0.04859      0.04715    1.03      4 (0.8%)
+  layer3        1024      0.01406      0.01227    1.15      7 (0.7%)
+  layer4        2048      0.00660      0.00763    0.86     13 (0.6%)
+  fc             512      0.00589      0.00769    0.77      0 (0.0%)
+
+  Reading this table:
+    'spread real' -- how different D_f looks from D_r, per channel
+    'spread null' -- how different retain data looks from OTHER
+                     retain data. This is pure noise by construction.
+    'ratio'       -- real / null. Near 1.0 means D_f is
+                     indistinguishable from more retain data.
+    'above noise' -- channels exceeding the null's 99th percentile.
+                     Pure noise would give about 1%.
+
+====================================================================================================
+VERDICT
+====================================================================================================
+  ratio of real to null spread: median 0.95, max 2.97 (in stem)
+  channels above the noise floor: median 0.7%
+
+  WEAK forget-specific structure.
+  Slightly more separation than noise, but not enough for an
+  operator to exploit reliably.
+
+  wrote results\analysis\forget_specificity\channel_contrast.csv
