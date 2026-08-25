@@ -476,6 +476,14 @@ class NegGradPlus(GradientOperatorBase):
 #: ``registry.build_operator`` raises a clear NotImplementedError naming them.
 #: Registering stubs here would let a chromosome select one and only fail deep
 #: inside an SEC evaluation instead of at decode time.
+# The gradient-free family is split across the two chromosome channels so the
+# genome keeps its (b, g, s, d_g, d_s) shape and its length of 30. This channel
+# carries the REMOVAL operators -- edits that take a connection out of service.
+# See medus/operators/gradient_free.py for why the split is drawn here.
+from medus.operators.gradient_free import (  # noqa: E402
+    Mask, Prune, RandomPrune, Reinitialize, SignFlip,
+)
+
 GRADIENT_OPERATORS: dict[str, Any] = {
     "GA": GradientAscent,
     "FT": FineTune,
@@ -485,4 +493,10 @@ GRADIENT_OPERATORS: dict[str, Any] = {
     "BS": BoundaryShrink,
     "NEGGRAD_PLUS": NegGradPlus,
     "RL_FORGET": RandomLabelForget,
+    # --- gradient-free removal channel (added 2026-08-25) ------------------
+    "MASK": Mask,
+    "PRUNE": Prune,
+    "RANDOM_PRUNE": RandomPrune,
+    "REINIT": Reinitialize,
+    "SIGN_FLIP": SignFlip,
 }

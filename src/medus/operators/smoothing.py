@@ -1018,6 +1018,12 @@ class FisherPullBack(UnlearningOperator):
 #: L1_SPARSE is present but is marked `selectable: false` in the lookup table:
 #: it is composite (retain CE + L1 penalty) and is kept only as a runnable
 #: baseline reference. Its atomic replacement is L1_SHRINK.
+# This channel carries the gradient-free MODULATION operators -- graded edits
+# and repair, as opposed to the removal operators in the other channel.
+from medus.operators.gradient_free import (  # noqa: E402
+    Clip, Damp, Noise, Quantize, Reset,
+)
+
 SMOOTHING_OPERATORS: dict[str, Any] = {
     "WNOISE": WeightNoise,
     "L1_SPARSE": L1Sparse,
@@ -1025,4 +1031,10 @@ SMOOTHING_OPERATORS: dict[str, Any] = {
     "SALUN": SalUn,
     "WFISHER": Wfisher,
     "EWC_PB": FisherPullBack,
+    # --- gradient-free modulation channel (added 2026-08-25) --------------
+    "DAMP": Damp,
+    "NOISE": Noise,
+    "CLIP": Clip,
+    "QUANTIZE": Quantize,
+    "RESET": Reset,
 }

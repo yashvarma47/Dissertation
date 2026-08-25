@@ -218,17 +218,46 @@ def test_known_composite_methods_are_not_selectable() -> None:
 
 
 def test_selectable_ids_are_exactly_the_audited_set() -> None:
-    """IDs did not shift in the Phase 6e cleanup; only selectability changed."""
+    """The selectable set is the gradient-free family, and only that.
+
+    Updated 2026-08-25. IDs still never shift -- the ten gradient-free entries
+    were APPENDED (gradient 8-12, smoothing 7-11) and the previous ten were
+    demoted in place, so every id in results/nsga2/full_loss_kl/ still resolves
+    to the operator that produced it.
+
+    The split across the two channels keeps the genome at (b, g, s, d_g, d_s)
+    with five selectable operators per channel, exactly as before, so chromosome
+    length and search-space shape are unchanged.
+    """
     from medus.operators import selectable_operator_ids, selectable_operators
 
-    assert selectable_operator_ids("gradient") == [0, 1, 3, 6, 7]
-    assert selectable_operator_ids("smoothing") == [1, 2, 4, 5, 6]
+    assert selectable_operator_ids("gradient") == [8, 9, 10, 11, 12]
+    assert selectable_operator_ids("smoothing") == [7, 8, 9, 10, 11]
     assert selectable_operators("gradient") == [
-        "GA", "FT", "BS", "NEGGRAD_PLUS", "RL_FORGET"
+        "MASK", "PRUNE", "RANDOM_PRUNE", "REINIT", "SIGN_FLIP"
     ]
     assert selectable_operators("smoothing") == [
-        "SALUN", "WFISHER", "WNOISE", "L1_SHRINK", "EWC_PB"
+        "DAMP", "NOISE", "CLIP", "QUANTIZE", "RESET"
     ]
+
+
+def test_the_superseded_operators_are_kept_but_unselectable() -> None:
+    """Demoted, not deleted: the 50 x 100 baseline stays interpretable.
+
+    Every previously selectable operator must still be implemented and still
+    resolve by id, so past results can be read and the change is revertible by
+    flipping one flag per entry.
+    """
+    from medus.operators import (
+        implemented_operators,
+        is_selectable,
+        operator_spec,
+    )
+
+    for family, ids in (("gradient", [0, 1, 3, 6, 7]), ("smoothing", [1, 2, 4, 5, 6])):
+        for oid in ids:
+            assert not is_selectable(family, oid), f"{family} {oid} should be demoted"
+            assert operator_spec(family, oid)["name"] in implemented_operators(family)
 
 
 def test_no_config_claims_a_direct_port() -> None:

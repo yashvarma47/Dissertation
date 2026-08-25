@@ -84,7 +84,11 @@ gradient_operators:
     name: GA
     full_name: Gradient Ascent Forget Update -- one layer-wise update that
                increases the loss on D_f
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one update loop over D_f descending -CE(f(x_f), y_f)
@@ -108,7 +112,11 @@ gradient_operators:
     name: FT
     full_name: Gradient Descent Retain Update -- one layer-wise update that
                reduces the loss on D_r
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one update loop over D_r descending CE(f(x_r), y_r)
@@ -161,7 +169,11 @@ gradient_operators:
     name: BS
     full_name: Boundary-Label Forget Update -- one layer-wise update towards
                FGSM-derived nearest-wrong labels
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one update loop over D_f descending CE(f(x_f), y_adv), where
@@ -232,7 +244,11 @@ gradient_operators:
     name: NEGGRAD_PLUS
     full_name: Joint Ascent-Descent Update (NegGrad+) -- one combined loss over
                D_r and D_f, one backward, one update
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one update loop descending
@@ -264,7 +280,11 @@ gradient_operators:
     name: RL_FORGET
     full_name: Random-Label Forget Update -- one layer-wise update on D_f with
                uniformly resampled labels
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one update loop over D_f descending CE(f(x_f), y_random)
@@ -296,6 +316,133 @@ gradient_operators:
       - {lr: 0.010, epochs: 1}   # 0.6895 / 0.6133
       - {lr: 0.012, epochs: 1}   # 0.4746 / 0.4287
       - {lr: 0.015, epochs: 1}   # 0.2852 / 0.2646
+
+# --------------------------------------------------------------------------
+# GRADIENT-FREE REMOVAL OPERATORS (ids 8-12), added 2026-08-25.
+#
+# Supervisor direction after the 25 August call: replace the mixed
+# gradient/smoothing library with a single gradient-free family. Two measured
+# results drove it.
+#
+#   * Full-fidelity re-evaluation of the 50 x 100 front put selectivity at
+#     S = 1.002 median, 1.047 best -- damage exactly indiscriminate.
+#   * Gradient operators were ~70% of the 9.31-hour runtime
+#     (1.035 s/action + 2.296 s fixed), so tuning cost an overnight run each
+#     time.
+#
+# These operators do NO forward-backward pass and run no optimiser. Their only
+# data contact is the selection step, which uses forward passes over D_f and
+# D_r to decide WHICH connections to edit -- the supervisor's requirement:
+# "the connections to change must be chosen using the forget set D_f;
+# otherwise, the operators will damage the forgotten and retained data
+# equally."
+#
+# The ten operators are split across the two chromosome channels so the genome
+# keeps its (b, g, s, d_g, d_s) shape and length of 30. This channel holds the
+# REMOVAL operators; the modulation half is in smoothing_operators ids 7-11.
+#
+# `ratio` is the fraction of the group's Conv2d/Linear weights selected.
+# Ladders are conservative pending calibration: SIGN_FLIP and REINIT destroy
+# more per selected weight than MASK, so their ratios are smaller at the same
+# level. THESE ARE NOT YET CALIBRATED against measured forget/test accuracy the
+# way the gradient ladders were -- that is the next step.
+# --------------------------------------------------------------------------
+  8:
+    name: MASK
+    full_name: Forget-Selected Connection Mask -- switch selected connections off
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, theta[mask] <- 0
+    reference: none -- MED-US original; selection criterion follows Wanda
+               (Sun et al., 2024) and the forget-direction principle of DAMP
+    provenance: original
+    requires: [forget, retain]
+    selection_rule: forget_contrast
+    levels:
+      - {ratio: 0.01}
+      - {ratio: 0.05}
+      - {ratio: 0.10}
+      - {ratio: 0.20}
+      - {ratio: 0.40}
+  9:
+    name: PRUNE
+    full_name: Magnitude Prune -- switch weak connections off
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, theta[smallest magnitude] <- 0
+    # Data-free ON PURPOSE. This is the control for MASK: same write, selection
+    # by magnitude instead of by D_f. If MASK forgets selectively and PRUNE does
+    # not, the difference is attributable to forget-informed selection.
+    reference: sparsity-unlearning argument of Liu et al. (2024)
+    provenance: original
+    requires: []
+    selection_rule: magnitude
+    levels:
+      - {ratio: 0.01}
+      - {ratio: 0.05}
+      - {ratio: 0.10}
+      - {ratio: 0.20}
+      - {ratio: 0.40}
+  10:
+    name: RANDOM_PRUNE
+    full_name: Random Prune -- switch random connections off
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, theta[random subset] <- 0
+    # The null model for the family. Any operator that cannot beat RANDOM_PRUNE
+    # is not exploiting structure, and the search should reveal that.
+    reference: none -- MED-US original
+    provenance: original
+    requires: []
+    selection_rule: random
+    levels:
+      - {ratio: 0.01}
+      - {ratio: 0.05}
+      - {ratio: 0.10}
+      - {ratio: 0.20}
+      - {ratio: 0.40}
+  11:
+    name: REINIT
+    full_name: Re-initialise -- give selected connections new random values
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, theta[mask] <- N(0, std(theta)^2)
+    # Stronger than MASK: zeroing removes a contribution, re-initialising
+    # replaces it with noise at the layer's own scale. Smaller ratios as a
+    # result.
+    reference: none -- MED-US original
+    provenance: original
+    requires: [forget, retain]
+    selection_rule: forget_contrast
+    levels:
+      - {ratio: 0.005}
+      - {ratio: 0.01}
+      - {ratio: 0.03}
+      - {ratio: 0.08}
+      - {ratio: 0.20}
+  12:
+    name: SIGN_FLIP
+    full_name: Sign Flip -- make selected connections opposite in sign
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, theta[mask] <- -theta[mask]
+    # The most aggressive edit in the family and the only magnitude-preserving
+    # one. Expect a narrow useful range; ratios are the smallest of the five.
+    reference: none -- MED-US original
+    provenance: original
+    requires: [forget, retain]
+    selection_rule: forget_contrast
+    levels:
+      - {ratio: 0.002}
+      - {ratio: 0.005}
+      - {ratio: 0.01}
+      - {ratio: 0.03}
+      - {ratio: 0.08}
 
 # --------------------------------------------------------------------------
 # Smoothing / regularisation operators -- selected by s_i, dosed by d_s,i.
@@ -341,7 +488,11 @@ smoothing_operators:
     full_name: Saliency-Masked Restore Update -- one masked parameter write that
                reverts non-salient coordinates (ATOMIC ACTION EXTRACTED FROM
                SalUn; not the full SalUn method)
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one direct parameter write,
@@ -369,7 +520,11 @@ smoothing_operators:
     name: WFISHER
     full_name: WoodFisher-Weighted Direct Update -- one second-order influence
                write (ATOMIC ACTION; not the full Fisher Forgetting method)
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one direct parameter write,
@@ -418,7 +573,11 @@ smoothing_operators:
     name: WNOISE
     full_name: Relative Weight Noise -- one direct noise write, scaled per
                parameter tensor (theta += eps * sigma * std(theta))
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one direct parameter write of relative Gaussian noise
@@ -452,7 +611,11 @@ smoothing_operators:
     name: L1_SHRINK
     full_name: L1 Shrinkage Update -- one direct soft-thresholding write,
                theta <- sign(theta) * max(|theta| - lambda, 0)
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one direct parameter write (proximal L1 operator), no data,
@@ -486,7 +649,11 @@ smoothing_operators:
     full_name: Fisher-Weighted Pull-Back Update (EWC-style) -- one direct write
                pulling weights back towards their pre-operator anchor in
                proportion to retain-set Fisher information
-    selectable: true
+    # DEMOTED 2026-08-25: superseded by the gradient-free family. Kept in
+    # full -- id, ladder and provenance unchanged -- so the 50 x 100
+    # baseline in results/nsga2/full_loss_kl/ remains interpretable and the
+    # change is one flag away from being reverted.
+    selectable: false
     atomic: true
     role: operator
     atomic_action: one direct parameter write,
@@ -529,3 +696,110 @@ smoothing_operators:
       - {lambda: 0.3, fisher_quantile: 0.99}
       - {lambda: 0.4, fisher_quantile: 0.99}
       - {lambda: 0.6, fisher_quantile: 0.99}
+
+# --------------------------------------------------------------------------
+# GRADIENT-FREE MODULATION OPERATORS (ids 7-11), added 2026-08-25.
+# The graded / repair half of the gradient-free family; see the header above
+# gradient_operators id 8 for why the family is split across two channels.
+# --------------------------------------------------------------------------
+  7:
+    name: DAMP
+    full_name: Damp -- make selected connections weaker
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, theta[mask] <- (1 - strength) * theta[mask]
+    # Multiplicative, so it is scale-free across layer groups and can never
+    # drive a weight past zero -- the failure mode that made L1_SPARSE collapse
+    # at high intensity. strength = 1 is exactly MASK.
+    reference: none -- MED-US original
+    provenance: original
+    requires: [forget, retain]
+    selection_rule: forget_contrast
+    levels:
+      - {ratio: 0.05, strength: 0.10}
+      - {ratio: 0.10, strength: 0.25}
+      - {ratio: 0.20, strength: 0.50}
+      - {ratio: 0.30, strength: 0.75}
+      - {ratio: 0.40, strength: 0.90}
+  8:
+    name: NOISE
+    full_name: Masked Relative Weight Noise -- perturb selected connections
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, theta[mask] += sigma * std(theta) * eps
+    # The masked counterpart of WNOISE (id 4), which perturbs a whole group
+    # indiscriminately. Comparing the two isolates the value of targeting.
+    reference: none -- MED-US original; WNOISE with forget-informed masking
+    provenance: original
+    requires: [forget, retain]
+    selection_rule: forget_contrast
+    levels:
+      - {ratio: 0.05, sigma: 0.10}
+      - {ratio: 0.10, sigma: 0.25}
+      - {ratio: 0.20, sigma: 0.50}
+      - {ratio: 0.30, sigma: 1.00}
+      - {ratio: 0.40, sigma: 2.00}
+  9:
+    name: CLIP
+    full_name: Clip -- limit how large selected weights may become
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, theta[mask] <- clamp(theta[mask], -c, +c)
+    # c = limit * std(theta), relative for cross-group comparability. A loose
+    # limit is a genuine no-op rather than a small perturbation, which gives the
+    # search a free low-intensity rung.
+    reference: none -- MED-US original
+    provenance: original
+    requires: [forget, retain]
+    selection_rule: forget_contrast
+    levels:
+      - {ratio: 0.10, limit: 3.0}
+      - {ratio: 0.20, limit: 2.0}
+      - {ratio: 0.30, limit: 1.0}
+      - {ratio: 0.40, limit: 0.5}
+      - {ratio: 0.50, limit: 0.2}
+  10:
+    name: QUANTIZE
+    full_name: Quantize -- reduce the precision of selected weights
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, uniform quantisation to 2^bits levels
+    # The gentlest operator in the family. Premise: if per-sample memorisation
+    # lives in low-order bits, discarding them removes it while leaving the
+    # coarse structure that supports generalisation.
+    reference: none -- MED-US original
+    provenance: original
+    requires: [forget, retain]
+    selection_rule: forget_contrast
+    levels:
+      - {ratio: 0.10, bits: 8}
+      - {ratio: 0.20, bits: 6}
+      - {ratio: 0.30, bits: 4}
+      - {ratio: 0.40, bits: 2}
+      - {ratio: 0.50, bits: 1}
+  11:
+    name: RESET
+    full_name: Reset -- restore selected connections to their original values
+    selectable: true
+    atomic: true
+    role: operator
+    atomic_action: one direct write, theta[mask] <- theta_original[mask]
+    # A REPAIR operator, and a no-op as the first action of a strategy: with
+    # nothing changed yet the snapshot equals the current weights. Its value is
+    # later in a sequence -- undoing damage a previous operator did to
+    # connections that turned out to matter, which a search can discover and a
+    # hand-designed pipeline would not.
+    reference: none -- MED-US original
+    provenance: original
+    requires: [forget, retain]
+    selection_rule: forget_contrast
+    levels:
+      - {ratio: 0.05}
+      - {ratio: 0.10}
+      - {ratio: 0.20}
+      - {ratio: 0.35}
+      - {ratio: 0.50}

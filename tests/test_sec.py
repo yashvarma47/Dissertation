@@ -90,8 +90,8 @@ def test_bounds_expose_only_selectable_operators(sec: SEC) -> None:
     # 5 + 5 atomic operators after the Phase 6e cleanup. IDs are non-contiguous
     # for two reasons: unported entries (gradient 4/5, smoothing 3) and demoted
     # composite methods (gradient 2 RL, smoothing 0 L1_SPARSE).
-    assert sec.bounds.gradient_operator_ids == (0, 1, 3, 6, 7)
-    assert sec.bounds.smoothing_operator_ids == (1, 2, 4, 5, 6)
+    assert sec.bounds.gradient_operator_ids == (8, 9, 10, 11, 12)
+    assert sec.bounds.smoothing_operator_ids == (7, 8, 9, 10, 11)
 
 
 def test_sec_cannot_decode_a_non_selectable_method(sec: SEC) -> None:
@@ -165,7 +165,7 @@ def ga_chromosome(sec: SEC) -> Chromosome:
     chromosome = Chromosome.identity(sec.bounds)
     index = group_index(sec, "layer4")
     chromosome.b[index] = 1
-    chromosome.g[index] = 0     # GA
+    chromosome.g[index] = 0     # MASK (first selectable gradient-channel op)
     chromosome.d_g[index] = 3   # MEDIUM
     return chromosome
 
@@ -173,7 +173,7 @@ def ga_chromosome(sec: SEC) -> Chromosome:
 def test_ga_decodes_to_one_action(sec: SEC, ga_chromosome: Chromosome) -> None:
     strategy = decode(ga_chromosome, sec.registry.names)
     assert len(strategy.actions) == 1
-    assert strategy.actions[0].operator_name == "GA"
+    assert strategy.actions[0].operator_name == "MASK"
     assert strategy.actions[0].group_name == "layer4"
 
 
@@ -186,9 +186,9 @@ def test_ga_changes_only_its_layer_group(sec: SEC, ga_chromosome: Chromosome) ->
         name for name, tensor in after.items()
         if not torch.equal(tensor.cpu(), before[name])
     }
-    assert changed, "GA changed nothing at all"
+    assert changed, "MASK changed nothing at all"
     assert all(name.startswith("layer4.") for name in changed), (
-        f"GA leaked outside layer4: {sorted(changed - {n for n in changed if n.startswith('layer4.')})}"
+        f"MASK leaked outside layer4: {sorted(changed - {n for n in changed if n.startswith('layer4.')})}"
     )
 
 
@@ -198,7 +198,7 @@ def test_ga_produces_finite_metrics(sec: SEC, ga_chromosome: Chromosome) -> None
     for value in (result.obj1, result.obj2, result.obj3,
                   result.forget_loss, result.test_loss, result.mia_auc):
         assert np.isfinite(value), f"non-finite metric: {value}"
-    assert result.operator_names_used == ["GA"]
+    assert result.operator_names_used == ["MASK"]
     assert result.runtime_seconds > 0
 
 
@@ -206,7 +206,7 @@ def test_ga_result_records_the_operator_execution(sec: SEC, ga_chromosome) -> No
     result = sec.evaluate(ga_chromosome)
     assert len(result.operator_results) == 1
     record = result.operator_results[0]
-    assert record["operator"] == "GA"
+    assert record["operator"] == "MASK"
     assert record["group"] == "layer4"
     assert record["steps"] > 0
     assert record["parameter_delta_norm"] > 0
@@ -223,9 +223,10 @@ def wnoise_chromosome(sec: SEC) -> Chromosome:
     index = group_index(sec, "fc")
     chromosome.b[index] = 1
     # Resolve the gene from the selectable-ID tuple; it is not the lookup ID and
-    # it shifts as the library changes (WNOISE moved 1 -> 2 when the Phase 6e
-    # cleanup demoted composite L1_SPARSE).
-    chromosome.s[index] = sec.bounds.smoothing_operator_ids.index(4)
+    # it shifts as the library changes. WNOISE moved 1 -> 2 in the Phase 6e
+    # cleanup, then was demoted entirely on 2026-08-25; NOISE (lookup id 8) is
+    # its forget-masked replacement and what this test now exercises.
+    chromosome.s[index] = sec.bounds.smoothing_operator_ids.index(8)
     chromosome.d_s[index] = 3   # MEDIUM
     return chromosome
 
@@ -239,7 +240,11 @@ def test_wnoise_changes_only_its_layer_group(sec: SEC, wnoise_chromosome) -> Non
         name for name, tensor in after.items()
         if not torch.equal(tensor.cpu(), before[name])
     }
-    assert changed == {"fc.weight", "fc.bias"}
+    # NOISE touches weights only. "Connection" is a weight-matrix notion, so
+    # the selection step never marks a bias -- unlike WNOISE, which perturbed
+    # every parameter tensor in the group indiscriminately. The layer-group
+    # containment property under test is unaffected.
+    assert changed == {"fc.weight"}
 
 
 def test_wnoise_is_deterministic(sec: SEC, wnoise_chromosome) -> None:
@@ -255,10 +260,10 @@ def test_wnoise_is_deterministic(sec: SEC, wnoise_chromosome) -> None:
 
 def test_wnoise_uses_the_smoothing_channel(sec: SEC, wnoise_chromosome) -> None:
     result = sec.evaluate(wnoise_chromosome)
-    assert result.operator_names_used == ["WNOISE"]
+    assert result.operator_names_used == ["NOISE"]
     assert result.decoded_actions[0]["family"] == "smoothing"
     # MEDIUM, relative sigma calibrated in Phase 6c
-    assert result.decoded_actions[0]["hparams"]["sigma"] == 1.0
+    assert result.decoded_actions[0]["hparams"]["sigma"] == 0.5
 
 
 # --------------------------------------------------------------------------
@@ -332,7 +337,7 @@ def test_divergence_returns_a_failed_result_not_an_exception(sec: SEC) -> None:
 
     result = sec.evaluate(chromosome)
 
-    # At the configured intensity GA may or may not diverge; either outcome is
+    # At the configured intensity MASK may or may not diverge; either outcome is
     # valid, but the result must always be well-formed and finite-or-penalty.
     assert result.status in {"ok", "failed"}
     if result.status == "failed":

@@ -1199,10 +1199,12 @@ def test_implemented_operator_list() -> None:
     search space; this one describes what can be executed at all.
     """
     assert implemented_operators("gradient") == [
-        "GA", "FT", "RL", "BS", "NEGGRAD_PLUS", "RL_FORGET"
+        "GA", "FT", "RL", "BS", "NEGGRAD_PLUS", "RL_FORGET",
+        "MASK", "PRUNE", "RANDOM_PRUNE", "REINIT", "SIGN_FLIP",
     ]
     assert implemented_operators("smoothing") == [
-        "L1_SPARSE", "SALUN", "WFISHER", "WNOISE", "L1_SHRINK", "EWC_PB"
+        "L1_SPARSE", "SALUN", "WFISHER", "WNOISE", "L1_SHRINK", "EWC_PB",
+        "DAMP", "NOISE", "CLIP", "QUANTIZE", "RESET",
     ]
 
 
@@ -1220,13 +1222,20 @@ def test_selectable_is_a_strict_subset_of_implemented() -> None:
         selectable = set(selectable_operator_ids(family))
         implemented = set(implemented_operator_ids(family))
         assert selectable < implemented, f"{family}: selectable must be a strict subset"
+        # Since 2026-08-25 the difference is the whole superseded library --
+        # the composites AND the gradient-based operators -- not just the
+        # composites. Every one of them must still be implemented.
+        assert implemented - selectable, f"{family}: nothing was demoted"
 
+    # Before 2026-08-25 this difference was exactly the demoted composites.
+    # It is now the whole superseded library: the composite RL plus the five
+    # gradient-based operators the gradient-free family replaced.
     assert set(implemented_operators("gradient")) - set(
         selectable_operators("gradient")
-    ) == {"RL"}
+    ) == {"RL", "GA", "FT", "BS", "NEGGRAD_PLUS", "RL_FORGET"}
     assert set(implemented_operators("smoothing")) - set(
         selectable_operators("smoothing")
-    ) == {"L1_SPARSE"}
+    ) == {"L1_SPARSE", "SALUN", "WFISHER", "WNOISE", "L1_SHRINK", "EWC_PB"}
 
 
 def test_implemented_ids_are_not_assumed_contiguous() -> None:
@@ -1235,13 +1244,15 @@ def test_implemented_ids_are_not_assumed_contiguous() -> None:
     Gene values therefore differ from lookup IDs and shift as the library
     changes -- the breakage the selectable-ID indirection exists to prevent.
     """
-    assert implemented_operator_ids("gradient") == [0, 1, 2, 3, 6, 7]
-    assert implemented_operator_ids("smoothing") == [0, 1, 2, 4, 5, 6]
+    assert implemented_operator_ids("gradient") == [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12]
+    assert implemented_operator_ids("smoothing") == [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11]
 
 
 def test_operator_counts_match_the_lookup_table() -> None:
-    assert n_operators("gradient") == 8   # + RL_FORGET
-    assert n_operators("smoothing") == 7  # + L1_SHRINK, EWC_PB
+    # 8 + 5 gradient-free removal operators (ids 8-12)
+    assert n_operators("gradient") == 13
+    # 7 + 5 gradient-free modulation operators (ids 7-11)
+    assert n_operators("smoothing") == 12
 
 
 def test_describe_is_human_readable() -> None:

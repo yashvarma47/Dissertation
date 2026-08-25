@@ -13,6 +13,7 @@ import pytest
 
 from medus.chromosome import Chromosome, ChromosomeBounds, decode
 from medus.models import build_model, build_registry
+from medus.operators import selectable_operators
 from medus.utils.config import load_config
 
 L = 6
@@ -38,8 +39,12 @@ def full_bounds() -> ChromosomeBounds:
 
 
 #: Lookup-table IDs of the operators these tests address by name.
-WNOISE_LOOKUP_ID = 4
-L1_SHRINK_LOOKUP_ID = 5
+#: Updated 2026-08-25: WNOISE and L1_SHRINK were demoted with the rest of the
+#: superseded library, so the smoothing-channel tests now address their
+#: gradient-free counterparts. NOISE is WNOISE with forget-informed masking;
+#: DAMP is the graded weakening operator that replaced L1_SHRINK's role.
+WNOISE_LOOKUP_ID = 8      # NOISE
+L1_SHRINK_LOOKUP_ID = 7   # DAMP
 
 
 def smoothing_gene(bounds: ChromosomeBounds, lookup_id: int) -> int:
@@ -85,12 +90,13 @@ def test_selectable_ids_are_lookup_table_ids_not_positions(bounds) -> None:
     composite methods (gradient 2 RL; smoothing 0 L1_SPARSE). Storing counts
     instead of IDs would let gene 0 select a non-selectable operator.
     """
-    assert bounds.gradient_operator_ids == (0, 1, 3, 6, 7)
-    assert bounds.smoothing_operator_ids == (1, 2, 4, 5, 6)
-    assert bounds.gradient_operator_id(2) == 3      # BS, skipping demoted RL
-    assert bounds.gradient_operator_id(4) == 7      # RL_FORGET
-    assert bounds.smoothing_operator_id(0) == 1     # SALUN, skipping L1_SPARSE
-    assert bounds.smoothing_operator_id(2) == 4     # WNOISE
+    assert bounds.gradient_operator_ids == (8, 9, 10, 11, 12)
+    assert bounds.smoothing_operator_ids == (7, 8, 9, 10, 11)
+    assert bounds.gradient_operator_id(0) == 8      # MASK -- gene 0 is NOT id 0
+    assert bounds.gradient_operator_id(2) == 10     # RANDOM_PRUNE
+    assert bounds.gradient_operator_id(4) == 12     # SIGN_FLIP
+    assert bounds.smoothing_operator_id(0) == 7     # DAMP -- gene 0 is NOT id 0
+    assert bounds.smoothing_operator_id(2) == 9     # CLIP
 
 
 def test_every_selectable_operator_is_buildable(bounds) -> None:
@@ -103,8 +109,10 @@ def test_every_selectable_operator_is_buildable(bounds) -> None:
 
 
 def test_full_bounds_cover_the_whole_lookup_table(full_bounds) -> None:
-    assert full_bounds.n_gradient_operators == 8  # incl. BE, AMUN, RL, RL_FORGET
-    assert full_bounds.n_smoothing_operators == 7  # incl. L1_SPARSE, FF
+    # 8 original + 5 gradient-free removal operators (ids 8-12)
+    assert full_bounds.n_gradient_operators == 13
+    # 7 original + 5 gradient-free modulation operators (ids 7-11)
+    assert full_bounds.n_smoothing_operators == 12
     assert full_bounds.smoothing_enabled is True
 
 
@@ -114,8 +122,8 @@ def test_genome_length_is_five_times_l(bounds) -> None:
 
 def test_gene_bounds(full_bounds) -> None:
     assert full_bounds.gene_bounds("b") == (0, 1)
-    assert full_bounds.gene_bounds("g") == (0, 7)
-    assert full_bounds.gene_bounds("s") == (0, 6)
+    assert full_bounds.gene_bounds("g") == (0, 12)
+    assert full_bounds.gene_bounds("s") == (0, 11)
     assert full_bounds.gene_bounds("d_g") == (0, 5)
     assert full_bounds.gene_bounds("d_s") == (0, 5)
 
@@ -156,8 +164,8 @@ def test_bounds_reject_an_empty_gradient_channel() -> None:
 
 
 def test_search_space_size_is_reported(full_bounds) -> None:
-    # per group: 2 (b) x 8 (g) x 6 (d_g) x 7 (s) x 6 (d_s) = 4032
-    assert full_bounds.search_space_size() == 4032**L
+    # per group: 2 (b) x 13 (g) x 6 (d_g) x 12 (s) x 6 (d_s) = 11232
+    assert full_bounds.search_space_size() == 11232**L
 
 
 # --------------------------------------------------------------------------
@@ -282,20 +290,24 @@ def test_single_action_decodes_correctly(bounds) -> None:
     chromosome = make(
         bounds,
         b=[0, 0, 0, 1, 0, 0],   # layer3 only
-        g=[0, 0, 0, 0, 0, 0],   # GA
+        g=[0, 0, 0, 0, 0, 0],   # first selectable gradient-channel operator
         d_g=[0, 0, 0, 3, 0, 0], # MEDIUM
     )
     strategy = decode(chromosome, GROUP_NAMES)
+
+    expected = selectable_operators("gradient")[0]
 
     assert len(strategy) == 1
     action = strategy.actions[0]
     assert action.group_name == "layer3"
     assert action.group_index == 3
     assert action.family == "gradient"
-    assert action.operator_name == "GA"
+    assert action.operator_name == expected
     assert action.level == 3
     assert action.level_name == "MEDIUM"
-    assert action.hparams["lr"] > 0 and action.hparams["epochs"] >= 1
+    # Gradient-free operators are dosed by the fraction of connections they
+    # touch, not by a learning rate and an epoch count.
+    assert 0.0 < action.hparams["ratio"] <= 1.0
 
 
 def test_actions_are_emitted_in_forward_layer_order(bounds) -> None:
@@ -363,10 +375,10 @@ def test_nonzero_smoothing_intensity_creates_a_smoothing_action(bounds) -> None:
     assert len(strategy) == 1
     action = strategy.actions[0]
     assert action.family == "smoothing"
-    assert action.operator_name == "WNOISE"
+    assert action.operator_name == "NOISE"
     assert action.group_name == "layer2"
     assert action.level == 4 and action.level_name == "HIGH"
-    assert action.hparams["sigma"] == 1.5  # relative sigma, calibrated Phase 6c
+    assert action.hparams["sigma"] == 1.0  # relative sigma, calibrated Phase 6c
 
 
 def test_smoothing_gene_selects_between_the_two_operators(bounds) -> None:
@@ -378,7 +390,7 @@ def test_smoothing_gene_selects_between_the_two_operators(bounds) -> None:
             bounds, b=[1] + [0] * 5, s=[gene] + [0] * 5, d_s=[3] + [0] * 5
         )
         names.append(decode(chromosome, GROUP_NAMES).actions[0].operator_name)
-    assert names == ["L1_SHRINK", "WNOISE"]
+    assert names == ["DAMP", "NOISE"]
 
 
 def test_inactive_group_makes_smoothing_genes_inert(bounds) -> None:
@@ -400,8 +412,8 @@ def test_both_channels_can_fire_on_one_group(bounds) -> None:
     )
     strategy = decode(chromosome, GROUP_NAMES)
     assert [(a.family, a.operator_name) for a in strategy.actions] == [
-        ("gradient", "GA"),
-        ("smoothing", "WNOISE"),
+        ("gradient", "MASK"),
+        ("smoothing", "NOISE"),
     ]
 
 
@@ -416,7 +428,7 @@ def test_smoothing_sigma_levels_are_monotonic(bounds) -> None:
     assert sigmas == sorted(sigmas)
     # Phase 6c: sigma is now RELATIVE (multiples of each tensor's std), so one
     # value means a comparable perturbation in every layer group.
-    assert sigmas == [0.5, 0.75, 1.0, 1.5, 2.0]
+    assert sigmas == [0.1, 0.25, 0.5, 1.0, 2.0]
 
 
 def test_smoothing_only_group_skips_the_gradient_step(full_bounds) -> None:
@@ -498,7 +510,10 @@ def test_no_op_strategies_share_one_key(bounds) -> None:
 def test_estimated_epochs_sums_the_plan(bounds) -> None:
     chromosome = make(bounds, b=[1, 1, 0, 0, 0, 0], d_g=[1, 5, 0, 0, 0, 0])
     strategy = decode(chromosome, GROUP_NAMES)
-    expected = sum(a.hparams["epochs"] for a in strategy.actions)
+    # Gradient-free operators carry no `epochs` key at all; the estimator
+    # defaults them to 1, and this test must use the same convention or it is
+    # asserting a different quantity from the one under test.
+    expected = sum(a.hparams.get("epochs", 1) for a in strategy.actions)
     assert strategy.estimated_epochs() == expected
 
 
