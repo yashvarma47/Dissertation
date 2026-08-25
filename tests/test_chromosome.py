@@ -13,7 +13,7 @@ import pytest
 
 from medus.chromosome import Chromosome, ChromosomeBounds, decode
 from medus.models import build_model, build_registry
-from medus.operators import selectable_operators
+from medus.operators import resolve_hparams, selectable_operators
 from medus.utils.config import load_config
 
 L = 6
@@ -378,7 +378,11 @@ def test_nonzero_smoothing_intensity_creates_a_smoothing_action(bounds) -> None:
     assert action.operator_name == "NOISE"
     assert action.group_name == "layer2"
     assert action.level == 4 and action.level_name == "HIGH"
-    assert action.hparams["sigma"] == 1.0  # relative sigma, calibrated Phase 6c
+    # Read from the lookup table rather than pinning a number: these ladders
+    # are calibrated and are expected to move. The property under test is that
+    # the decoder resolves the level to whatever the table currently holds.
+    expected = resolve_hparams("smoothing", WNOISE_LOOKUP_ID, 4)["sigma"]
+    assert action.hparams["sigma"] == expected  # relative sigma, calibrated Phase 6c
 
 
 def test_smoothing_gene_selects_between_the_two_operators(bounds) -> None:
@@ -428,7 +432,16 @@ def test_smoothing_sigma_levels_are_monotonic(bounds) -> None:
     assert sigmas == sorted(sigmas)
     # Phase 6c: sigma is now RELATIVE (multiples of each tensor's std), so one
     # value means a comparable perturbation in every layer group.
-    assert sigmas == [0.1, 0.25, 0.5, 1.0, 2.0]
+    # The ladder must rise with intensity and give five distinct rungs. The
+    # actual values come from calibration and change when it is re-run, so
+    # pinning them makes the test fail on every recalibration for no reason.
+    expected = [
+        resolve_hparams("smoothing", WNOISE_LOOKUP_ID, level)["sigma"]
+        for level in range(1, 6)
+    ]
+    assert sigmas == expected
+    assert sigmas == sorted(sigmas), "intensity ladder must be non-decreasing"
+    assert len(set(sigmas)) == 5, "five levels must give five distinct doses"
 
 
 def test_smoothing_only_group_skips_the_gradient_step(full_bounds) -> None:

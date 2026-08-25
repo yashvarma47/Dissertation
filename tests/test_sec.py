@@ -263,7 +263,13 @@ def test_wnoise_uses_the_smoothing_channel(sec: SEC, wnoise_chromosome) -> None:
     assert result.operator_names_used == ["NOISE"]
     assert result.decoded_actions[0]["family"] == "smoothing"
     # MEDIUM, relative sigma calibrated in Phase 6c
-    assert result.decoded_actions[0]["hparams"]["sigma"] == 0.5
+    # From the lookup table, not pinned: the NOISE ladder is calibrated and
+    # moves. MEDIUM is level 3, and lookup id 8 is NOISE.
+    from medus.operators import resolve_hparams
+
+    assert result.decoded_actions[0]["hparams"]["sigma"] == resolve_hparams(
+        "smoothing", 8, 3
+    )["sigma"]
 
 
 # --------------------------------------------------------------------------
