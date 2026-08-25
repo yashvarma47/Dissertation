@@ -120,6 +120,14 @@ class MaskedWriteOperator(UnlearningOperator):
         started = time.perf_counter()
         ratio = float(hparams.get("ratio", 0.0))
         rule = str(hparams.get("selection_rule", self.selection_rule))
+        # A run-level override swaps the selector for the whole library at once,
+        # which is how the three selectors are compared on equal footing. It
+        # deliberately does NOT touch operators that are defined by their own
+        # rule (PRUNE = magnitude, RANDOM_PRUNE = random): those are the
+        # controls, and overriding them would remove the baseline.
+        override = getattr(context, "selection_rule", None)
+        if override and rule == "forget_contrast":
+            rule = str(override)
 
         result = OperatorResult(
             operator=self.name, group=group.name, hparams=dict(hparams)

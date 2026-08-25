@@ -291,6 +291,10 @@ class SEC:
         self.privacy_metric_name = sec_cfg.get("privacy_metric", "mia_auc")
         self.score_type = sec_cfg.get("mia_score_type", "neg_loss")
         self.batch_cap = sec_cfg.get("batch_cap")
+        #: Selection rule the gradient-free operators use. Set here rather than
+        #: per-operator so a whole run can be switched between selectors, which
+        #: is what the selector ablation compares.
+        self.selection_rule = sec_cfg.get("selection_rule")
 
         # --- baseline of the untouched model ----------------------------
         self.baseline = self._measure_baseline()
@@ -356,6 +360,47 @@ class SEC:
                 )
             else:
                 self.forget_loss_cap = uniform_predictor_loss(self.num_classes)
+
+        #: Instance-DAMP channel scores, computed once and reused. They describe
+        #: the ORIGINAL model, which is the network being unlearned FROM, so
+        #: recomputing them mid-strategy would score a model that no longer
+        #: exists. Only built when a selection rule asks for them: the
+        #: nearest-neighbour search costs a few seconds and would be wasted
+        #: otherwise.
+        self._instance_scores: dict[str, Any] = {}
+        if self.selection_rule == "instance_damp":
+            self._instance_scores = self._cache_instance_scores(sec_cfg)
+
+    def _cache_instance_scores(self, sec_cfg: dict[str, Any]) -> dict[str, Any]:
+        """Score every channel by per-instance forget direction, once.
+
+        See :mod:`medus.operators.instance_selection`. The parameters are
+        exposed in config because ``k`` in particular is a real trade-off: too
+        small and the local contrast is noisy, too large and it drifts back
+        towards the global mean the method exists to avoid.
+        """
+        from medus.operators.instance_selection import compute_instance_scores
+
+        started = time.perf_counter()
+        scores = compute_instance_scores(
+            self.model,
+            self.registry,
+            self.loaders.forget_eval,
+            self.loaders.retain_eval,
+            device=self.device,
+            k=int(sec_cfg.get("instance_k", 10)),
+            n_forget=int(sec_cfg.get("instance_n_forget", 512)),
+            n_retain=int(sec_cfg.get("instance_n_retain", 2048)),
+        )
+        elapsed = time.perf_counter() - started
+        blocked = sum(s.summary()["protected"] for s in scores.values())
+        total = sum(s.summary()["channels"] for s in scores.values())
+        print(
+            f"  instance-DAMP scores: {len(scores)} groups, {total} channels, "
+            f"{blocked} protected ({100.0 * blocked / max(total, 1):.1f}%), "
+            f"{elapsed:.1f}s"
+        )
+        return scores
 
     @property
     def penalty_objectives(self) -> tuple[float, float, float]:
@@ -660,6 +705,9 @@ class SEC:
             # pixel space, where epsilon and clamp(0, 1) are meaningful.
             normalize_mean=tuple(normalize["mean"]),
             normalize_std=tuple(normalize["std"]),
+            # Computed once at construction; see _cache_instance_scores.
+            instance_scores=self._instance_scores,
+            selection_rule=self.selection_rule,
         )
 
         results: list[OperatorResult] = []

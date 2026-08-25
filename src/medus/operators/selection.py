@@ -65,9 +65,12 @@ from medus.utils.seeding import derive_seed
 
 #: Selection rules. ``forget_contrast`` is the supervisor-specified default;
 #: the other two exist as ablations, not as production settings.
-SelectionRule = Literal["forget_contrast", "forget_only", "magnitude", "random"]
+SelectionRule = Literal[
+    "instance_damp", "forget_contrast", "forget_only", "magnitude", "random"
+]
 
 SELECTION_RULES: tuple[str, ...] = (
+    "instance_damp",
     "forget_contrast",
     "forget_only",
     "magnitude",
@@ -277,6 +280,40 @@ def select_connections(
                     score = score - weight.abs() * _broadcast_to_weight(a_r, weight)
             scores[f"{name}.weight"] = score
 
+    elif rule == "instance_damp":
+        # Per-instance forget directions with retain-anchor protection. Scores
+        # are precomputed on the ORIGINAL model and carried on the context; see
+        # medus.operators.instance_selection for the construction.
+        #
+        # Two differences from every other rule here matter:
+        #
+        # * scores are per OUTPUT channel (a filter, i.e. one row of the weight
+        #   tensor), not per input channel. A filter is the unit that carries a
+        #   feature, and the unit the forget direction is expressed in.
+        # * protected channels are removed from consideration entirely rather
+        #   than merely ranked low. A channel the retain anchors depend on as
+        #   much as the forget samples deviate on it cannot be edited without
+        #   collateral damage, however attractive its raw score.
+        group_scores = getattr(context, "instance_scores", {}).get(group.name)
+        if group_scores is None:
+            raise ValueError(
+                "selection_rule 'instance_damp' needs precomputed instance "
+                f"scores for group {group.name!r}, and the context carries none. "
+                "The SEC populates them at construction when the rule is in use."
+            )
+        for name, module in modules:
+            key = f"{name}.weight"
+            if name not in group_scores.forget_specific:
+                continue
+            weight = module.weight.detach()
+            channel_score = group_scores.ratio(name).to(weight.device)
+            channel_score = channel_score.masked_fill(
+                group_scores.protected[name].to(weight.device), float("-inf")
+            )
+            # Broadcast the per-filter score across that filter's weights.
+            shape = (-1,) + (1,) * (weight.dim() - 1)
+            scores[key] = channel_score.view(shape).expand_as(weight).clone()
+
     elif rule == "magnitude":
         for name, module in modules:
             scores[f"{name}.weight"] = module.weight.detach().abs()
@@ -311,7 +348,10 @@ def select_connections(
     threshold = torch.topk(flat, k, largest=largest, sorted=True).values[-1]
 
     for name, score in scores.items():
-        masks[name] = score >= threshold if largest else score <= threshold
+        chosen = score >= threshold if largest else score <= threshold
+        # Protected channels carry -inf and must stay unselected even when the
+        # requested ratio exceeds the number of eligible channels.
+        masks[name] = chosen & torch.isfinite(score)
 
     # topk ties can select slightly more than k; that is harmless and preferable
     # to breaking ties arbitrarily, which would make the mask depend on memory

@@ -80,6 +80,18 @@ class OperatorContext:
     #: tensors.
     normalize_mean: tuple[float, ...] = (0.4914, 0.4822, 0.4465)
     normalize_std: tuple[float, ...] = (0.2470, 0.2435, 0.2616)
+    #: Run-level selector override. When set, it replaces the lookup table's
+    #: rule for every operator whose rule is ``forget_contrast`` -- i.e. the
+    #: forget-informed ones. PRUNE and RANDOM_PRUNE keep their own rules,
+    #: because magnitude and random selection are what those operators ARE;
+    #: overriding them would delete the two controls the comparison rests on.
+    selection_rule: str | None = None
+    #: Instance-DAMP channel scores, computed once when the SEC is built and
+    #: reused for every chromosome. They describe the ORIGINAL model, so
+    #: recomputing them after each edit would measure a different network than
+    #: the one being unlearned from. Keyed by layer-group name; empty unless a
+    #: selection rule needs them.
+    instance_scores: dict[str, Any] = field(default_factory=dict)
     #: Per-group weight snapshots taken by the SEC *before* it touches a group.
     #: SalUn needs them to restore non-salient coordinates to their
     #: pre-gradient-operator values. Keyed by layer-group name.
