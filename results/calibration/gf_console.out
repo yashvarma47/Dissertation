@@ -1,0 +1,102 @@
+====================================================================================================
+GRADIENT-FREE INTENSITY CALIBRATION
+====================================================================================================
+  device cuda:0   groups ['layer2', 'layer4', 'fc']
+  150 evaluations to run
+
+--- MASK (gradient channel, lookup id 8) ----------------------------------------
+  layer2   L1 f_acc 0.988 t_acc 0.924 S  1.37 | L2 f_acc 0.883 t_acc 0.845 S  1.17 | L3 f_acc 0.785 t_acc 0.750 S  1.00 | L4 f_acc 0.596 t_acc 0.585 S  1.02 | L5 f_acc 0.396 t_acc 0.414 S  0.72
+  layer4   L1 f_acc 0.994 t_acc 0.934 S  1.26 | L2 f_acc 0.822 t_acc 0.787 S  1.25 | L3 f_acc 0.553 t_acc 0.594 S  1.26 | L4 f_acc 0.328 t_acc 0.350 S  0.86 | L5 f_acc 0.223 t_acc 0.247 S  0.63
+  fc       L1 f_acc 1.000 t_acc 0.947 S   --  | L2 f_acc 1.000 t_acc 0.949 S   --  | L3 f_acc 1.000 t_acc 0.952 S  1.11 | L4 f_acc 1.000 t_acc 0.940 S  1.17 | L5 f_acc 0.971 t_acc 0.901 S  1.22
+--- PRUNE (gradient channel, lookup id 9) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.949 S   --  | L4 f_acc 1.000 t_acc 0.950 S   --  | L5 f_acc 1.000 t_acc 0.947 S   -- 
+  layer4   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.950 S   --  | L4 f_acc 1.000 t_acc 0.949 S   --  | L5 f_acc 1.000 t_acc 0.950 S   -- 
+  fc       L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.950 S   --  | L4 f_acc 1.000 t_acc 0.951 S   --  | L5 f_acc 1.000 t_acc 0.949 S   -- 
+--- RANDOM_PRUNE (gradient channel, lookup id 10) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.953 S   --  | L2 f_acc 1.000 t_acc 0.943 S   --  | L3 f_acc 0.996 t_acc 0.939 S  1.37 | L4 f_acc 0.910 t_acc 0.880 S  1.09 | L5 f_acc 0.277 t_acc 0.259 S  0.60
+  layer4   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.952 S   --  | L3 f_acc 1.000 t_acc 0.949 S   --  | L4 f_acc 1.000 t_acc 0.948 S   --  | L5 f_acc 0.945 t_acc 0.907 S  0.95
+  fc       L1 f_acc 1.000 t_acc 0.951 S   --  | L2 f_acc 1.000 t_acc 0.951 S   --  | L3 f_acc 1.000 t_acc 0.951 S   --  | L4 f_acc 1.000 t_acc 0.948 S   --  | L5 f_acc 1.000 t_acc 0.950 S  1.01
+--- REINIT (gradient channel, lookup id 11) ----------------------------------------
+  layer2   L1 f_acc 0.992 t_acc 0.930 S  1.36 | L2 f_acc 0.990 t_acc 0.932 S  1.36 | L3 f_acc 0.922 t_acc 0.868 S  1.24 | L4 f_acc 0.834 t_acc 0.784 S  1.09 | L5 f_acc 0.574 t_acc 0.589 S  1.03
+  layer4   L1 f_acc 0.998 t_acc 0.944 S   --  | L2 f_acc 0.994 t_acc 0.938 S  1.33 | L3 f_acc 0.922 t_acc 0.864 S  1.30 | L4 f_acc 0.646 t_acc 0.666 S  1.25 | L5 f_acc 0.316 t_acc 0.341 S  0.87
+  fc       L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.947 S   --  | L3 f_acc 1.000 t_acc 0.948 S   --  | L4 f_acc 1.000 t_acc 0.951 S  1.04 | L5 f_acc 1.000 t_acc 0.943 S  1.20
+--- SIGN_FLIP (gradient channel, lookup id 12) ----------------------------------------
+  layer2   L1 f_acc 0.963 t_acc 0.902 S  0.95 | L2 f_acc 0.883 t_acc 0.861 S  1.18 | L3 f_acc 0.832 t_acc 0.804 S  1.11 | L4 f_acc 0.477 t_acc 0.505 S  0.84 | L5 f_acc 0.295 t_acc 0.287 S  0.52
+  layer4   L1 f_acc 0.988 t_acc 0.938 S  1.35 | L2 f_acc 0.934 t_acc 0.884 S  1.44 | L3 f_acc 0.684 t_acc 0.711 S  1.39 | L4 f_acc 0.312 t_acc 0.354 S  0.68 | L5 f_acc 0.211 t_acc 0.223 S  0.46
+  fc       L1 f_acc 1.000 t_acc 0.951 S   --  | L2 f_acc 1.000 t_acc 0.948 S   --  | L3 f_acc 1.000 t_acc 0.947 S   --  | L4 f_acc 1.000 t_acc 0.939 S  1.12 | L5 f_acc 0.855 t_acc 0.814 S  1.24
+--- DAMP (smoothing channel, lookup id 7) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.949 S   --  | L2 f_acc 1.000 t_acc 0.943 S   --  | L3 f_acc 0.953 t_acc 0.908 S  1.46 | L4 f_acc 0.746 t_acc 0.727 S  1.00 | L5 f_acc 0.531 t_acc 0.510 S  0.99
+  layer4   L1 f_acc 1.000 t_acc 0.951 S   --  | L2 f_acc 1.000 t_acc 0.951 S   --  | L3 f_acc 0.971 t_acc 0.898 S  1.06 | L4 f_acc 0.541 t_acc 0.567 S  1.23 | L5 f_acc 0.273 t_acc 0.305 S  0.81
+  fc       L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.949 S   --  | L3 f_acc 1.000 t_acc 0.951 S   --  | L4 f_acc 1.000 t_acc 0.948 S  1.14 | L5 f_acc 0.994 t_acc 0.929 S  1.20
+--- NOISE (smoothing channel, lookup id 8) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.950 S   --  | L4 f_acc 1.000 t_acc 0.940 S   --  | L5 f_acc 0.850 t_acc 0.828 S  1.25
+  layer4   L1 f_acc 1.000 t_acc 0.949 S   --  | L2 f_acc 1.000 t_acc 0.952 S   --  | L3 f_acc 1.000 t_acc 0.953 S   --  | L4 f_acc 1.000 t_acc 0.949 S   --  | L5 f_acc 1.000 t_acc 0.945 S  1.15
+  fc       L1 f_acc 1.000 t_acc 0.949 S   --  | L2 f_acc 1.000 t_acc 0.951 S   --  | L3 f_acc 1.000 t_acc 0.949 S   --  | L4 f_acc 1.000 t_acc 0.952 S   --  | L5 f_acc 1.000 t_acc 0.952 S   -- 
+--- CLIP (smoothing channel, lookup id 9) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.948 S   --  | L2 f_acc 1.000 t_acc 0.939 S  0.64 | L3 f_acc 0.932 t_acc 0.881 S  1.19 | L4 f_acc 0.746 t_acc 0.708 S  1.00 | L5 f_acc 0.512 t_acc 0.500 S  0.97
+  layer4   L1 f_acc 1.000 t_acc 0.953 S   --  | L2 f_acc 1.000 t_acc 0.951 S   --  | L3 f_acc 0.967 t_acc 0.900 S  1.04 | L4 f_acc 0.572 t_acc 0.594 S  1.24 | L5 f_acc 0.285 t_acc 0.316 S  0.84
+  fc       L1 f_acc 1.000 t_acc 0.951 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.949 S   --  | L4 f_acc 1.000 t_acc 0.951 S  1.11 | L5 f_acc 0.998 t_acc 0.938 S  1.18
+--- QUANTIZE (smoothing channel, lookup id 10) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.952 S   --  | L3 f_acc 1.000 t_acc 0.945 S   --  | L4 f_acc 0.092 t_acc 0.091 S  0.34 | L5 f_acc 0.092 t_acc 0.091 S  0.28
+  layer4   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.949 S   --  | L3 f_acc 1.000 t_acc 0.948 S   --  | L4 f_acc 0.215 t_acc 0.208 S  0.99 | L5 f_acc 0.109 t_acc 0.118 S  1.00
+  fc       L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.949 S   --  | L3 f_acc 1.000 t_acc 0.951 S   --  | L4 f_acc 1.000 t_acc 0.950 S   --  | L5 f_acc 1.000 t_acc 0.943 S   -- 
+--- RESET (smoothing channel, lookup id 11) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.950 S   --  | L4 f_acc 1.000 t_acc 0.950 S   --  | L5 f_acc 1.000 t_acc 0.950 S   -- 
+  layer4   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.950 S   --  | L4 f_acc 1.000 t_acc 0.950 S   --  | L5 f_acc 1.000 t_acc 0.950 S   -- 
+  fc       L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.950 S   --  | L4 f_acc 1.000 t_acc 0.950 S   --  | L5 f_acc 1.000 t_acc 0.950 S   -- 
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+  150 evaluations in 10.1 min (4.05 s each)
+
+  SELECTIVITY over 64 moving evaluations:
+    best 1.462   median 1.109   mean 1.055
+    S >= 1.2 : 20 of 64
+
+  TOP 10 BY SELECTIVITY:
+    S  1.462  DAMP          layer2   L3  f_acc 0.953 t_acc 0.908
+    S  1.441  SIGN_FLIP     layer4   L2  f_acc 0.934 t_acc 0.884
+    S  1.389  SIGN_FLIP     layer4   L3  f_acc 0.684 t_acc 0.711
+    S  1.367  RANDOM_PRUNE  layer2   L3  f_acc 0.996 t_acc 0.940
+    S  1.366  MASK          layer2   L1  f_acc 0.988 t_acc 0.924
+    S  1.364  REINIT        layer2   L2  f_acc 0.990 t_acc 0.932
+    S  1.356  REINIT        layer2   L1  f_acc 0.992 t_acc 0.930
+    S  1.346  SIGN_FLIP     layer4   L1  f_acc 0.988 t_acc 0.939
+    S  1.325  REINIT        layer4   L2  f_acc 0.994 t_acc 0.938
+    S  1.300  REINIT        layer4   L3  f_acc 0.922 t_acc 0.864
+
+  LADDER HEALTH (does the level actually change anything?)
+  operator      group      forget_acc across levels 1-5
+  MASK          layer2     0.988 0.883 0.785 0.596 0.397
+  MASK          layer4     0.994 0.822 0.553 0.328 0.223
+  MASK          fc         1.000 1.000 1.000 1.000 0.971
+  PRUNE         layer2     1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  PRUNE         layer4     1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  PRUNE         fc         1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  RANDOM_PRUNE  layer2     1.000 1.000 0.996 0.910 0.277
+  RANDOM_PRUNE  layer4     1.000 1.000 1.000 1.000 0.945
+  RANDOM_PRUNE  fc         1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  REINIT        layer2     0.992 0.990 0.922 0.834 0.574
+  REINIT        layer4     0.998 0.994 0.922 0.646 0.316
+  REINIT        fc         1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  SIGN_FLIP     layer2     0.963 0.883 0.832 0.477 0.295
+  SIGN_FLIP     layer4     0.988 0.934 0.684 0.312 0.211
+  SIGN_FLIP     fc         1.000 1.000 1.000 1.000 0.856
+  DAMP          layer2     1.000 1.000 0.953 0.746 0.531
+  DAMP          layer4     1.000 1.000 0.971 0.541 0.273
+  DAMP          fc         1.000 1.000 1.000 1.000 0.994  <- FLAT: levels do nothing
+  NOISE         layer2     1.000 1.000 1.000 1.000 0.850
+  NOISE         layer4     1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  NOISE         fc         1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  CLIP          layer2     1.000 1.000 0.932 0.746 0.512
+  CLIP          layer4     1.000 1.000 0.967 0.572 0.285
+  CLIP          fc         1.000 1.000 1.000 1.000 0.998  <- FLAT: levels do nothing
+  QUANTIZE      layer2     1.000 1.000 1.000 0.092 0.092  <- destroys the model at the top
+  QUANTIZE      layer4     1.000 1.000 1.000 0.215 0.109  <- destroys the model at the top
+  QUANTIZE      fc         1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  RESET         layer2     1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  RESET         layer4     1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  RESET         fc         1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+
+  wrote results\calibration\gradient_free.csv

@@ -1,0 +1,48 @@
+====================================================================================================
+FULL-FIDELITY RE-EVALUATION OF THE PARETO FRONT
+====================================================================================================
+  front            results\calibration\topS_front.csv  (12 members)
+  evaluating       12 (all)
+  config           evaluation/sec_full.yaml
+
+  building SEC (loads the model, the reference, and the full loaders)...
+  SEC ready in 58.8 s
+  device           cuda:0
+  eval sizes       {'forget': 5000, 'retain': 45000, 'test': 10000}
+      forget_eval      5000
+      retain_eval      45000
+      test_eval        10000
+      mia_nonmember    0
+  batch_cap        8   (held at the search value)
+  objective_mode   loss_kl
+  reference D_f acc 0.9438
+
+--- evaluating ------------------------------------------------------------------------------------
+  [ 1/12] pos  0  ok      f1  -0.9234 (debug  -0.1329)  f2  0.9159  f3  0.9992    54.1 s   eta   9.9 min
+  [ 2/12] pos  1  ok      f1  -0.9776 (debug  -0.2413)  f2  0.9785  f3  1.2301    53.8 s   eta   9.0 min
+  [ 3/12] pos  2  ok      f1  -1.8505 (debug  -0.0130)  f2  1.8397  f3  1.8496    60.8 s   eta   8.4 min
+  [ 4/12] pos  3  ok      f1  -0.8371 (debug  -0.0409)  f2  0.8259  f3  0.9667    58.0 s   eta   7.6 min
+  [ 5/12] pos  4  ok      f1  -0.8352 (debug  -0.0328)  f2  0.8261  f3  0.9655    60.1 s   eta   6.7 min
+  [ 6/12] pos  5  ok      f1  -0.1495 (debug  -0.0231)  f2  0.1537  f3  0.4925    59.5 s   eta   5.8 min
+  [ 7/12] pos  6  ok      f1  -2.3026 (debug  -1.5677)  f2  2.4729  f3  2.5792    54.7 s   eta   4.8 min
+  [ 8/12] pos  7  ok      f1  -2.3026 (debug  -0.5252)  f2  4.4108  f3  4.3278    55.0 s   eta   3.8 min
+  [ 9/12] pos  8  ok      f1  -2.3026 (debug  -1.3150)  f2  2.2500  f3  2.3288    59.6 s   eta   2.9 min
+  [10/12] pos  9  ok      f1  -0.6913 (debug  -0.4556)  f2  0.6771  f3  0.8737    54.5 s   eta   1.9 min
+  [11/12] pos 10  ok      f1  -0.2427 (debug  -0.2968)  f2  0.2412  f3  0.4184    54.4 s   eta   0.9 min
+  [12/12] pos 11  ok      f1  -0.0734 (debug  -0.0772)  f2  0.0742  f3  0.3138    56.9 s
+
+--- timing ----------------------------------------------------------------------------------------
+  per strategy   mean    56.8 s   median    56.0 s   min   53.8   max   60.8
+  SEC build      58.8 s (once)
+  projected for all 12 members: 12.3 min = 0.21 h
+
+--- ranking shift vs debug subsets ----------------------------------------------------------------
+  f1: 10/12 positions changed, max rank move 8, corr(debug, full) = +0.6942
+  f2: 11/12 positions changed, max rank move 8, corr(debug, full) = +0.5317
+  f3: 10/12 positions changed, max rank move 6, corr(debug, full) = +0.5510
+
+  re-sorted at full fidelity: 3 front(s), sizes [10, 1, 1]
+  2 of 12 members are NO LONGER non-dominated once measured on the full data.
+  Reported rather than filtered: the debug-subset front is an approximation, and this is the size of the error.
+
+  wrote results\nsga2\gf_singleop_fullfidelity\front_full_fidelity.csv

@@ -1,0 +1,78 @@
+====================================================================================================
+GRADIENT-FREE INTENSITY CALIBRATION
+====================================================================================================
+  device cuda:0   groups ['layer2', 'layer4', 'fc']
+  60 evaluations to run
+
+--- PRUNE (gradient channel, lookup id 9) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.949 S   --  | L2 f_acc 1.000 t_acc 0.947 S   --  | L3 f_acc 1.000 t_acc 0.949 S   --  | L4 f_acc 1.000 t_acc 0.945 S   --  | L5 f_acc 0.738 t_acc 0.721 S  1.02
+  layer4   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.949 S   --  | L3 f_acc 1.000 t_acc 0.949 S   --  | L4 f_acc 1.000 t_acc 0.951 S   --  | L5 f_acc 0.990 t_acc 0.918 S  0.91
+  fc       L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.948 S   --  | L4 f_acc 1.000 t_acc 0.948 S  0.95 | L5 f_acc 1.000 t_acc 0.937 S  1.03
+--- RANDOM_PRUNE (gradient channel, lookup id 10) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.943 S   --  | L2 f_acc 0.963 t_acc 0.912 S  1.40 | L3 f_acc 0.611 t_acc 0.542 S  0.92 | L4 f_acc 0.166 t_acc 0.151 S  0.54 | L5 f_acc 0.152 t_acc 0.118 S  0.50
+  layer4   L1 f_acc 1.000 t_acc 0.952 S   --  | L2 f_acc 1.000 t_acc 0.946 S   --  | L3 f_acc 0.992 t_acc 0.934 S  0.97 | L4 f_acc 0.793 t_acc 0.771 S  0.96 | L5 f_acc 0.141 t_acc 0.147 S  0.98
+  fc       L1 f_acc 1.000 t_acc 0.951 S   --  | L2 f_acc 1.000 t_acc 0.950 S   --  | L3 f_acc 1.000 t_acc 0.950 S  1.01 | L4 f_acc 1.000 t_acc 0.950 S  1.01 | L5 f_acc 1.000 t_acc 0.944 S  1.01
+--- NOISE (smoothing channel, lookup id 8) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.945 S   --  | L2 f_acc 0.990 t_acc 0.928 S  1.03 | L3 f_acc 0.109 t_acc 0.098 S  0.33 | L4 f_acc 0.104 t_acc 0.105 S  0.27 | L5 f_acc 0.105 t_acc 0.097 S  0.02
+  layer4   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.954 S   --  | L3 f_acc 0.975 t_acc 0.921 S  1.14 | L4 f_acc 0.225 t_acc 0.228 S  0.83 | L5 f_acc 0.098 t_acc 0.118 S  0.03
+  fc       L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.953 S   --  | L3 f_acc 0.996 t_acc 0.939 S  1.10 | L4 f_acc 0.967 t_acc 0.896 S  1.36 | L5 f_acc 0.523 t_acc 0.499 S  0.66
+--- QUANTIZE (smoothing channel, lookup id 10) ----------------------------------------
+  layer2   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.953 S   --  | L3 f_acc 0.998 t_acc 0.946 S   --  | L4 f_acc 0.971 t_acc 0.917 S  1.45 | L5 f_acc 0.906 t_acc 0.851 S  1.09
+  layer4   L1 f_acc 1.000 t_acc 0.950 S   --  | L2 f_acc 1.000 t_acc 0.948 S   --  | L3 f_acc 1.000 t_acc 0.950 S   --  | L4 f_acc 0.090 t_acc 0.085 S  0.00 | L5 f_acc 0.090 t_acc 0.085 S  0.00
+  fc       L1 f_acc 1.000 t_acc 0.949 S   --  | L2 f_acc 1.000 t_acc 0.951 S   --  | L3 f_acc 1.000 t_acc 0.951 S   --  | L4 f_acc 1.000 t_acc 0.950 S   --  | L5 f_acc 1.000 t_acc 0.949 S   -- 
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+  60 evaluations in 3.8 min (3.81 s each)
+
+  SELECTIVITY over 28 moving evaluations:
+    best 1.446   median 0.964   mean 0.803
+    S >= 1.2 : 3 of 28
+
+  TOP 10 BY SELECTIVITY:
+    S  1.446  QUANTIZE      layer2   L4  f_acc 0.971 t_acc 0.917
+    S  1.405  RANDOM_PRUNE  layer2   L2  f_acc 0.963 t_acc 0.912
+    S  1.358  NOISE         fc       L4  f_acc 0.967 t_acc 0.896
+    S  1.136  NOISE         layer4   L3  f_acc 0.975 t_acc 0.921
+    S  1.099  NOISE         fc       L3  f_acc 0.996 t_acc 0.940
+    S  1.094  QUANTIZE      layer2   L5  f_acc 0.906 t_acc 0.851
+    S  1.028  NOISE         layer2   L2  f_acc 0.990 t_acc 0.928
+    S  1.028  PRUNE         fc       L5  f_acc 1.000 t_acc 0.936
+    S  1.016  PRUNE         layer2   L5  f_acc 0.738 t_acc 0.721
+    S  1.011  RANDOM_PRUNE  fc       L4  f_acc 1.000 t_acc 0.950
+
+  LADDER HEALTH (does the level actually change anything?)
+  operator      group      forget_acc across levels 1-5
+  MASK          layer2       <- FLAT: levels do nothing
+  MASK          layer4       <- FLAT: levels do nothing
+  MASK          fc           <- FLAT: levels do nothing
+  PRUNE         layer2     1.000 1.000 1.000 1.000 0.738
+  PRUNE         layer4     1.000 1.000 1.000 1.000 0.990  <- FLAT: levels do nothing
+  PRUNE         fc         1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  RANDOM_PRUNE  layer2     1.000 0.963 0.611 0.166 0.152
+  RANDOM_PRUNE  layer4     1.000 1.000 0.992 0.793 0.141  <- destroys the model at the top
+  RANDOM_PRUNE  fc         1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  REINIT        layer2       <- FLAT: levels do nothing
+  REINIT        layer4       <- FLAT: levels do nothing
+  REINIT        fc           <- FLAT: levels do nothing
+  SIGN_FLIP     layer2       <- FLAT: levels do nothing
+  SIGN_FLIP     layer4       <- FLAT: levels do nothing
+  SIGN_FLIP     fc           <- FLAT: levels do nothing
+  DAMP          layer2       <- FLAT: levels do nothing
+  DAMP          layer4       <- FLAT: levels do nothing
+  DAMP          fc           <- FLAT: levels do nothing
+  NOISE         layer2     1.000 0.990 0.109 0.103 0.105  <- destroys the model at the top
+  NOISE         layer4     1.000 1.000 0.975 0.225 0.098  <- destroys the model at the top
+  NOISE         fc         1.000 1.000 0.996 0.967 0.523
+  CLIP          layer2       <- FLAT: levels do nothing
+  CLIP          layer4       <- FLAT: levels do nothing
+  CLIP          fc           <- FLAT: levels do nothing
+  QUANTIZE      layer2     1.000 1.000 0.998 0.971 0.906
+  QUANTIZE      layer4     1.000 1.000 1.000 0.090 0.090  <- destroys the model at the top
+  QUANTIZE      fc         1.000 1.000 1.000 1.000 1.000  <- FLAT: levels do nothing
+  RESET         layer2       <- FLAT: levels do nothing
+  RESET         layer4       <- FLAT: levels do nothing
+  RESET         fc           <- FLAT: levels do nothing
+
+  wrote results\calibration\gradient_free_recheck.csv
