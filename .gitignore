@@ -38,9 +38,26 @@ results/checkpoints/*.tar
 #                           determinism is off during training), so the file
 #                           itself is the artefact the results describe.
 #
+# The `_best` pair is ALSO tracked, added 2026-08-25. These are the models the
+# experiments actually loaded: configs/evaluation/sec_debug.yaml and
+# sec_full.yaml both point at `_best`, and every objective value in
+# results/nsga2/full_loss_kl/ was produced against them. Without them the
+# repository documents results that cannot be reproduced from its own contents.
+# They differ from `_final` by <0.1pp, which is why they were originally
+# excluded -- but "nearly identical" is not the same as "the file that was
+# used", and reproducibility needs the latter.
+#
+#   ..._best.pt             M_original, the checkpoint the SEC loads
+#   ..._retain_dr_best.pt   M_retrain,  the reference f3 is measured against
+#
+# `_latest` stays excluded: it is a resume artefact of training, referenced by
+# nothing.
+#
 # Full 200-epoch histories: results/cifar10_resnet18_seed42*_log.csv
 !results/checkpoints/cifar10_resnet18_seed42_final.pt
 !results/checkpoints/cifar10_resnet18_seed42_retain_dr_final.pt
+!results/checkpoints/cifar10_resnet18_seed42_best.pt
+!results/checkpoints/cifar10_resnet18_seed42_retain_dr_best.pt
 
 # Archives of the above. A zip of results/checkpoints/ is ~400 MB -- four times
 # GitHub's 100 MB per-file hard limit, so committing one wedges the push and

@@ -1,2 +1,4 @@
 results/checkpoints/cifar10_resnet18_seed42_final.pt filter=lfs diff=lfs merge=lfs -text
 results/checkpoints/cifar10_resnet18_seed42_retain_dr_final.pt filter=lfs diff=lfs merge=lfs -text
+results/checkpoints/cifar10_resnet18_seed42_best.pt filter=lfs diff=lfs merge=lfs -text
+results/checkpoints/cifar10_resnet18_seed42_retain_dr_best.pt filter=lfs diff=lfs merge=lfs -text
