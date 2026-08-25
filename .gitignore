@@ -4,8 +4,19 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Datasets are downloaded, never committed
-data/
+# The downloaded CIFAR-10 images (341 MB), never committed.
+#
+# ANCHORED with a leading slash. Without it, `data/` matches a directory named
+# `data` at ANY depth, which silently excluded two directories of real project
+# files from the repository:
+#
+#   src/medus/data/   datasets.py and splits.py -- the loader and split code
+#   configs/data/     cifar10.yaml, loaded by every config through `_base_`
+#
+# A clone of the repository could not run at all while those were missing, and
+# nothing surfaced it: git does not warn when an ignore rule hides tracked-
+# looking files. Caught 2026-08-25 while auditing what was left uncommitted.
+/data/
 
 # Third-party reference source code, downloaded for verification only.
 # Read to check our operators against the published implementations; never

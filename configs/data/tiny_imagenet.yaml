@@ -1,0 +1,36 @@
+# Tiny ImageNet -- SECONDARY dataset, deferred to Phase 9.
+# Not used until CIFAR-10 works end to end. Feasibility on a 4 GB GPU is an open
+# question and is itself a result worth reporting in the dissertation.
+
+data:
+  name: tiny_imagenet
+  num_classes: 200
+  image_size: 64
+  root: data/tiny-imagenet-200
+  download: false         # must be fetched manually from the official archive
+
+  normalize:
+    mean: [0.4802, 0.4481, 0.3975]
+    std: [0.2770, 0.2691, 0.2821]
+
+  augmentation:
+    random_crop: 64
+    random_crop_padding: 4
+    random_horizontal_flip: true
+
+  # Halved relative to CIFAR-10: 64x64 inputs and 200 classes cost ~4x the
+  # activation memory per sample.
+  batch_size:
+    debug: 16
+    train: 32
+    eval: 64
+
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: true
+
+split:
+  forget_fraction: 0.1
+  strategy: random_instances
+  split_seed: 1
+  index_file: results/splits/tiny_imagenet_forget_idx_seed1_10pct.csv

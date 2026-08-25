@@ -1,0 +1,38 @@
+# CIFAR-10 -- the primary dataset (supervisor decision: CIFAR-10 first).
+
+data:
+  name: cifar10
+  num_classes: 10
+  image_size: 32
+  root: data/cifar10
+  download: true
+
+  # Standard CIFAR-10 channel statistics, matching the AMUN reference setup.
+  normalize:
+    mean: [0.4914, 0.4822, 0.4465]
+    std: [0.2470, 0.2435, 0.2616]
+
+  augmentation:
+    random_crop: 32
+    random_crop_padding: 4
+    random_horizontal_flip: true
+
+  # Batch sizes tuned for a 4 GB GTX 1650.
+  # debug: fast smoke tests. train: unlearning/fine-tuning steps.
+  # eval: forward-pass only (no activations stored), so it can be larger.
+  batch_size:
+    debug: 32
+    train: 64
+    eval: 128
+
+  num_workers: 2          # Windows spawns processes; more workers cost more RAM
+  pin_memory: true
+  persistent_workers: true
+
+# Instance-level unlearning split (NOT class unlearning).
+split:
+  forget_fraction: 0.1    # AMUN's primary setting; 0.5 is the secondary setting
+  strategy: random_instances
+  split_seed: 1           # AMUN uses seed 1 for forget-index generation
+  # Written as a single-column CSV, compatible with AMUN's --unlearn_indices.
+  index_file: results/splits/cifar10_forget_idx_seed1_10pct.csv
