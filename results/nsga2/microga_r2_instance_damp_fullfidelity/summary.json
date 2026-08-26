@@ -1,0 +1,23 @@
+{
+  "front": "results\\nsga2\\microga_r2_instance_damp\\pareto_front.csv",
+  "evaluated": 10,
+  "front_size": 10,
+  "sec_build_seconds": 62.3,
+  "runtime_seconds": {
+    "mean": 65.99,
+    "median": 65.34,
+    "min": 58.91,
+    "max": 78.42,
+    "total": 659.9
+  },
+  "config": "evaluation/sec_full.yaml",
+  "objective_mode": "loss_kl",
+  "forget_loss_cap": 2.302585092994046,
+  "batch_cap": 8,
+  "eval_sizes": {
+    "forget_eval": 5000,
+    "retain_eval": 45000,
+    "test_eval": 10000,
+    "mia_nonmember": 0
+  }
+}

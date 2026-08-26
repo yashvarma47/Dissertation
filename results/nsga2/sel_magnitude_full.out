@@ -1,0 +1,45 @@
+﻿====================================================================================================
+FULL-FIDELITY RE-EVALUATION OF THE PARETO FRONT
+====================================================================================================
+  front            results\nsga2\microga_sel_magnitude\pareto_front.csv  (10 members)
+  evaluating       10 (all)
+  config           evaluation/sec_full.yaml
+
+  building SEC (loads the model, the reference, and the full loaders)...
+  SEC ready in 59.5 s
+  device           cuda:0
+  eval sizes       {'forget': 5000, 'retain': 45000, 'test': 10000}
+      forget_eval      5000
+      retain_eval      45000
+      test_eval        10000
+      mia_nonmember    0
+  batch_cap        8   (held at the search value)
+  objective_mode   loss_kl
+  reference D_f acc 0.9438
+
+--- evaluating ------------------------------------------------------------------------------------
+  [ 1/10] pos  0  ok      f1  -0.0010 (debug  -0.0008)  f2  0.0011  f3  0.4338    56.8 s   eta   8.5 min
+  [ 2/10] pos  1  ok      f1  -2.3026 (debug  -2.3026)  f2  3.2653  f3  3.2526    56.4 s   eta   7.5 min
+  [ 3/10] pos  2  ok      f1  -0.0739 (debug  -0.0399)  f2  0.0675  f3  0.2265    57.6 s   eta   6.6 min
+  [ 4/10] pos  3  ok      f1  -0.0014 (debug  -0.0007)  f2  0.0022  f3  0.4212    55.1 s   eta   5.6 min
+  [ 5/10] pos  4  ok      f1  -2.0723 (debug  -2.3026)  f2  2.0723  f3  2.0158    62.1 s   eta   4.8 min
+  [ 6/10] pos  5  ok      f1  -2.3026 (debug  -2.3026)  f2  3.2653  f3  3.2526    56.3 s   eta   3.8 min
+  [ 7/10] pos  6  ok      f1  -1.5734 (debug  -1.9386)  f2  1.5743  f3  1.5506    56.0 s   eta   2.9 min
+  [ 8/10] pos  7  ok      f1  -0.4213 (debug  -1.0054)  f2  0.3869  f3  0.5559    59.5 s   eta   1.9 min
+  [ 9/10] pos  8  ok      f1  -0.7057 (debug  -0.7341)  f2  0.7032  f3  0.7160    56.4 s   eta   1.0 min
+  [10/10] pos  9  ok      f1  -0.3171 (debug  -0.3244)  f2  0.2933  f3  0.3772    58.1 s
+
+--- timing ----------------------------------------------------------------------------------------
+  per strategy   mean    57.4 s   median    56.6 s   min   55.1   max   62.1
+  SEC build      59.5 s (once)
+  projected for all 10 members: 10.6 min = 0.18 h
+
+--- ranking shift vs debug subsets ----------------------------------------------------------------
+  f1: 6/10 positions changed, max rank move 2, corr(debug, full) = +0.9790
+  f2: 0/10 positions changed, max rank move 1, corr(debug, full) = +0.9567
+  f3: 4/10 positions changed, max rank move 2, corr(debug, full) = +0.9267
+
+  re-sorted at full fidelity: 1 front(s), sizes [10]
+  All members remain mutually non-dominated at full fidelity.
+
+  wrote results\nsga2\microga_sel_magnitude_fullfidelity\front_full_fidelity.csv

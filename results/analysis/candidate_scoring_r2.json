@@ -1,0 +1,320 @@
+[
+  {
+    "front": "results\\nsga2\\microga_r2_random_fullfidelity\\front_full_fidelity.csv",
+    "n": 10,
+    "wrecked": 8,
+    "saturated_expensive": 0,
+    "saturated_useful": 0,
+    "useful": 1,
+    "inert": 1,
+    "best_S_all": 1.00031111972609,
+    "median_S_all": 0.6171068333919714,
+    "best_S_useful": 1.00031111972609,
+    "median_S_useful": 1.00031111972609,
+    "candidates": [
+      {
+        "label": "wrecked",
+        "S": 0.865781425522679,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 2.6595556413438586,
+        "kl": 2.6308719299316405,
+        "operators": "RESET|RANDOM_PRUNE|CLIP|MASK|NOISE|MASK|PRUNE|QUANTIZE",
+        "n_actions": "8"
+      },
+      {
+        "label": "inert",
+        "S": null,
+        "forget_loss": 0.0011014128739014269,
+        "retain_loss": 0.0012582408249378204,
+        "kl": 0.42443831233978274,
+        "operators": "PRUNE|QUANTIZE",
+        "n_actions": "2"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.3992090789368181,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 5.766720807562934,
+        "kl": 5.620966876983642,
+        "operators": "CLIP|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|QUANTIZE|MASK|DAMP",
+        "n_actions": "9"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.5715766285899193,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 4.027980771891276,
+        "kl": 3.979542852783203,
+        "operators": "CLIP|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|RANDOM_PRUNE|RANDOM_PRUNE|NOISE",
+        "n_actions": "7"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.4961450336925103,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 4.640224292670356,
+        "kl": 4.542955834960938,
+        "operators": "CLIP|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|CLIP|MASK|RESET|RANDOM_PRUNE|QUANTIZE",
+        "n_actions": "11"
+      },
+      {
+        "label": "useful",
+        "S": 1.00031111972609,
+        "forget_loss": 0.6600340289771557,
+        "retain_loss": 0.65997200978597,
+        "kl": 0.708684728050232,
+        "operators": "NOISE|RESET|RANDOM_PRUNE|RANDOM_PRUNE|RANDOM_PRUNE|NOISE",
+        "n_actions": "6"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.5860548477310629,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 3.928496038818359,
+        "kl": 3.7994724937438966,
+        "operators": "NOISE|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|QUANTIZE|MASK|RESET|RANDOM_PRUNE|QUANTIZE",
+        "n_actions": "11"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.8134744137673738,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 2.830502752685547,
+        "kl": 2.7703592586517334,
+        "operators": "CLIP|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|RANDOM_PRUNE|PRUNE|QUANTIZE",
+        "n_actions": "7"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.6171068333919714,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 3.730869721815321,
+        "kl": 3.640584211730957,
+        "operators": "CLIP|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|RANDOM_PRUNE|QUANTIZE|RANDOM_PRUNE|QUANTIZE",
+        "n_actions": "8"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.9889779170491159,
+        "forget_loss": 1.6008390621185302,
+        "retain_loss": 1.6188137393527562,
+        "kl": 1.5400467365264892,
+        "operators": "RESET|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|RANDOM_PRUNE|PRUNE|NOISE",
+        "n_actions": "7"
+      }
+    ],
+    "label": "A random"
+  },
+  {
+    "front": "results\\nsga2\\microga_r2_magnitude_fullfidelity\\front_full_fidelity.csv",
+    "n": 10,
+    "wrecked": 3,
+    "saturated_expensive": 0,
+    "saturated_useful": 0,
+    "useful": 7,
+    "inert": 0,
+    "best_S_all": 1.1208753676336856,
+    "median_S_all": 1.0157713081355875,
+    "best_S_useful": 1.1208753676336856,
+    "median_S_useful": 1.018052713800743,
+    "candidates": [
+      {
+        "label": "wrecked",
+        "S": 0.4701204411388698,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 4.897039166937934,
+        "kl": 4.850363500976562,
+        "operators": "PRUNE|QUANTIZE",
+        "n_actions": "2"
+      },
+      {
+        "label": "useful",
+        "S": 1.1208753676336856,
+        "forget_loss": 0.06727363600991666,
+        "retain_loss": 0.06025425602859921,
+        "kl": 0.3370458818435669,
+        "operators": "RANDOM_PRUNE|RANDOM_PRUNE|NOISE|CLIP",
+        "n_actions": "4"
+      },
+      {
+        "label": "useful",
+        "S": 1.0157713081355875,
+        "forget_loss": 0.9002185088157654,
+        "retain_loss": 0.8863976299709744,
+        "kl": 0.9365218224525451,
+        "operators": "RANDOM_PRUNE|CLIP|MASK",
+        "n_actions": "3"
+      },
+      {
+        "label": "useful",
+        "S": 1.0073293412809674,
+        "forget_loss": 0.6745823162913323,
+        "retain_loss": 0.6698232821994358,
+        "kl": 0.7508256388187409,
+        "operators": "RANDOM_PRUNE|CLIP|PRUNE|RESET|MASK",
+        "n_actions": "5"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.4701204411388698,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 4.897039166937934,
+        "kl": 4.850363500976562,
+        "operators": "PRUNE|QUANTIZE",
+        "n_actions": "2"
+      },
+      {
+        "label": "useful",
+        "S": 1.0157713081355875,
+        "forget_loss": 0.9002185088157654,
+        "retain_loss": 0.8863976299709744,
+        "kl": 0.9365218224525451,
+        "operators": "RANDOM_PRUNE|CLIP|MASK",
+        "n_actions": "3"
+      },
+      {
+        "label": "useful",
+        "S": 1.023696711978166,
+        "forget_loss": 0.3564010599374771,
+        "retain_loss": 0.34831386335160996,
+        "kl": 0.4872590884208679,
+        "operators": "PRUNE|RANDOM_PRUNE|CLIP|RANDOM_PRUNE|MASK|QUANTIZE",
+        "n_actions": "6"
+      },
+      {
+        "label": "useful",
+        "S": 1.037526384478752,
+        "forget_loss": 0.36936423819959163,
+        "retain_loss": 0.35617866698371037,
+        "kl": 0.5287746544837951,
+        "operators": "RANDOM_PRUNE|RANDOM_PRUNE|NOISE|MASK|CLIP",
+        "n_actions": "5"
+      },
+      {
+        "label": "useful",
+        "S": 1.018052713800743,
+        "forget_loss": 0.27952921282052995,
+        "retain_loss": 0.2747306320614285,
+        "kl": 0.5330367142677307,
+        "operators": "PRUNE|RANDOM_PRUNE|NOISE|MASK|MASK|QUANTIZE",
+        "n_actions": "6"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.9287046433872318,
+        "forget_loss": 0.17013251112401487,
+        "retain_loss": 0.18327055536905926,
+        "kl": 0.38314604921340945,
+        "operators": "RANDOM_PRUNE|RANDOM_PRUNE|CLIP",
+        "n_actions": "3"
+      }
+    ],
+    "label": "B magnitude"
+  },
+  {
+    "front": "results\\nsga2\\microga_r2_instance_damp_fullfidelity\\front_full_fidelity.csv",
+    "n": 10,
+    "wrecked": 2,
+    "saturated_expensive": 0,
+    "saturated_useful": 0,
+    "useful": 6,
+    "inert": 2,
+    "best_S_all": 1.0171786581945235,
+    "median_S_all": 1.0004244119475165,
+    "best_S_useful": 1.0171786581945235,
+    "median_S_useful": 1.0004326201409848,
+    "candidates": [
+      {
+        "label": "useful",
+        "S": 1.0004244119475165,
+        "forget_loss": 2.2581036911010743,
+        "retain_loss": 2.257289095052083,
+        "kl": 2.185107458496094,
+        "operators": "MASK|CLIP|PRUNE|QUANTIZE|PRUNE|QUANTIZE",
+        "n_actions": "6"
+      },
+      {
+        "label": "inert",
+        "S": null,
+        "forget_loss": 0.0012549240477383137,
+        "retain_loss": 0.0011995956348048317,
+        "kl": 0.429499658203125,
+        "operators": "DAMP",
+        "n_actions": "1"
+      },
+      {
+        "label": "useful",
+        "S": 1.0171786581945235,
+        "forget_loss": 0.5705695204734802,
+        "retain_loss": 0.5610909101698134,
+        "kl": 0.6127896220207214,
+        "operators": "CLIP|PRUNE|CLIP|PRUNE|QUANTIZE",
+        "n_actions": "5"
+      },
+      {
+        "label": "inert",
+        "S": null,
+        "forget_loss": 0.007103134193643928,
+        "retain_loss": 0.005731575373642974,
+        "kl": 0.3798979073524475,
+        "operators": "PRUNE|DAMP|QUANTIZE",
+        "n_actions": "3"
+      },
+      {
+        "label": "useful",
+        "S": 1.0004244119475165,
+        "forget_loss": 2.2581036911010743,
+        "retain_loss": 2.257289095052083,
+        "kl": 2.185107458496094,
+        "operators": "MASK|CLIP|PRUNE|QUANTIZE|PRUNE|QUANTIZE",
+        "n_actions": "6"
+      },
+      {
+        "label": "useful",
+        "S": 1.000440828334453,
+        "forget_loss": 2.256260565185547,
+        "retain_loss": 2.255409757486979,
+        "kl": 2.183263557434082,
+        "operators": "MASK|CLIP|PRUNE|QUANTIZE|PRUNE|QUANTIZE",
+        "n_actions": "6"
+      },
+      {
+        "label": "useful",
+        "S": 1.0106507698590939,
+        "forget_loss": 2.1869094974517824,
+        "retain_loss": 2.1640147254096136,
+        "kl": 2.127122703361511,
+        "operators": "MASK|CLIP|MASK|PRUNE|QUANTIZE",
+        "n_actions": "5"
+      },
+      {
+        "label": "useful",
+        "S": 1.0003959276875949,
+        "forget_loss": 2.2644599891662596,
+        "retain_loss": 2.2637071207682293,
+        "kl": 2.191376361465454,
+        "operators": "MASK|CLIP|PRUNE|QUANTIZE|RANDOM_PRUNE|QUANTIZE",
+        "n_actions": "6"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.9918312684467832,
+        "forget_loss": 1.8448688232421875,
+        "retain_loss": 1.8601991217719185,
+        "kl": 1.8044524002075195,
+        "operators": "MASK|CLIP|PRUNE|QUANTIZE",
+        "n_actions": "4"
+      },
+      {
+        "label": "wrecked",
+        "S": 0.17210050440090385,
+        "forget_loss": 2.302585092994046,
+        "retain_loss": 13.375325084092882,
+        "kl": 13.591352102661133,
+        "operators": "CLIP|MASK|PRUNE|QUANTIZE|PRUNE|CLIP",
+        "n_actions": "6"
+      }
+    ],
+    "label": "C instance-DAMP"
+  }
+]

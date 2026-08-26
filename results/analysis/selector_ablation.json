@@ -1,0 +1,38 @@
+[
+  {
+    "rule": "random",
+    "n_moving": 10,
+    "best": 1.0028101434695265,
+    "median": 0.8411734977341356,
+    "mean": 0.7247447269112005,
+    "above_one": 2,
+    "wall": null,
+    "evaluated": null,
+    "tag": "A",
+    "description": "chosen at random (null model)"
+  },
+  {
+    "rule": "magnitude",
+    "n_moving": 8,
+    "best": 1.097479787787425,
+    "median": 1.0018656942740254,
+    "mean": 0.9602900746862204,
+    "above_one": 5,
+    "wall": null,
+    "evaluated": null,
+    "tag": "B",
+    "description": "weight size only (data-free)"
+  },
+  {
+    "rule": "instance_damp",
+    "n_moving": 8,
+    "best": 1.000247825653638,
+    "median": 0.6886246991208926,
+    "mean": 0.6991085619375195,
+    "above_one": 1,
+    "wall": null,
+    "evaluated": null,
+    "tag": "C",
+    "description": "per-instance forget directions + anchor protection"
+  }
+]

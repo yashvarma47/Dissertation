@@ -1,0 +1,23 @@
+{
+  "front": "results\\nsga2\\microga_r2_magnitude\\pareto_front.csv",
+  "evaluated": 10,
+  "front_size": 10,
+  "sec_build_seconds": 64.6,
+  "runtime_seconds": {
+    "mean": 61.95,
+    "median": 61.13,
+    "min": 57.57,
+    "max": 66.92,
+    "total": 619.5
+  },
+  "config": "evaluation/sec_full.yaml",
+  "objective_mode": "loss_kl",
+  "forget_loss_cap": 2.302585092994046,
+  "batch_cap": 8,
+  "eval_sizes": {
+    "forget_eval": 5000,
+    "retain_eval": 45000,
+    "test_eval": 10000,
+    "mia_nonmember": 0
+  }
+}

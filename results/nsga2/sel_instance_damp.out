@@ -1,0 +1,141 @@
+﻿====================================================================================================
+MED-US NSGA-II PILOT RUN (Phase 7)
+====================================================================================================
+  Pilot, not the final experiment. 20 x 5 is large enough to show
+  trade-off structure but not to establish a converged Pareto front.
+
+  instance-DAMP scores: 6 groups, 4810 channels, 2986 protected (62.1%), 1.4s
+  device                 cuda:0
+  checkpoint             cifar10_resnet18_seed42_best.pt
+  eval sizes             {'forget': 64, 'retain': 256, 'test': 256, 'mia_nonmember': 256}
+  batch_cap              3
+  original_test_acc      0.9492
+  layer groups (L)       6   genome 30
+  gradient operator ids  [8, 9, 10, 11, 12]
+  smoothing operator ids [7, 8, 9, 10, 11]
+  population / gens      10 / 50
+  seed                   42
+  objective_mode         loss_kl
+  reference_forget_acc   0.9531  (measured)
+
+--- running --------------------------------------------------------------------------------------
+  gen   0: fronts [6, 1, 2, 1]             best (-2.3026, 0.0008, 0.4242)   eval 10  cached 0
+  gen   1: fronts [10]                     best (-2.3026, 0.0008, 0.2034)   eval 19  cached 1  eta  0.26h
+  gen   2: fronts [10]                     best (-2.3026, 0.0008, 0.2034)   eval 28  cached 2  eta  0.19h
+  gen   3: fronts [10]                     best (-2.3026, 0.0008, 0.2034)   eval 35  cached 5  eta  0.16h
+  gen   4: fronts [10]                     best (-2.3026, 0.0008, 0.2034)   eval 45  cached 5  eta  0.14h
+  gen   5: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 55  cached 5  eta  0.14h
+  gen   6: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 64  cached 6  eta  0.13h
+  gen   7: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 72  cached 8  eta  0.12h
+  gen   8: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 81  cached 9  eta  0.11h
+  gen   9: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 91  cached 9  eta  0.11h
+  gen  10: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 98  cached 12  eta  0.11h
+  gen  11: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 103  cached 17  eta  0.10h
+  gen  12: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 110  cached 20  eta  0.09h
+  gen  13: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 119  cached 21  eta  0.09h
+  gen  14: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 126  cached 24  eta  0.09h
+  gen  15: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 133  cached 27  eta  0.08h
+  gen  16: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 142  cached 28  eta  0.08h
+  gen  17: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 152  cached 28  eta  0.08h
+  gen  18: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 157  cached 33  eta  0.08h
+  gen  19: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 165  cached 35  eta  0.07h
+  gen  20: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 173  cached 37  eta  0.07h
+  gen  21: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 183  cached 37  eta  0.07h
+  gen  22: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 192  cached 38  eta  0.07h
+  gen  23: fronts [10]                     best (-2.3026, 0.0008, 0.2013)   eval 199  cached 41  eta  0.06h
+  gen  24: fronts [10]                     best (-2.3026, 0.0008, 0.1822)   eval 209  cached 41  eta  0.06h
+  gen  25: fronts [10]                     best (-2.3026, 0.0008, 0.1822)   eval 216  cached 44  eta  0.06h
+  gen  26: fronts [10]                     best (-2.3026, 0.0008, 0.1822)   eval 223  cached 47  eta  0.06h
+  gen  27: fronts [10]                     best (-2.3026, 0.0008, 0.1822)   eval 231  cached 49  eta  0.06h
+  gen  28: fronts [10]                     best (-2.3026, 0.0008, 0.1822)   eval 238  cached 52  eta  0.05h
+  gen  29: fronts [10]                     best (-2.3026, 0.0008, 0.1822)   eval 246  cached 54  eta  0.05h
+  gen  30: fronts [10]                     best (-2.3026, 0.0008, 0.1822)   eval 252  cached 58  eta  0.05h
+  gen  31: fronts [10]                     best (-2.3026, 0.0008, 0.1822)   eval 261  cached 59  eta  0.05h
+  gen  32: fronts [10]                     best (-2.3026, 0.0008, 0.1822)   eval 269  cached 61  eta  0.04h
+  gen  33: fronts [10]                     best (-2.3026, 0.0008, 0.162)   eval 277  cached 63  eta  0.04h
+  gen  34: fronts [10]                     best (-2.3026, 0.0008, 0.162)   eval 287  cached 63  eta  0.04h
+  gen  35: fronts [10]                     best (-2.3026, 0.0008, 0.162)   eval 296  cached 64  eta  0.04h
+  gen  36: fronts [10]                     best (-2.3026, 0.0008, 0.162)   eval 305  cached 65  eta  0.03h
+  gen  37: fronts [10]                     best (-2.3026, 0.0008, 0.162)   eval 315  cached 65  eta  0.03h
+  gen  38: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 323  cached 67  eta  0.03h
+  gen  39: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 331  cached 69  eta  0.03h
+  gen  40: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 340  cached 70  eta  0.02h
+  gen  41: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 349  cached 71  eta  0.02h
+  gen  42: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 357  cached 73  eta  0.02h
+  gen  43: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 365  cached 75  eta  0.02h
+  gen  44: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 371  cached 79  eta  0.01h
+  gen  45: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 379  cached 81  eta  0.01h
+  gen  46: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 388  cached 82  eta  0.01h
+  gen  47: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 396  cached 84  eta  0.01h
+  gen  48: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 404  cached 86  eta  0.00h
+  gen  49: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 414  cached 86  eta  0.00h
+  gen  50: fronts [10]                     best (-2.3026, 0.0008, 0.1518)   eval 423  cached 87  eta  0.00h
+
+--- Pareto front ---------------------------------------------------------------------------------
+  [ 0] obj1 -0.0008  obj2 0.0008  obj3 0.4322  n=1  CLIP
+  [ 1] obj1 -2.3026  obj2 2.2226  obj3 2.2248  n=7  REINIT|SIGN_FLIP|DAMP|RANDOM_PRUNE|CLIP|MASK|QUANTIZE
+  [ 2] obj1 -0.0561  obj2 0.0989  obj3 0.1518  n=5  RANDOM_PRUNE|CLIP|MASK|DAMP|CLIP
+  [ 3] obj1 -2.2968  obj2 2.6904  obj3 2.2096  n=6  RESET|CLIP|SIGN_FLIP|DAMP|RANDOM_PRUNE|QUANTIZE
+  [ 4] obj1 -0.0008  obj2 0.0008  obj3 0.4242  n=0  (none)
+  [ 5] obj1 -2.3026  obj2 2.1404  obj3 2.2276  n=6  RESET|DAMP|RANDOM_PRUNE|QUANTIZE|MASK|QUANTIZE
+  [ 6] obj1 -1.1382  obj2 1.0997  obj3 1.0866  n=7  SIGN_FLIP|CLIP|MASK|DAMP|QUANTIZE|RANDOM_PRUNE|CLIP
+  [ 7] obj1 -0.7281  obj2 0.8301  obj3 0.7150  n=1  DAMP
+  [ 8] obj1 -1.5415  obj2 1.3978  obj3 1.4481  n=7  MASK|CLIP|MASK|CLIP|DAMP|RANDOM_PRUNE|RESET
+  [ 9] obj1 -0.3562  obj2 0.3874  obj3 0.4053  n=1  RANDOM_PRUNE
+
+--- balanced candidates --------------------------------------------------------------------------
+  obj1 -0.2121  obj2 0.2348  obj3 0.2215  front=False  MASK|MASK|CLIP|RANDOM_PRUNE|NOISE
+  obj1 -0.2226  obj2 0.2061  obj3 0.2759  front=False  REINIT|DAMP|RANDOM_PRUNE|QUANTIZE|QUANTIZE
+  obj1 -0.2793  obj2 0.3065  obj3 0.2969  front=False  SIGN_FLIP|DAMP|DAMP|MASK|DAMP|QUANTIZE
+  obj1 -0.2886  obj2 0.3126  obj3 0.3192  front=False  CLIP|MASK|NOISE
+  obj1 -0.3193  obj2 0.2906  obj3 0.3196  front=False  MASK|DAMP|PRUNE|DAMP
+  obj1 -0.2324  obj2 0.3020  obj3 0.3294  front=False  MASK|NOISE|RANDOM_PRUNE|DAMP
+  obj1 -0.1920  obj2 0.1928  obj3 0.3303  front=False  REINIT|DAMP
+  obj1 -0.2125  obj2 0.1645  obj3 0.3425  front=False  MASK|CLIP|RANDOM_PRUNE
+  obj1 -0.2617  obj2 0.1281  obj3 0.3640  front=False  PRUNE|CLIP
+  obj1 -0.3804  obj2 0.3648  obj3 0.3812  front=False  MASK|MASK|CLIP|QUANTIZE
+  obj1 -0.3526  obj2 0.3889  obj3 0.3958  front=False  REINIT|RANDOM_PRUNE|NOISE
+  obj1 -0.2083  obj2 0.1831  obj3 0.4034  front=False  SIGN_FLIP|CLIP|DAMP
+  obj1 -0.3562  obj2 0.3874  obj3 0.4053  front=True  RANDOM_PRUNE
+  obj1 -0.3824  obj2 0.3434  obj3 0.4070  front=False  RANDOM_PRUNE|CLIP|MASK|CLIP|DAMP
+  obj1 -0.2539  obj2 0.2736  obj3 0.4158  front=False  MASK|CLIP|MASK|QUANTIZE
+  obj1 -0.3777  obj2 0.4085  obj3 0.4263  front=False  DAMP|RANDOM_PRUNE|DAMP
+  obj1 -0.4379  obj2 0.3879  obj3 0.4363  front=False  MASK|CLIP|QUANTIZE
+  obj1 -0.4767  obj2 0.4517  obj3 0.4423  front=False  REINIT|RESET|MASK|RANDOM_PRUNE|DAMP|CLIP
+  obj1 -0.4434  obj2 0.4713  obj3 0.4502  front=False  REINIT|DAMP|RANDOM_PRUNE|QUANTIZE
+  obj1 -0.4382  obj2 0.2272  obj3 0.4561  front=False  RANDOM_PRUNE
+  obj1 -0.4316  obj2 0.4743  obj3 0.4576  front=False  RESET|RANDOM_PRUNE|QUANTIZE
+  obj1 -0.3822  obj2 0.4912  obj3 0.4630  front=False  MASK|QUANTIZE|RANDOM_PRUNE|NOISE
+  obj1 -0.4314  obj2 0.4176  obj3 0.4677  front=False  REINIT|RESET|PRUNE|NOISE
+  near-miss (forgets well, utility 0.3-0.5): 0
+  near-miss (keeps utility, forget 0.5-0.8): 0
+
+--- operator usage -------------------------------------------------------------------------------
+  gradient  {'MASK': 357, 'RANDOM_PRUNE': 239, 'REINIT': 206, 'SIGN_FLIP': 202, 'PRUNE': 92}
+  smoothing {'DAMP': 354, 'CLIP': 316, 'QUANTIZE': 249, 'RESET': 105, 'NOISE': 104}
+  never selected: {'gradient': [], 'smoothing': []}
+
+--- checks ---------------------------------------------------------------------------------------
+  FAIL  4. gene-to-ID mapping unchanged               g=[8, 9, 10, 11, 12] s=[7, 8, 9, 10, 11]
+  PASS  3a. no non-selectable operator reachable      blocked ['GA', 'FT', 'RL', 'BS', 'BE', 'AMUN', 'NEGGRAD_PLUS', 'RL_FORGET', 'L1_SPARSE', 'SALUN', 'WFISHER', 'FF', 'WNOISE', 'L1_SHRINK', 'EWC_PB']
+  PASS  1. NSGA-II ran without failures               423/423 ok
+  PASS  2. no NaN objective values                    nan=0
+  PASS  3b. no non-selectable method executed         used 10 operators
+  PASS  5. all objectives finite                      510 slots
+  PASS  6. runtime logged per individual              423 timed
+  PASS  7. cache hit rate reported                    87/510 = 17.1%
+  PASS  8. Pareto front saved                         10 rows
+  PASS  9. generation history saved                   510 rows
+  PASS  10. checkpoint unchanged                      67dde6058de6ab83
+
+====================================================================================================
+  slots / evaluated / cached   510 / 423 / 87 (17.1%)
+  successes / failures / NaN   423 / 0 / 0
+  runtime per individual       mean 1.022s  min 0.804s  max 1.468s
+  wall clock                   7.2 min
+  Pareto front / fronts        10 / 1  [10]
+  outputs                      results\nsga2\microga_sel_instance_damp
+  CHECKPOINT UNCHANGED         True
+
+RESULT: FAIL
+Pilot complete. Full NSGA-II experiment NOT started.
