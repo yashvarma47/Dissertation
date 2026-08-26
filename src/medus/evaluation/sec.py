@@ -60,6 +60,7 @@ from medus.evaluation.metrics import (
     EvalOutput,
     evaluate,
     forgetting_objective,
+    forget_loss_band_objective,
     forget_loss_objective,
     forgetting_score,
     kl_to_reference,
@@ -307,6 +308,11 @@ class SEC:
         #: per-operator so a whole run can be switched between selectors, which
         #: is what the selector ablation compares.
         self.selection_rule = sec_cfg.get("selection_rule")
+        #: When set, f1 becomes |L_f - target| instead of -min(L_f, cap).
+        #: The natural target is the retrained reference's forget loss, which
+        #: is what successful unlearning actually looks like.
+        target = sec_cfg.get("forget_loss_target")
+        self.forget_loss_target = None if target is None else float(target)
 
         # --- baseline of the untouched model ----------------------------
         self.baseline = self._measure_baseline()
@@ -777,7 +783,15 @@ class SEC:
             #   f1 = -L_f   maximise forget loss
             #   f2 =  L_r   minimise retain loss  (test loss reported separately)
             #   f3 = KL(P_r(D_f) || P(D_f))
-            obj1 = forget_loss_objective(forget.loss, self.forget_loss_cap)
+            if self.forget_loss_target is not None:
+                # v2b: aim AT the retrained reference rather than at the
+                # ceiling. Overshooting is penalised the same as undershooting,
+                # so the search has no incentive to destroy the model.
+                obj1 = forget_loss_band_objective(
+                    forget.loss, self.forget_loss_target
+                )
+            else:
+                obj1 = forget_loss_objective(forget.loss, self.forget_loss_cap)
             obj2 = float(retain.loss)
             obj3_value = kl_to_reference(
                 model, self.loaders.forget_eval, self._reference_logits, self.device

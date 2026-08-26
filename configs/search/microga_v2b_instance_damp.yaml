@@ -1,0 +1,138 @@
+# MicroGA over the gradient-free operator library.
+#
+# Supervisor's configuration from the 25 August call and follow-up:
+#   population 10, generations 50, 500 candidate evaluations,
+#   informative subsets fixed for the whole run,
+#   cheap stage 64 forget instances, expensive stage 256.
+#
+# What this run is testing
+# ------------------------
+# One number: does choosing connections with the forget set produce
+# selectivity above 1?
+#
+#   S = (forget loss gained) / (retain loss paid)
+#
+# The 50 x 100 gradient-based search reached S = 1.002 median at full fidelity
+# -- damage exactly indiscriminate. If the gradient-free library with
+# forget-informed selection also lands at 1.0, that is a real finding about the
+# operators rather than about the search, and the two data-free controls in the
+# library (PRUNE, RANDOM_PRUNE) are what let us prove it.
+#
+# Why the population is small
+# ---------------------------
+# MicroGA trades population size for generations. 10 individuals over 50
+# generations is 500 evaluations against the previous run's 5050, which is what
+# makes same-day iteration possible.
+#
+# The known risk: with 10 individuals and 3 objectives, domination is weak --
+# almost nothing dominates anything, so the whole population becomes one front
+# and crowding distance does all the selection. The 8 x 2 smoke test did exactly
+# this. Classical MicroGA answers it with restarts: converge the small
+# population, keep the best, re-randomise the rest. Watch the front sizes in the
+# generation log; if they read [10] from an early generation and the best
+# objectives stop moving, the run needs restarts rather than more generations.
+
+_base_:
+  - base.yaml
+  - data/cifar10.yaml
+  - model/resnet18.yaml
+  - evaluation/sec_debug.yaml
+
+sec:
+  # Objectives unchanged from the 50 x 100 baseline, deliberately: the operator
+  # library is the only variable in this comparison.
+  #
+  #   f1 = -min(L_f, ln C)   maximise forget loss, capped at ln(10)
+  #   f2 =  L_r              minimise retain loss
+  #   f3 =  KL(P_r || P)     match the retrained reference on D_f
+  # --- RESTRICTED SEARCH SPACE (round 2) --------------------------------
+  # The first selector ablation produced fronts dominated by wrecked models:
+  # 8 of 10 winners in arms A and C sat at the ln(C) ceiling with retain loss
+  # at or above forget loss. S is only interpretable in the gentle region, so
+  # this round confines the search to it.
+  #
+  # REINIT and SIGN_FLIP are excluded. They were the most destructive operators
+  # in calibration -- SIGN_FLIP took layer4 from 0.988 to 0.211 forget accuracy
+  # across its ladder -- and they dominated the wrecked fronts.
+  #
+  # max_level 2 caps every ladder at its two gentlest rungs. MASK at level 1-2
+  # touches 1-5% of connections, RANDOM_PRUNE 5-15%, NOISE sigma 0.5-1.0. That
+  # is the "restrict MASK and RANDOM_PRUNE, small NOISE" requirement, applied
+  # uniformly rather than per operator.
+  #
+  # Both knobs are config-only. The lookup table is untouched, so this is a
+  # property of this experiment rather than a change to the library.
+  operator_allowlist: [MASK, PRUNE, RANDOM_PRUNE, DAMP, NOISE, CLIP, QUANTIZE, RESET]
+  max_level: 2
+
+  # Selector arm C. The only difference between the three runs.
+  selection_rule: instance_damp
+  instance_k: 10
+  instance_n_forget: 512
+  instance_n_retain: 2048
+
+  # --- STAGE 2: v2b REFERENCE-BAND OBJECTIVE ----------------------------
+  # f1 = |L_f - 0.1873| instead of -min(L_f, ln C).
+  #
+  # 0.1873 is the retrained retain-only reference model's forget loss: what a
+  # model that genuinely never saw D_f looks like. Overshooting it is not better
+  # forgetting, it is damage, and this objective penalises it symmetrically.
+  #
+  # Stage 1a re-scored 132 saved candidates under this objective and cut median
+  # retain loss from 0.8469 to 0.0108 and wrecked candidates from 24 to 5. But
+  # re-scoring only re-ranks what was already found -- S is a function of the
+  # losses, not of f1, so no re-ranking can raise it. This run tests whether the
+  # objective changes what the search EXPLORES, which is the only way it could.
+  #
+  # The cap stays configured but is inert while a target is set; both are kept
+  # so the two runs differ in exactly one line.
+  forget_loss_target: 0.1873
+
+  objective_mode: loss_kl
+  reference_checkpoint: results/checkpoints/cifar10_resnet18_seed42_retain_dr_best.pt
+  forget_loss_cap: 2.302585092994046
+
+  # --- the cheap stage, per the supervisor's message ----------------------
+  # 64 forget instances; eval_subset_size covers D_r and D_T together.
+  #
+  # Measured caveat, carried over from the 50 x 100 front: at 64 forget samples
+  # the rank correlation against full fidelity is +0.65 to +0.72 (Spearman) and
+  # cap saturation is inflated 4.5x. Screening at this size is usable but lossy,
+  # which is exactly why every result from this run is re-checked at full
+  # fidelity before being reported.
+  forget_subset_size: 64
+  eval_subset_size: 256
+  mia_nonmember_size: 256
+
+  # Irrelevant to gradient-free operators -- none of them consumes batches --
+  # but kept explicit so the config states the whole evaluation cost.
+  batch_cap: 3
+
+search:
+  name: microga_v2b_instance_damp
+  algorithm: nsga2
+
+  # --- MicroGA -------------------------------------------------------------
+  population_size: 10
+  generations: 50
+  seed: 42
+
+  # Higher mutation than the 50 x 100 run (which used 1/30). A population of 10
+  # loses diversity quickly, and mutation is the only thing replacing it between
+  # restarts.
+  crossover_probability: 0.9
+  mutation_probability: 0.10
+  p_active: 0.5
+
+  normalise_objectives: true
+  cache_objectives: true
+  checkpoint_every_generation: true
+
+  results_dir: results/nsga2/microga_v2b_instance_damp
+
+  # Screening thresholds for reading the run, not success criteria.
+  # f1 <= -0.1873 means "forgets at least as much as retraining did".
+  balanced_filter:
+    f1_max: 0.1000
+    f2_max: 0.5
+    f3_max: 0.5

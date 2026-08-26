@@ -461,6 +461,34 @@ def normalise_objectives(
     return normalised
 
 
+def forget_loss_band_objective(forget_loss: float, target: float) -> float:
+    """``f1 = |L_f - target|`` -- forget as much as the reference did, no more.
+
+    The capped objective ``-min(L_f, ln C)`` asks for the largest possible
+    forget loss and stops rewarding further only at the ceiling. A search under
+    it marches to that ceiling: in the round-2 ablation, 8 of 10 winners in two
+    arms sat exactly at ln(C) with retain loss ABOVE their forget loss, i.e.
+    destroyed rather than unlearned.
+
+    This asks a different question. The retrained reference -- a model that
+    genuinely never saw D_f -- has forget loss 0.1873. That is what successful
+    unlearning looks like. Overshooting it is not better forgetting, it is
+    damage, and this objective penalises it symmetrically.
+
+    Re-scoring the 132 saved full-fidelity candidates under this objective cut
+    median retain loss from 0.8469 to 0.0108 and wrecked candidates from 24 to
+    5. It could not change any candidate's selectivity, because S is a function
+    of the losses rather than of f1 -- which is precisely why it has to be
+    tested as a SEARCH objective rather than only as a re-ranking.
+
+    Minimised, like every MED-US objective. Zero is exact agreement with the
+    reference.
+    """
+    if target <= 0:
+        raise ValueError(f"forget-loss target must be positive, got {target}")
+    return abs(float(forget_loss) - float(target))
+
+
 def forgetting_score(forget_accuracy: float) -> float:
     """Human-readable forgetting, ``1 - forget_acc``. **Higher is better.**
 
