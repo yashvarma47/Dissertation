@@ -71,6 +71,7 @@ from medus.evaluation.metrics import (
 from medus.evaluation.privacy import PrivacyResult, get_privacy_metric
 from medus.models import build_model, build_registry, load_checkpoint
 from medus.operators import OperatorContext, OperatorResult, build_operator
+from medus.operators.registry import MAX_LEVEL
 from medus.utils.config import PROJECT_ROOT, resolve_path
 from medus.utils.device import empty_cache, get_device
 from medus.utils.seeding import seed_everything
@@ -286,7 +287,18 @@ class SEC:
         }
         self.model.to(self.device)
         self.registry = build_registry(self.model, model_cfg)
-        self.bounds = ChromosomeBounds.from_registry(n_groups=len(self.registry))
+        # `operator_allowlist` and `max_level` narrow the search space for one
+        # run without demoting anything in the lookup table. An experiment that
+        # excludes the most destructive operators, or confines itself to the
+        # gentle end of every ladder, is a property of that experiment rather
+        # than of the library -- and editing lookup.yaml for it would have to be
+        # undone afterwards.
+        allow = sec_cfg.get("operator_allowlist")
+        self.bounds = ChromosomeBounds.from_registry(
+            n_groups=len(self.registry),
+            allow=list(allow) if allow else None,
+            max_level=int(sec_cfg.get("max_level", MAX_LEVEL)),
+        )
 
         self.privacy_metric_name = sec_cfg.get("privacy_metric", "mia_auc")
         self.score_type = sec_cfg.get("mia_score_type", "neg_loss")

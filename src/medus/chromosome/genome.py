@@ -43,7 +43,12 @@ from typing import Any, Iterator, Sequence
 
 import numpy as np
 
-from medus.operators.registry import MAX_LEVEL, n_operators, selectable_operator_ids
+from medus.operators.registry import (
+    MAX_LEVEL,
+    n_operators,
+    operator_spec,
+    selectable_operator_ids,
+)
 
 #: The five gene vectors, in canonical order.
 GENE_NAMES = ("b", "g", "s", "d_g", "d_s")
@@ -130,7 +135,11 @@ class ChromosomeBounds:
 
     @classmethod
     def from_registry(
-        cls, n_groups: int, implemented_only: bool = True
+        cls,
+        n_groups: int,
+        implemented_only: bool = True,
+        allow: Sequence[str] | None = None,
+        max_level: int = MAX_LEVEL,
     ) -> "ChromosomeBounds":
         """Build bounds from the operator lookup table.
 
@@ -144,17 +153,48 @@ class ChromosomeBounds:
             evaluation) and the composite baseline references ``RL`` and
             ``L1_SPARSE``, which are runnable but are *methods*, not atomic
             operators, and so must never appear inside a chromosome.
+        allow:
+            Operator NAMES to keep, as a further restriction on top of
+            ``selectable``. Used to narrow a search without demoting anything in
+            the lookup table -- an experiment that excludes the most destructive
+            operators is a property of that run, not of the library.
+
+            Names not present in the selectable set are ignored rather than
+            raising: an allowlist naming an operator from the other channel is a
+            normal way to express "only these two here".
+        max_level:
+            Highest intensity the chromosome may express. Lowering it confines a
+            search to the gentle end of every ladder, which is where S is
+            measurable at all -- a candidate pinned at the forget-loss ceiling
+            has no headroom left to trade.
         """
         if implemented_only:
-            return cls(
-                n_groups=n_groups,
-                gradient_operator_ids=tuple(selectable_operator_ids("gradient")),
-                smoothing_operator_ids=tuple(selectable_operator_ids("smoothing")),
-            )
+            gradient = list(selectable_operator_ids("gradient"))
+            smoothing = list(selectable_operator_ids("smoothing"))
+        else:
+            gradient = list(range(n_operators("gradient")))
+            smoothing = list(range(n_operators("smoothing")))
+
+        if allow is not None:
+            wanted = set(allow)
+            gradient = [
+                i for i in gradient if operator_spec("gradient", i)["name"] in wanted
+            ]
+            smoothing = [
+                i for i in smoothing if operator_spec("smoothing", i)["name"] in wanted
+            ]
+            if not gradient:
+                raise ValueError(
+                    "the operator allowlist leaves the gradient channel empty; "
+                    "at least one operator must remain selectable there. "
+                    f"allow={sorted(wanted)}"
+                )
+
         return cls(
             n_groups=n_groups,
-            gradient_operator_ids=tuple(range(n_operators("gradient"))),
-            smoothing_operator_ids=tuple(range(n_operators("smoothing"))),
+            gradient_operator_ids=tuple(gradient),
+            smoothing_operator_ids=tuple(smoothing),
+            max_level=max_level,
         )
 
     def gene_bounds(self, gene: str) -> tuple[int, int]:
