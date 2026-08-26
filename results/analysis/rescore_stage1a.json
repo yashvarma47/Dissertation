@@ -1,0 +1,44 @@
+[
+  {
+    "variant": "v1_capped",
+    "front_size": 91,
+    "useful": 56,
+    "saturated_useful": 0,
+    "saturated_expensive": 1,
+    "wrecked": 24,
+    "inert": 10,
+    "best_S": 1.1208753676336856,
+    "median_S": 1.008456193630776,
+    "median_retain_loss": 0.8469071011013455,
+    "median_test_loss": 1.06190146484375,
+    "all_front_non_wrecked": false
+  },
+  {
+    "variant": "v2_band_lnC",
+    "front_size": 91,
+    "useful": 56,
+    "saturated_useful": 0,
+    "saturated_expensive": 1,
+    "wrecked": 24,
+    "inert": 10,
+    "best_S": 1.1208753676336856,
+    "median_S": 1.008456193630776,
+    "median_retain_loss": 0.8469071011013455,
+    "median_test_loss": 1.06190146484375,
+    "all_front_non_wrecked": false
+  },
+  {
+    "variant": "v2b_band_reference",
+    "front_size": 22,
+    "useful": 7,
+    "saturated_useful": 0,
+    "saturated_expensive": 0,
+    "wrecked": 5,
+    "inert": 10,
+    "best_S": 1.1208753676336856,
+    "median_S": 1.0337587611766503,
+    "median_retain_loss": 0.010767378347615401,
+    "median_test_loss": 0.23284047303199767,
+    "all_front_non_wrecked": false
+  }
+]
